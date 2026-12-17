@@ -2410,10 +2410,176 @@
       c.demoNotes.forEach((n, idx) => playNoteName(n, 'piano', 0.45, idx * 0.25));
     }
 
+    const CHAPTERS_I18N = {
+      en: {
+        'cest-quoi-la-musique': [
+          { h: '1. Definition: What is Music?', p: 'Music is both a universal art and an acoustic science that organizes sounds and silences over time to express emotions, tell a story, or make people dance. Unlike noise (irregular, chaotic vibrations), a musical sound results from a regular, periodic vibration of the air (measured in Hertz, Hz: for example, reference A4 vibrates 440 times per second, or 440 Hz).' },
+          { h: '2. The 4 Physical Parameters of Every Musical Sound', p: 'Every sound has 4 characteristics: (1) PITCH (low vs. high frequency); (2) DURATION (short vs. long in time); (3) INTENSITY/DYNAMICS (soft pp to loud ff); (4) TIMBRE (the unique "color" that distinguishes a piano, guitar, oud, or voice playing the same note).' },
+          { h: '3. The 3 Pillars of Musical Composition', p: 'Every musical work rests on 3 pillars: (1) RHYTHM (durations and accents in time); (2) MELODY (a sequence of single notes you can sing); (3) HARMONY (multiple notes played together as chords to enrich the melody).' },
+          { h: '4. The Essential Role of Silence in Music', p: 'As Claude Debussy said: "Music is not in the notes, but in the silence between the notes." In music theory, every note duration has an equivalent rest (Whole, Half, Quarter, Eighth rest) that lets the music breathe.' }
+        ],
+        'differents-types-musique': [
+          { h: '1. Classical & Art Music (Western & Eastern)', p: 'Western classical music (Bach, Mozart, Beethoven, Chopin) emphasizes written scores and symphonic orchestras. Its Maghrebi counterpart is Andalusian music (Nouba, Malouf of Constantine, Gharnati of Tlemcen, Sanaâ of Algiers), passed down from master to student for centuries.' },
+          { h: '2. Blues, Jazz & Afro-American Music', p: 'Blues uses a 12-bar form and the blues scale. Jazz (Louis Armstrong, Miles Davis, John Coltrane) introduced improvisation, swing, and rich chords (7th, 9th, 13th), giving birth to Soul, Funk, R&B, and Hip-Hop.' },
+          { h: '3. Rock, Pop, Reggae & Electronic', p: 'Rock accents beats 2 and 4 (backbeat). Pop focuses on catchy melodies. Reggae emphasizes the offbeat (afterbeat). Electronic music (House, Techno, Ambient) uses synthesizers, drum machines, and sequencers.' },
+          { h: '4. Major Musical Genres of Algeria (DZ Heritage)', p: '• CHAÂBI (Algiers): poetic popular music with mandole, banjo, piano, and tar (El Anka, Dahmane El Harrachi); • RAÏ (Oran): rooted in Bedoui and gasba, modernized with synths (Khaled, Mami, Hasni); • KABYLE: engaged poetry and 6/8 rhythms (Idir, Matoub Lounès, Aït Menguellet); • GNAWA & DIWAN (South): spiritual music with guembri and qraqebs.' }
+        ],
+        'familles-instruments': [
+          { h: '1. The String Family (Chordophones)', p: 'Sound comes from vibrating strings: Bowed (Violin, Viola, Cello, Double Bass); Plucked (Guitar, Algerian Mandole, Oud, Harp, Banjo); Struck (Piano, where felt hammers hit the strings).' },
+          { h: '2. The Wind Family (Aerophones: Woodwinds & Brass)', p: 'Sound comes from a vibrating air column: Woodwinds (Flute, Clarinet, Oboe, Saxophone, Gasba, Ney); Brass (Trumpet, Trombone, French Horn, Tuba).' },
+          { h: '3. Percussion & Electronic Instruments', p: 'Percussion creates rhythm by striking or shaking (Drums, Derbouka, Bendir, Tar, Djembe, Xylophone). Electronic instruments (Synthesizers, MIDI keyboards) generate sound electronically.' }
+        ],
+        'ton-et-demi-ton': [
+          { h: '1. Definition: Whole Step and Half Step', p: 'A HALF STEP (semitone) is the smallest standard distance between two neighboring notes (e.g., 1 fret on guitar, or a white key to the adjacent black key on piano). A WHOLE STEP (tone) equals two half steps (2 frets or 2 keys).' },
+          { h: '2. Natural Steps in the C Major Scale', p: 'Do → Ré = 1 Tone • Ré → Mi = 1 Tone • Mi → Fa = ½ Tone (no black key between them!) • Fa → Sol = 1 Tone • Sol → La = 1 Tone • La → Si = 1 Tone • Si → Do = ½ Tone.' },
+          { h: '3. Chromatic vs. Diatonic Half Step', p: 'A chromatic half step connects two notes with the same name (e.g., C → C#). A diatonic half step connects two adjacent note names (e.g., E → F or C# → D).' },
+          { h: '4. Why Steps Are the Key to All Music', p: 'The pattern of tones (T) and half steps (½) defines every scale: Major = T-T-½-T-T-T-½, Natural Minor = T-½-T-T-½-T-T. In Algerian/Oriental Maqâmât, a tone is even divided into 4 to create the Quarter Tone (50 cents).' }
+        ],
+        'rythme-tempo-mesures': [
+          { h: '1. Pulse & Tempo (BPM)', p: 'Tempo measures the speed of the musical pulse in BPM (Beats Per Minute): Largo (40–60), Andante (76–108), Moderato (108–120), Allegro (120–168), Presto (168–200).' },
+          { h: '2. Reading a Time Signature', p: 'The top number shows how many beats are in each measure; the bottom number shows which note value gets one beat (4 = quarter note, 8 = eighth note).' },
+          { h: '3. Binary vs. Ternary Meters (& DZ 6/8)', p: 'In binary meters (2/4, 3/4, 4/4), each beat splits into 2 eighth notes. In ternary meters (6/8, 9/8, 12/8), beats group in 3s, creating the lively sway of Kabyle and Allaoui music.' },
+          { h: '4. Syncopation & Offbeat', p: 'Playing on a weak beat after a rest creates an offbeat (Reggae). Syncopation ties a weak beat into the next strong beat for a bouncing groove.' }
+        ],
+        'solfege-complet': [
+          { h: '1. The Staff & Clefs (Treble & Bass)', p: 'The staff has 5 lines and 4 spaces counted from bottom to top. The Treble Clef (𝄞) marks G4 on the 2nd line; the Bass Clef (𝄢) marks F3 on the 4th line.' },
+          { h: '2. Note Values & Rests', p: 'Whole note = 4 beats, Half = 2, Quarter = 1, Eighth = ½, Sixteenth = ¼. A dot adds half of a note’s value (e.g., dotted half note = 3 beats).' },
+          { h: '3. Accidentals & Circle of Fifths', p: 'Sharp (#) raises a note by ½ step; Flat (♭) lowers by ½ step; Natural (♮) cancels them. Order of sharps: F-C-G-D-A-E-B. Order of flats: B-E-A-D-G-C-F.' }
+        ],
+        'harmonie-accords': [
+          { h: '1. Major & Natural Minor Scale Structure', p: 'Major scale: T - T - ½ - T - T - T - ½ (C-D-E-F-G-A-B-C). Natural minor scale: T - ½ - T - T - ½ - T - T (e.g., A minor).' },
+          { h: '2. Fundamental Intervals', p: 'Minor 3rd = 3 semitones • Major 3rd = 4 • Perfect 4th = 5 • Perfect 5th = 7 • Octave = 12 semitones.' },
+          { h: '3. Chord Construction (Triads & Tetrads)', p: 'Major = Root + Maj3 + P5 • Minor = Root + Min3 + P5 • Dominant 7th = Major + Min7 • Sus4 = Root + P4 + P5.' }
+        ],
+        'progressions-accords-composition': [
+          { h: '1. The 7 Degrees of a Major Key', p: 'In C Major: I = C • ii = Dm • iii = Em • IV = F • V = G • vi = Am • vii° = Bdim. This pattern applies to every major key!' },
+          { h: '2. The Universal I – V – vi – IV Progression', p: 'In C Major: C → G → Am → F. It is the most famous progression in Pop and Rock worldwide.' },
+          { h: '3. The Andalusian & Chaâbi Cadence (i – VII – VI – V)', p: 'In A minor: Am → G → F → E (or E7). This descending cadence creates an instant Mediterranean/oriental atmosphere, ideal for Hijaz or Kurd.' },
+          { h: '4. Song Structure', p: 'A modern song usually follows: Intro → Verse → Pre-Chorus → Chorus → Bridge/Solo → Outro.' }
+        ],
+        'guide-complet-piano': [
+          { h: '1. Posture & Finger Numbering', p: 'Sit centered at C4 with relaxed shoulders and curved fingers. Both hands are numbered 1 to 5: 1 = Thumb, 2 = Index, 3 = Middle, 4 = Ring, 5 = Pinky.' },
+          { h: '2. Thumb-Under Technique', p: 'For a smooth C Major scale (right hand): play C(1), D(2), E(3), pass the thumb under for F(1), G(2), A(3), B(4), C5(5).' },
+          { h: '3. Chord Inversions', p: 'C Major can be played in root position (C-E-G), 1st inversion (E-G-C), or 2nd inversion (G-C-E) to connect chords smoothly without big jumps.' },
+          { h: '4. Left-Hand Accompaniment Patterns', p: 'Use block chords, bass-chord alternating patterns, or broken arpeggios (Root – 5th – Octave).' }
+        ],
+        'guide-complet-guitare': [
+          { h: '1. Standard Tuning & Fretboard Landmarks', p: 'From thickest (top) to thinnest (bottom): E2 – A2 – D3 – G3 – B3 – E4. Each fret raises the pitch by ½ step; fret 12 is the octave.' },
+          { h: '2. Right-Hand Strumming', p: 'Keep your wrist swinging like a pendulum. Universal Pop/Folk pattern: Down – Down – Up – Up – Down – Up (↓ ↓ ↑ ↑ ↓ ↑).' },
+          { h: '3. Fingerpicking', p: 'Thumb (p) plays E, A, D strings; Index (i) plays G; Middle (m) plays B; Ring (a) plays high E — ideal for Kabyle ballads like Idir.' },
+          { h: '4. Barre Chords (F, Bm...)', p: 'Place your index finger flat just behind the fret wire to act as a movable nut, shifting E or A shapes up the neck.' }
+        ],
+        'oreille-musicale-chant': [
+          { h: '1. Relative Pitch vs. Absolute Pitch', p: 'Relative pitch can be trained by everyone: it means recognizing intervals between notes by linking them to familiar songs.' },
+          { h: '2. Diaphragmatic Breathing', p: 'Breathe low into your belly and ribs (lowering the diaphragm) instead of lifting your shoulders, for steady vocal support.' },
+          { h: '3. Vocal Ranges (Tessituras)', p: 'Female voices (high to low): Soprano, Mezzo-Soprano, Alto. Male voices: Tenor, Baryton, Bass.' },
+          { h: '4. Oriental & Algerian Ornamentations (Ouroub)', p: 'In Chaâbi, Andalusian, and Raï singing, long notes are enriched with fast, expressive vocal runs (melismas/Ouroub).' }
+        ],
+        'percussions-algeriennes': [
+          { h: '1. Algerian Percussion Instruments', p: '• DERBOUKA: goblet drum with deep bass and crisp highs; • BENDIR: frame drum with vibrating snares inside; • TAR: tambourine essential in Chaâbi/Andalou; • QRAQEBS: metal castanets of Diwan/Gnawa.' },
+          { h: '2. The 3 Basic Strokes (Doum, Tak, Sak)', p: '• DOUM (D): deep bass hit in the center; • TAK (T): bright crisp hit on the rim; • SAK (S): muted dry slap in the center.' },
+          { h: '3. Major Algerian & Oriental Rhythms', p: '• MALFOUF (2/4): Doum-Tak-Tak; • MAQSOUM (4/4): Doum-Tak-rest-Tak-Doum-rest-Tak-rest; • BERWALI/CHAÂBI; • KABYLE (6/8): strong accents on beats 1 and 4.' }
+        ],
+        'chaabi-mandole': [
+          { h: '1. Organology & Tuning of the 5-Course Mandole', p: 'Created in Algiers in the 1930s with El Hadj M’Hamed El Anka, the Algerian mandole has 5 double metal courses tuned high-to-low: D4 – A3 – D3 – G2 – C2.' },
+          { h: '2. Istikhbar & Chaâbi Modes', p: 'The Istikhbar is the unmeasured improvised prelude that sets the mode (Tab’/Maqâm) before the rhythmic section enters (Inqilab, Insiraf, Khlass).' },
+          { h: '3. Masters & Rhythms of Algeria', p: 'El Hadj M’Hamed El Anka founded Chaâbi. Dahmane El Harrachi made history with "Ya Rayah". Idir brought Kabyle song worldwide with "A Vava Inouva".' }
+        ],
+        'maqamat-quarts': [
+          { h: '1. What is a Quarter Tone?', p: 'One whole tone has 2 semitones (100 cents each). A quarter tone (half-flat ½♭) lowers the pitch by 50 cents, giving Algerian and Oriental music its signature color.' },
+          { h: '2. The 4 Essential Maqâmât', p: 'Hijaz (D-E♭-F#-G-A-B♭-C-D) stands out with its augmented 2nd. Rast uses E½♭ and B½♭. Bayati starts with D-E½♭-F-G. Nahawand mirrors the Western harmonic/natural minor scale.' }
+        ]
+      },
+      ar: {
+        'cest-quoi-la-musique': [
+          { h: '1. تعريف: ما هي الموسيقى؟', p: 'الموسيقى فن عالمي وعلم صوتي يقوم على تنظيم الأصوات والصمت عبر الزمن للتعبير عن المشاعر. وعلى عكس الضجيج، ينتج الصوت الموسيقي عن اهتزاز منتظم للهواء يُقاس بالهرتز (Hz)، مثل نوتة La4 التي تهتز 440 مرة في الثانية.' },
+          { h: '2. الخصائص الفيزيائية الأربع للصوت الموسيقي', p: 'لكل صوت 4 خصائص: (1) الطبقة (غليظ أو حاد حسب التردد)؛ (2) المدة (قصير أو طويل في الزمن)؛ (3) الشدة (من خافت pp إلى قوي ff)؛ (4) الطابع الصوتي (اللون الذي يميّز البيانو عن الغيتار أو العود أو الصوت البشري).' },
+          { h: '3. الأركان الثلاثة للتأليف الموسيقي', p: 'يقوم كل عمل موسيقي على: (1) الإيقاع (تنظيم الأزمنة والنبرات)؛ (2) اللحن (سلسلة نوتات متتالية)؛ (3) الهارموني (عزف عدة نوتات معاً في شكل كوردات لإثراء اللحن).' },
+          { h: '4. الدور الجوهري للصمت في الموسيقى', p: 'لكل زمن نوتة علامة صمت مكافئة له تسمح للموسيقى بالتنفس وخلق التشويق والإحساس.' }
+        ],
+        'differents-types-musique': [
+          { h: '1. الموسيقى الكلاسيكية والعالمة (الغربية والشرقية)', p: 'تركز الكلاسيكية الغربية (باخ، موزارت، بيتهوفن، شوبان) على التدوين الدقيق والأوركسترا. ويقابلها في المغرب العربي الفن الأندلسي (النوبة، المالوف القسنطيني، الغرناطي التلمساني، والصنعة العاصمية).' },
+          { h: '2. البلوز والجاز والموسيقى الأفرو-أمريكية', p: 'يعتمد البلوز على 12 مازورة وسلم البلوز، بينما أحدث الجاز ثورة بالارتجال والإيقاع المرن والكوردات الغنية (7، 9، 13).' },
+          { h: '3. الروك والبوب والريغي والإلكترونية', p: 'يبرز الروك النبضتين 2 و4، والبوب يعتمد ألحاناً جذابة، والريغي يركز على الضربة العكسية، والإلكترونية تستعمل السينثسايزر والبرمجة.' },
+          { h: '4. الأنواع الموسيقية الكبرى في الجزائر', p: '• الشعبي (العاصمة): المندول والبانجو والبيانو والطار (العنقة، دحمان الحراشي)؛ • الراي (وهران): متجذر في البدوي والقصبة (خالد، مامي، حسني)؛ • القبائلي: شعر ملتزم وإيقاعات 6/8 (إيدير، معطوب الوناس، آيت منقلات)؛ • القناوي والديوان (الجنوب): القمبري والقراقب.' }
+        ],
+        'familles-instruments': [
+          { h: '1. عائلة الآلات الوترية', p: 'ينتج الصوت عن اهتزاز الأوتار: بالقوس (الكمان، الفيولونسيل)؛ بالنقر (الغيتار، المندول الجزائري، العود، البانجو)؛ بالطرق (البيانو).' },
+          { h: '2. عائلة آلات النفخ (الخشبية والنحاسية)', p: 'الخشبية: الناي، القصبة، الفلوت، الكلارينيت، الساكسفون. النحاسية: البوق (الترامبيت)، الترومبون، التوبا.' },
+          { h: '3. الإيقاعات والآلات الإلكترونية', p: 'الإيقاعات: الدربوكة، البندير، الطار، الطبول. الإلكترونية: السينثسايزر ولوحات المفاتيح الرقمية.' }
+        ],
+        'ton-et-demi-ton': [
+          { h: '1. تعريف البعد ونصف البعد', p: 'نصف البعد هو أصغر مسافة قياسية بين نوتتين متجاورتين (خانة واحدة على الغيتار أو مفتاحان متجاوران على البيانو). والبعد الكامل يساوي نصفي بعد (خانتان).' },
+          { h: '2. الأبعاد الطبيعية في سلم دو الكبير', p: 'دو ← ري = بعد • ري ← مي = بعد • مي ← فا = نصف بعد (لا يوجد مفتاح أسود بينهما!) • فا ← صول = بعد • صول ← لا = بعد • لا ← سي = بعد • سي ← دو = نصف بعد.' },
+          { h: '3. نصف البعد الكروماتيكي والدياتونيكي', p: 'الكروماتيكي يربط نوتتين بنفس الاسم (دو ← دو#)، أما الدياتونيكي فيربط نوتتين مختلفتين متتاليتين (مي ← فا).' },
+          { h: '4. أهمية الأبعاد في بناء السلالم', p: 'تسلسل الأبعاد يحدد هوية كل سلم: السلم الكبير (T-T-½-T-T-T-½)، والصغير الطبيعي (T-½-T-T-½-T-T)، وفي المقامات الشرقية والجزائرية يُقسم البعد إلى 4 أرباع (ربع تون = 50 سنت).' }
+        ],
+        'rythme-tempo-mesures': [
+          { h: '1. النبض والسرعة (BPM)', p: 'السرعة تُقاس بعدد النبضات في الدقيقة (BPM): بطيء Largo (40-60)، معتدل Andante/Moderato (76-120)، سريع Allegro (120-168)، سريع جداً Presto.' },
+          { h: '2. قراءة الميزان الموسيقي', p: 'الرقم العلوي يحدد عدد الأزمنة في كل مازورة، والسفلي يحدد شكل النوتة التي تساوي زمناً واحداً (4 = نوار، 8 = كروش).' },
+          { h: '3. الموازين الثنائية والثلاثية وإيقاع 6/8 الجزائري', p: 'في الموازين الثنائية (2/4، 3/4، 4/4) ينقسم الزمن إلى اثنين. وفي الثلاثية (6/8) ينقسم إلى ثلاثة، وهو ما يمنح الموسيقى القبائلية والعلاوية حركتها الراقصة.' },
+          { h: '4. السينكوب والضربة العكسية', p: 'العزف على الزمن الضعيف بعد صمت يخلق ضربة عكسية (الريغي)، ومد النوتة من زمن ضعيف إلى قوي يخلق تفاعلاً إيقاعياً ديناميكياً (السينكوب).' }
+        ],
+        'solfege-complet': [
+          { h: '1. المدرج الموسيقي والمفاتيح', p: 'يتكون المدرج من 5 أسطر و4 فسحات من الأسفل إلى الأعلى. يحدد مفتاح صول (𝄞) نوتة Sol4 على السطر الثاني، ومفتاح فا (𝄢) نوتة Fa3 على السطر الرابع.' },
+          { h: '2. القيم الزمنية للنوتات والصمت', p: 'المستديرة = 4 أزمنة، البيضاء = 2، السوداء = 1، ذات السن = ½، ذات السنين = ¼. النقطة بعد النوتة تضيف نصف قيمتها.' },
+          { h: '3. علامات التحويل ودائرة الخامسات', p: 'الدييز (#) يرفع نصف تون، البيمول (♭) يخفض نصف تون، والبيكار (♮) يلغيهما. ترتيب الدييزات: فا-دو-صول-ري-لا-مي-سي، والبيمولات عكسها.' }
+        ],
+        'harmonie-accords': [
+          { h: '1. بنية السلم الكبير والصغير الطبيعي', p: 'السلم الكبير: T-T-½-T-T-T-½. السلم الصغير الطبيعي (مثل لا مينور): T-½-T-T-½-T-T.' },
+          { h: '2. المسافات الموسيقية الأساسية', p: 'ثالثة صغرى = 3 أنصاف بعد • ثالثة كبرى = 4 • رابعة تامة = 5 • خامسة تامة = 7 • أوكتاف = 12.' },
+          { h: '3. بناء الكوردات الثلاثية والرباعية', p: 'ماجور = الأساس + ثالثة كبرى + خامسة تامة • مينور = الأساس + ثالثة صغرى + خامسة تامة • السابعة السائدة = ماجور + سابعة صغرى • Sus4 = الأساس + رابعة تامة + خامسة تامة.' }
+        ],
+        'progressions-accords-composition': [
+          { h: '1. درجات السلم الكبير السبع', p: 'في سلم دو الكبير: I = C • ii = Dm • iii = Em • IV = F • V = G • vi = Am • vii° = Bdim. تنطبق نفس القاعدة على جميع السلالم.' },
+          { h: '2. التسلسل العالمي I – V – vi – IV', p: 'في دو الكبير: C → G → Am → F، وهو التسلسل الأشهر في البوب والروك عالمياً.' },
+          { h: '3. القفلة الأندلسية والشعبية (i – VII – VI – V)', p: 'في لا مينور: Am → G → F → E (أو E7)، وتمنح فوراً طابعاً متوسطياً وشرقياً مثالياً لمقام الحجاز أو الكرد.' },
+          { h: '4. بنية الأغنية الحديثة', p: 'مقدمة (Intro) ← كوبليه (Verse) ← تمهيد ← لازمة/لازمة غنائية (Chorus) ← جسر موسيقي/صولو ← خاتمة.' }
+        ],
+        'guide-complet-piano': [
+          { h: '1. الوضعية وترقيم الأصابع', p: 'اجلس أمام منتصف البيانو (Do4) بأكتاف مسترخية وأصابع مقوسة قليلاً. الترقيم من 1 إلى 5: الإبهام (1)، السبابة (2)، الوسطى (3)، البنصر (4)، الخنصر (5).' },
+          { h: '2. تقنية مرور الإبهام', p: 'لعزف سلم دو الكبير بسلاسة باليد اليمنى: اعزف دو(1)، ري(2)، مي(3)، ثم مرّر الإبهام من تحت لعزف فا(1)، صول(2)، لا(3)، سي(4)، دو5(5).' },
+          { h: '3. انقلابات الكوردات', p: 'يمكن عزف كورد دو الكبير بثلاث وضعيات لتجنب القفزات الكبيرة عند الانتقال بين الكوردات.' },
+          { h: '4. مرافقة اليد اليسرى', p: 'كوردات متزامنة، أو باص ثم كورد، أو أربيج متقطع (الأساس - الخامسة - الأوكتاف).' }
+        ],
+        'guide-complet-guitare': [
+          { h: '1. الدوزان القياسي وأوتار الغيتار', p: 'من الأغلظ (الأعلى) إلى الأرقّ (الأسفل): E2 – A2 – D3 – G3 – B3 – E4. كل خانة ترفع النغمة نصف تون، والخانة 12 هي الأوكتاف.' },
+          { h: '2. إيقاعات اليد اليمنى (Strumming)', p: 'حافظ على حركة المعصم بانتظام. النمط العالمي للبوب والفولك: أسفل – أسفل – أعلى – أعلى – أسفل – أعلى (↓ ↓ ↑ ↑ ↓ ↑).' },
+          { h: '3. العزف بالأصابع (Fingerpicking)', p: 'الإبهام للأوتار الغليظة (E, A, D)، السبابة لوتر G، الوسطى لوتر B، البنصر لوتر E الحاد (مثالي لأسلوب إيدير).' },
+          { h: '4. الكوردات المحجوزة (Barré)', p: 'ضع السبابة بشكل مسطح خلف الفريت مباشرة لتعمل كحاجز متحرك ينقل أشكال E أو A على طول الزند.' }
+        ],
+        'oreille-musicale-chant': [
+          { h: '1. الأذن النسبية والمطلقة', p: 'الأذن النسبية يمكن تطويرها لدى كل موسيقي بالتدرب على تمييز المسافات بين النوتات وربطها بألحان معروفة.' },
+          { h: '2. التنفس الحجابي لدعم الصوت', p: 'تنفس من أسفل الأضلاع والبطن بدلاً من رفع الأكتاف للحصول على تحكم وثبات في الجمل الطويلة.' },
+          { h: '3. الطبقات الصوتية', p: 'أصوات النساء (من الأعلى للأخفض): سوبرانو، ميتزو سوبرانو، ألتو. أصوات الرجال: تينور، باريتون، باص.' },
+          { h: '4. الزخارف الشرقية والجزائرية (العُرب)', p: 'في الغناء الشعبي والأندلسي والراي، تُزيَّن النوتات الطويلة بتموجات وعُرب صوتية سريعة ومعبرة.' }
+        ],
+        'percussions-algeriennes': [
+          { h: '1. آلات الإيقاع الجزائرية', p: '• الدربوكة: صوت عميق وحاد؛ • البندير: إطار خشبي مزود بأوتار داخلية تعطي رنيناً مميزاً؛ • الطار: أساسي في الشعبي والأندلسي؛ • القراقب: صاجات معدنية في الديوان والقناوي.' },
+          { h: '2. الضربات الأساسية (دوم، تاك، ساك)', p: '• دوم: ضربة عميقة في الوسط؛ • تاك: ضربة حادة على الحافة؛ • ساك: ضربة مكتومة في الوسط.' },
+          { h: '3. أبرز الإيقاعات الجزائرية والشرقية', p: 'الملفوف (2/4)، المقسوم (4/4)، البروالي والشعبي، وإيقاع 6/8 القبائلي الذي يبرز النبضتين 1 و4.' }
+        ],
+        'chaabi-mandole': [
+          { h: '1. دوزان المندول الشعبي (5 أوتار مزدوجة)', p: 'ابتُكر في الجزائر العاصمة في ثلاثينيات القرن الماضي مع الحاج امحمد العنقة، ويُدوزن من الحاد إلى الغليظ: D4 – A3 – D3 – G2 – C2.' },
+          { h: '2. الاستخبار وطبوع الشعبي', p: 'الاستخبار هو تمهيد آلي ارتجالي حر يمهّد لدخول الإيقاع (الانقلاب، الانصراف، الخلاص).' },
+          { h: '3. أعلام الفن الجزائري', p: 'الحاج امحمد العنقة رائد الشعبي، دحمان الحراشي صاحب «يا رايح»، وإيدير الذي وصل بالأغنية القبائلية إلى العالمية بأغنية «أفافا إينوفا».' }
+        ],
+        'maqamat-quarts': [
+          { h: '1. ما هو ربع التون؟', p: 'يُخفض ربع التون (نصف البيمول ½♭) النغمة بمقدار 50 سنت، وهو ما يمنح الموسيقى الجزائرية والشرقية روحها وطابعها الفريد.' },
+          { h: '2. المقامات الأربعة الأساسية', p: 'الحجاز (ثانية زائدة بين الدرجة الثانية والثالثة)، الرست (Mi½♭ و Si½♭)، البياتي (يبدأ بـ Re-Mi½♭-Fa-Sol)، والنهاوند (يشبه السلم الصغير الغربي).' }
+        ]
+      }
+    };
+
     function openCourseLesson(courseId) {
-      const c = ACADEMY_COURSES.find(x => x.id === courseId);
+      const raw = ACADEMY_COURSES.find(x => x.id === courseId);
       const reader = document.getElementById('course-reader');
-      if (!c || !reader) return;
+      if (!raw || !reader) return;
+      const c = getLocalizedCourse(raw);
+      const chapters = (CHAPTERS_I18N[currentLang] && CHAPTERS_I18N[currentLang][courseId]) ? CHAPTERS_I18N[currentLang][courseId] : raw.chapters;
+      const listenLbl = currentLang === 'ar' ? 'استمع للمثال' : (currentLang === 'en' ? 'Listen to example' : "Écouter l'exemple");
+      const validateLbl = currentLang === 'ar' ? 'إتمام (+50 XP)' : (currentLang === 'en' ? 'Complete (+50 XP)' : 'Valider (+50 XP)');
+
       reader.classList.remove('hidden');
       reader.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
@@ -2422,13 +2588,13 @@
             <h3 class="font-display text-2xl font-extrabold">${c.title}</h3>
           </div>
           <div class="flex gap-2">
-            <button onclick="playDemoMidis('${c.id}')" class="px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-extrabold"><i class="fa-solid fa-volume-high me-1"></i> Écouter l'exemple</button>
-            <button onclick="completeCourse('${c.id}')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">Valider (+50 XP)</button>
+            <button onclick="playDemoMidis('${c.id}')" class="px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-extrabold"><i class="fa-solid fa-volume-high me-1"></i> ${listenLbl}</button>
+            <button onclick="completeCourse('${c.id}')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">${validateLbl}</button>
             <button onclick="document.getElementById('course-reader').classList.add('hidden')" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">✕</button>
           </div>
         </div>
         <div class="space-y-4">
-          ${c.chapters.map(ch => `
+          ${chapters.map(ch => `
             <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5">
               <h4 class="font-extrabold text-sm text-emerald-500">${ch.h}</h4>
               <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${ch.p}</p>

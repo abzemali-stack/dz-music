@@ -132,10 +132,11 @@
       }
     }
     /* === CORRECTION AFFICHAGE ARABE (RTL) === */
+    /* === CORRECTION AFFICHAGE ARABE (RTL) === */
     html[dir="rtl"] body,
     html[dir="rtl"] * {
       letter-spacing: 0 !important;
-      font-family: 'Segoe UI', Tahoma, 'Noto Sans Arabic', Arial, sans-serif;
+      font-family: 'Segoe UI', Tahoma, 'Noto Sans Arabic', Arial, sans-serif !important;
     }
   </style>
 </head>
@@ -2377,7 +2378,31 @@
       const byTitle = ACADEMY_BY_TITLE[currentLang] && ACADEMY_BY_TITLE[currentLang][c.title];
       return byTitle ? { ...c, ...byTitle } : c;
     }
-
+    function renderAcademyCourses(filter = 'ALL') {
+      const grid = document.getElementById('academy-grid');
+      if (!grid) return;
+      const openLbl = currentLang === 'ar' ? 'افتح الدرس' : (currentLang === 'en' ? 'Open Lesson' : 'Ouvrir le cours');
+      const list = filter === 'ALL' ? ACADEMY_COURSES : ACADEMY_COURSES.filter(c => c.cat === filter);
+      grid.innerHTML = list.map(raw => {
+        const c = getLocalizedCourse(raw);
+        return `
+        <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold ${c.cat === 'DZ' ? 'bg-amber-500/20 text-amber-500' : 'bg-sky-500/20 text-sky-500'}">${c.level}</span>
+              ${userState.completedCourses.includes(c.id) ? '<span class="text-xs font-extrabold text-emerald-500"><i class="fa-solid fa-circle-check"></i></span>' : ''}
+            </div>
+            <h3 class="font-display font-extrabold text-lg">${c.title}</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${c.summary}</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="openCourseLesson('${c.id}')" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">${openLbl}</button>
+            <button onclick="playDemoMidis('${c.id}')" class="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold"><i class="fa-solid fa-volume-high"></i></button>
+          </div>
+        </div>
+      `;
+      }).join('');
+    }
     function playDemoMidis(courseId) {
       const c = ACADEMY_COURSES.find(x => x.id === courseId);
       if (!c) return;

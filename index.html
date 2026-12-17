@@ -2863,7 +2863,7 @@
                       </div>
                       <div class="flex items-center gap-2">
                         <button onclick="playSongChordProgression('${s.chords.replace(/'/g, '')}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold"><i class="fa-solid fa-play me-1"></i> ${t('listenChordsBtn')}</button>
-                        <button onclick="deleteUserSong(${idx})" class="px-2.5 py-2 rounded-xl bg-rose-500/15 text-rose-500 text-xs font-bold" title="Supprimer"><i class="fa-solid fa-trash"></i></button>
+                        ${(!s.uid || s.uid === window.dzUid) ? `<button onclick="deleteUserSong(${idx})" class="px-2.5 py-2 rounded-xl bg-rose-500/15 text-rose-500 text-xs font-bold" title="Supprimer"><i class="fa-solid fa-trash"></i></button>` : ''}
                       </div>
                     </div>
                     ${s.lyrics ? `<pre class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 text-xs whitespace-pre-wrap font-mono">${s.lyrics}</pre>` : ''}

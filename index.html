@@ -2262,36 +2262,120 @@
       }
     };
 
+   // Traductions des 9 cours restants (reconnus automatiquement par leur titre français)
+    const ACADEMY_BY_TITLE = {
+      en: {
+        'C’est quoi le Ton et le Demi-ton en Musique ?': {
+          level: 'Fundamental • Essential Base',
+          title: 'What is a Whole Step and Half Step in Music?',
+          summary: 'Understand musical pitch: whole steps, diatonic and chromatic half steps, how to spot them on piano and guitar, and how they build all scales.'
+        },
+        "C'est quoi le Ton et le Demi-ton en Musique ?": {
+          level: 'Fundamental • Essential Base',
+          title: 'What is a Whole Step and Half Step in Music?',
+          summary: 'Understand musical pitch: whole steps, diatonic and chromatic half steps, how to spot them on piano and guitar, and how they build all scales.'
+        },
+        'Harmonie, Intervalles & Construction des 72 Accords': {
+          level: 'Intermediate',
+          title: 'Harmony, Intervals & Building the 72 Chords',
+          summary: 'Understand whole/half steps, the major scale (T-T-½-T-T-T-½), intervals, and Major, Minor, 7th, Maj7, m7 and Sus4 chords.'
+        },
+        "Progressions d'Accords Magiques & Composition de Chansons": {
+          level: 'Intermediate • Composition',
+          title: 'Magic Chord Progressions & Songwriting',
+          summary: 'Learn to chain chords like pros: the 7 degrees of a key, the Pop I–V–vi–IV progression, the Andalusian/Chaâbi cadence (Am–G–F–E) and song structure.'
+        },
+        'Guide Complet du Piano : Posture, Doigtés, Main Gauche & Arpèges': {
+          level: 'Instrumental Practice • Piano',
+          title: 'Complete Piano Guide: Posture, Fingerings, Left Hand & Arpeggios',
+          summary: 'Progress quickly on the keyboard: finger numbering (1 to 5), thumb-under technique, chord inversions and left-hand accompaniment patterns.'
+        },
+        'Guide Complet de la Guitare : Rythmiques, Arpèges & Accords Barrés': {
+          level: 'Instrumental Practice • Guitar',
+          title: 'Complete Guitar Guide: Strumming, Arpeggios & Barre Chords',
+          summary: 'Everything to master acoustic guitar: standard tuning, reading chord diagrams, strumming patterns, Idir-style fingerpicking and barre chords.'
+        },
+        "L'Oreille Musicale & le Chant : Justesse, Respiration & Tessitures": {
+          level: 'Ear Training & Voice',
+          title: 'Musical Ear & Singing: Pitch, Breathing & Vocal Ranges',
+          summary: 'Develop relative pitch to recognize chords and melodies by ear, and learn vocal technique basics (diaphragmatic breathing, vibrato and ranges).'
+        },
+        'Les Percussions Algériennes : Derbouka, Bendir, Tar & Rythmes DZ': {
+          level: 'DZ Special • Rhythms & Percussion',
+          title: 'Algerian Percussion: Derbouka, Bendir, Tar & DZ Rhythms',
+          summary: 'Learn the fundamental strokes (Doum, Tak, Sak) and iconic Algerian rhythm cycles: Malfouf, Maqsoum, Saïdi, Berwali, Zendani and Kabyle 6/8.'
+        },
+        'Le Mandole Chaâbi 5 Files & Patrimoine Algérien': {
+          level: 'DZ Special',
+          title: 'The 5-Course Chaâbi Mandole & Algerian Heritage',
+          summary: 'Tuning of the 5-course Algerian Mandole, Istikhbar techniques, 6/8 Kabyle/Chaâbi rhythms and great figures (El Anka, Dahmane El Harrachi, Idir).'
+        },
+        'Les Maqâmât & Quarts de Ton (Rast, Bayati, Hijaz, Sikah)': {
+          level: 'DZ & Oriental Special',
+          title: 'Maqâmât & Quarter Tones (Rast, Bayati, Hijaz, Sikah)',
+          summary: 'Master tetrachords (Ajnas), the half-flat (-50 cents) and applying Maqâmât on Piano and Mandole.'
+        }
+      },
+      ar: {
+        'C’est quoi le Ton et le Demi-ton en Musique ?': {
+          level: 'أساسي • قاعدة جوهرية',
+          title: 'ما هو البعد ونصف البعد في الموسيقى؟',
+          summary: 'افهم درجة الصوت الموسيقي: البعد الكامل، نصف البعد، كيفية تحديدها على البيانو والغيتار، وكيف تُبنى منها كل السلالم.'
+        },
+        "C'est quoi le Ton et le Demi-ton en Musique ?": {
+          level: 'أساسي • قاعدة جوهرية',
+          title: 'ما هو البعد ونصف البعد في الموسيقى؟',
+          summary: 'افهم درجة الصوت الموسيقي: البعد الكامل، نصف البعد، كيفية تحديدها على البيانو والغيتار، وكيف تُبنى منها كل السلالم.'
+        },
+        'Harmonie, Intervalles & Construction des 72 Accords': {
+          level: 'متوسط',
+          title: 'الهارموني، المسافات وبناء 72 كورد',
+          summary: 'افهم الأبعاد وأنصاف الأبعاد، السلم الكبير (T-T-½-T-T-T-½)، المسافات الموسيقية وكوردات الماجور، المينور، 7، Maj7، m7 و Sus4.'
+        },
+        "Progressions d'Accords Magiques & Composition de Chansons": {
+          level: 'متوسط • تأليف',
+          title: 'تسلسلات الكوردات السحرية وتأليف الأغاني',
+          summary: 'تعلم ربط الكوردات كالمحترفين: درجات السلم السبع، تسلسل البوب I–V–vi–IV، القفلة الأندلسية/الشعبية (Am–G–F–E) وبنية الأغنية.'
+        },
+        'Guide Complet du Piano : Posture, Doigtés, Main Gauche & Arpèges': {
+          level: 'تطبيق على الآلة • بيانو',
+          title: 'الدليل الكامل للبيانو: الوضعية، الأصابع، اليد اليسرى والأربيج',
+          summary: 'تقدم بسرعة على لوحة المفاتيح: ترقيم الأصابع (1 إلى 5)، تقنية مرور الإبهام، انقلابات الكوردات ومرافقة اليد اليسرى.'
+        },
+        'Guide Complet de la Guitare : Rythmiques, Arpèges & Accords Barrés': {
+          level: 'تطبيق على الآلة • غيتار',
+          title: 'الدليل الكامل للغيتار: الإيقاعات، الأربيج والكوردات المحجوزة',
+          summary: 'كل ما تحتاجه لإتقان الغيتار: الدوزان القياسي، قراءة الرسوم البيانية، أنماط الإيقاع، العزف بأسلوب إيدير والكوردات المحجوزة (Barré).'
+        },
+        "L'Oreille Musicale & le Chant : Justesse, Respiration & Tessitures": {
+          level: 'تدريب الأذن والصوت',
+          title: 'الأذن الموسيقية والغناء: الدقة، التنفس والطبقات الصوتية',
+          summary: 'طور أذنك الموسيقية لتمييز الكوردات والألحان سماعيًا، وتعلم أساسيات الغناء (التنفس الحجابي، الفيبراتو والطبقات).'
+        },
+        'Les Percussions Algériennes : Derbouka, Bendir, Tar & Rythmes DZ': {
+          level: 'خاص بالجزائر • إيقاعات',
+          title: 'الإيقاعات الجزائرية: الدربوكة، البندير، الطار والإيقاعات الشعبية',
+          summary: 'تعلم الضربات الأساسية (دوم، تاك، ساك) والدورات الإيقاعية الجزائرية: الملفوف، المقسوم، الصعيدي، البروالي، الزنداني و 6/8 القبائلي.'
+        },
+        'Le Mandole Chaâbi 5 Files & Patrimoine Algérien': {
+          level: 'خاص بالجزائر DZ',
+          title: 'المندول الشعبي (5 أوتار مزدوجة) والتراث الجزائري',
+          summary: 'دوزان المندول الجزائري، تقنيات الاستخبار، إيقاعات 6/8 القبائلية والشعبية وأعلام الفن (العنقة، دحمان الحراشي، إيدير).'
+        },
+        'Les Maqâmât & Quarts de Ton (Rast, Bayati, Hijaz, Sikah)': {
+          level: 'خاص بالجزائر والشرق',
+          title: 'المقامات وأرباع الصوت (الرست، البياتي، الحجاز، السيكاه)',
+          summary: 'أتقن الأجناس الموسيقية، نصف البيمول (-50 سنت) وتطبيق المقامات على البيانو والمندول.'
+        }
+      }
+    };
+
     function getLocalizedCourse(c) {
       if (currentLang === 'fr') return c;
-      const tr = ACADEMY_I18N[currentLang] && ACADEMY_I18N[currentLang][c.id];
-      return tr ? { ...c, ...tr } : c;
-    }
-
-    function renderAcademyCourses(filter = 'ALL') {
-      const grid = document.getElementById('academy-grid');
-      if (!grid) return;
-      const openLbl = currentLang === 'ar' ? 'افتح الدرس' : (currentLang === 'en' ? 'Open Lesson' : 'Ouvrir le cours');
-      const list = filter === 'ALL' ? ACADEMY_COURSES : ACADEMY_COURSES.filter(c => c.cat === filter);
-      grid.innerHTML = list.map(raw => {
-        const c = getLocalizedCourse(raw);
-        return `
-        <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between space-y-4">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold ${c.cat === 'DZ' ? 'bg-amber-500/20 text-amber-500' : 'bg-sky-500/20 text-sky-500'}">${c.level}</span>
-              ${userState.completedCourses.includes(c.id) ? '<span class="text-xs font-extrabold text-emerald-500"><i class="fa-solid fa-circle-check"></i></span>' : ''}
-            </div>
-            <h3 class="font-display font-extrabold text-lg">${c.title}</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${c.summary}</p>
-          </div>
-          <div class="flex gap-2">
-            <button onclick="openCourseLesson('${c.id}')" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">${openLbl}</button>
-            <button onclick="playDemoMidis('${c.id}')" class="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold"><i class="fa-solid fa-volume-high"></i></button>
-          </div>
-        </div>
-      `;
-      }).join('');
+      const byId = ACADEMY_I18N[currentLang] && ACADEMY_I18N[currentLang][c.id];
+      if (byId) return { ...c, ...byId };
+      const byTitle = ACADEMY_BY_TITLE[currentLang] && ACADEMY_BY_TITLE[currentLang][c.title];
+      return byTitle ? { ...c, ...byTitle } : c;
     }
 
     function playDemoMidis(courseId) {

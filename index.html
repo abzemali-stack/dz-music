@@ -1708,25 +1708,25 @@
     // 4. THÉORIE MUSICALE (TEMPS, PORTÉE INTERACTIVE & MÉTRONOME)
     // =========================================================================
     const STAFF_NOTES = [
-      { id: 'C4', name: 'Do4', y: 110, ledger: true },
-      { id: 'D4', name: 'Ré4', y: 100, ledger: false },
-      { id: 'E4', name: 'Mi4', y: 90, ledger: false },
-      { id: 'F4', name: 'Fa4', y: 80, ledger: false },
-      { id: 'G4', name: 'Sol4', y: 70, ledger: false },
-      { id: 'A4', name: 'La4', y: 60, ledger: false },
-      { id: 'B4', name: 'Si4', y: 50, ledger: false },
-      { id: 'C5', name: 'Do5', y: 40, ledger: false },
-      { id: 'D5', name: 'Ré5', y: 30, ledger: false },
-      { id: 'E5', name: 'Mi5', y: 20, ledger: false }
+      { id: 'C4', name: 'Do4', y: 120, ledger: true },
+      { id: 'D4', name: 'Ré4', y: 110, ledger: false },
+      { id: 'E4', name: 'Mi4', y: 100, ledger: false },
+      { id: 'F4', name: 'Fa4', y: 90, ledger: false },
+      { id: 'G4', name: 'Sol4', y: 80, ledger: false },
+      { id: 'A4', name: 'La4', y: 70, ledger: false },
+      { id: 'B4', name: 'Si4', y: 60, ledger: false },
+      { id: 'C5', name: 'Do5', y: 50, ledger: false },
+      { id: 'D5', name: 'Ré5', y: 40, ledger: false },
+      { id: 'E5', name: 'Mi5', y: 30, ledger: false }
     ];
 
-    let targetGameNote = STAFF_NOTES[4];
+    let targetGameNote = STAFF_NOTES[4]; // Sol4 (maintenant bien sur la 2e ligne y=80)
     let composedStaffNotes = [
-      { id: 'C4', name: 'Do4', y: 110, ledger: true, beats: 1 },
-      { id: 'E4', name: 'Mi4', y: 90, ledger: false, beats: 1 },
-      { id: 'G4', name: 'Sol4', y: 70, ledger: false, beats: 0.5 },
-      { id: 'A4', name: 'La4', y: 60, ledger: false, beats: 0.5 },
-      { id: 'G4', name: 'Sol4', y: 70, ledger: false, beats: 1 }
+      { id: 'C4', name: 'Do4', y: 120, ledger: true, beats: 1 },
+      { id: 'E4', name: 'Mi4', y: 100, ledger: false, beats: 1 },
+      { id: 'G4', name: 'Sol4', y: 80, ledger: false, beats: 0.5 },
+      { id: 'A4', name: 'La4', y: 70, ledger: false, beats: 0.5 },
+      { id: 'G4', name: 'Sol4', y: 80, ledger: false, beats: 1 }
     ];
     let selectedBeatDuration = 1;
     let playingStaffIndex = -1;

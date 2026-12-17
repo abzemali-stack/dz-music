@@ -2194,12 +2194,88 @@
         ]
       }
     ];
+    // Traductions des cours (EN & AR)
+    const ACADEMY_I18N = {
+      en: {
+        'cest-quoi-la-musique': {
+          level: 'Universal Introduction • Foundations',
+          title: 'What is Music? (Science, Art & The 3 Pillars)',
+          summary: 'Discover the complete definition of music: how a musical sound is born, the 4 acoustic properties of sound (pitch, duration, intensity, timbre), and the 3 fundamental pillars (Melody, Rhythm, Harmony).'
+        },
+        'differents-types-musique': {
+          level: 'General Culture • World & DZ Panorama',
+          title: 'Different Types and Genres of Music (World & Algeria)',
+          summary: 'A journey through major musical movements: Classical, Jazz, Blues, Rock, Pop, Electronic, and Algerian heritage (Chaâbi, Andalusian, Raï, Kabyle, Gnawa/Diwan).'
+        },
+        'familles-instruments': {
+          level: 'Organology • Instrument Discovery',
+          title: 'The Great Families of Musical Instruments',
+          summary: 'Understand how each instrument produces sound: Strings (bowed, plucked, struck), Winds (woodwinds and brass), Percussion, and traditional Algerian instruments.'
+        },
+        'ton-demi-ton': {
+          level: 'Fundamental • Essential Base',
+          title: 'What is a Whole Step and Half Step in Music?',
+          summary: 'Understand musical pitch: whole steps, diatonic and chromatic half steps, how to spot them on piano and guitar, and how they build all scales.'
+        },
+        'rythme-tempo-mesures': {
+          level: 'Fundamental • Rhythm & Meter',
+          title: 'Rhythm, Tempo (BPM) and Time Signatures (2/4, 3/4, 4/4, 6/8)',
+          summary: 'Master musical pulse, BPM tempo, binary vs ternary meters, strong/weak beats, and Algeria’s iconic 6/8 signature.'
+        },
+        'solfege-complet': {
+          level: 'Beginner → Advanced',
+          title: 'Complete Music Theory: Staff, Clefs, Durations & Key Signatures',
+          summary: 'Master the 5 lines of the staff, treble and bass clefs, note values (whole, half, quarter, eighth), rests, and the circle of fifths.'
+        }
+      },
+      ar: {
+        'cest-quoi-la-musique': {
+          level: 'مقدمة شاملة • الأساسيات',
+          title: 'ما هي الموسيقى؟ (العلم، الفن والأركان الثلاثة)',
+          summary: 'اكتشف التعريف الكامل للموسيقى: كيف ينشأ الصوت الموسيقي، الخصائص الفيزيائية الأربع للصوت (الطبقة، المدة، الشدة، الطابع)، والأركان الثلاثة (اللحن، الإيقاع، الهارموني).'
+        },
+        'differents-types-musique': {
+          level: 'ثقافة عامة • بانوراما عالمية وجزائرية',
+          title: 'مختلف أنواع وأنماط الموسيقى (العالم والجزائر)',
+          summary: 'رحلة عبر أبرز التيارات الموسيقية: الكلاسيكية، الجاز، البلوز، الروك، البوب، الإلكترونية، والتراث الجزائري (الشعبي، الأندلسي، الراي، القبائلي، القناوي/الديوان).'
+        },
+        'familles-instruments': {
+          level: 'علم الآلات • اكتشاف الآلات الموسيقية',
+          title: 'العائلات الكبرى للآلات الموسيقية',
+          summary: 'افهم كيف تصدر كل آلة الصوت: الوتريات، آلات النفخ (الخشبية والنحاسية)، الإيقاعات، والآلات التقليدية الجزائرية.'
+        },
+        'ton-demi-ton': {
+          level: 'أساسي • قاعدة جوهرية',
+          title: 'ما هو البعد ونصف البعد في الموسيقى؟',
+          summary: 'افهم درجة الصوت الموسيقي: البعد الكامل، نصف البعد، كيفية تحديدها على البيانو والغيتار، وكيف تُبنى منها كل السلالم.'
+        },
+        'rythme-tempo-mesures': {
+          level: 'أساسي • الإيقاع والميزان',
+          title: 'الإيقاع، السرعة (BPM) والموازين (2/4, 3/4, 4/4, 6/8)',
+          summary: 'أتقن النبض الموسيقي، ضبط السرعة (BPM)، الفرق بين الموازين الثنائية والثلاثية، وإيقاع 6/8 الجزائري الشهير.'
+        },
+        'solfege-complet': {
+          level: 'مبتدئ ← متقدم',
+          title: 'الصولفيج الكامل: المدرج، المفاتيح، المدد الزمنية ودليل المقام',
+          summary: 'أتقن أسطر المدرج الخمسة، مفتاح صول وفا، القيم الزمنية للنوتات، علامات الصمت ودائرة الخامسات.'
+        }
+      }
+    };
+
+    function getLocalizedCourse(c) {
+      if (currentLang === 'fr') return c;
+      const tr = ACADEMY_I18N[currentLang] && ACADEMY_I18N[currentLang][c.id];
+      return tr ? { ...c, ...tr } : c;
+    }
 
     function renderAcademyCourses(filter = 'ALL') {
       const grid = document.getElementById('academy-grid');
       if (!grid) return;
+      const openLbl = currentLang === 'ar' ? 'افتح الدرس' : (currentLang === 'en' ? 'Open Lesson' : 'Ouvrir le cours');
       const list = filter === 'ALL' ? ACADEMY_COURSES : ACADEMY_COURSES.filter(c => c.cat === filter);
-      grid.innerHTML = list.map(c => `
+      grid.innerHTML = list.map(raw => {
+        const c = getLocalizedCourse(raw);
+        return `
         <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between space-y-4">
           <div class="space-y-2">
             <div class="flex items-center justify-between">
@@ -2210,11 +2286,12 @@
             <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${c.summary}</p>
           </div>
           <div class="flex gap-2">
-            <button onclick="openCourseLesson('${c.id}')" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">Ouvrir le cours</button>
+            <button onclick="openCourseLesson('${c.id}')" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">${openLbl}</button>
             <button onclick="playDemoMidis('${c.id}')" class="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold"><i class="fa-solid fa-volume-high"></i></button>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function playDemoMidis(courseId) {

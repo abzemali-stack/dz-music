@@ -2375,8 +2375,10 @@
       if (currentLang === 'fr') return c;
       const byId = ACADEMY_I18N[currentLang] && ACADEMY_I18N[currentLang][c.id];
       if (byId) return { ...c, ...byId };
-      const byTitle = ACADEMY_BY_TITLE[currentLang] && ACADEMY_BY_TITLE[currentLang][c.title];
+      const titleClean = c.title.replace(/’/g, "'");
+      const byTitle = ACADEMY_BY_TITLE[currentLang] && (ACADEMY_BY_TITLE[currentLang][c.title] || ACADEMY_BY_TITLE[currentLang][titleClean]);
       return byTitle ? { ...c, ...byTitle } : c;
+    }
     }
     function renderAcademyCourses(filter = 'ALL') {
       const grid = document.getElementById('academy-grid');

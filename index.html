@@ -2379,7 +2379,6 @@
       const byTitle = ACADEMY_BY_TITLE[currentLang] && (ACADEMY_BY_TITLE[currentLang][c.title] || ACADEMY_BY_TITLE[currentLang][titleClean]);
       return byTitle ? { ...c, ...byTitle } : c;
     }
-    }
     function renderAcademyCourses(filter = 'ALL') {
       const grid = document.getElementById('academy-grid');
       if (!grid) return;

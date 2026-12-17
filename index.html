@@ -1047,7 +1047,7 @@
         osc.stop(now + duration + 0.05);
         osc2.stop(now + duration + 0.05);
 
-        setTimeout(() => pulseAudioBars(Math.min(500, duration * 600)), delay * 1000);
+        setTimeout(() => pulseAudioBars(Math.min(500, duration * 600)), delay * 1000);f
       } catch (err) {}
     }
 
@@ -2783,7 +2783,7 @@
       return clean.charAt(0).toUpperCase() + clean.slice(1);
     }
 
-    function addUserSong() {
+    async function addUserSong() {
       const title = document.getElementById('song-inp-title')?.value.trim();
       const artist = document.getElementById('song-inp-artist')?.value.trim();
       const style = document.getElementById('song-inp-style')?.value.trim();
@@ -2793,19 +2793,18 @@
         showToast('Veuillez saisir au moins le titre et l’artiste.');
         return;
       }
-      userSongsList.unshift({ title, artist, style: style || 'DZ', chords: chords || 'Am G F E', lyrics: lyrics || '' });
-      saveUserState();
-      renderSongsLibrary();
-      showToast('Chanson publiée avec succès !');
+      if (window.dzPublishSong) {
+        await window.dzPublishSong({ title, artist, style: style || 'DZ', chords: chords || 'Am G F E', lyrics: lyrics || '' });
+        showToast('Chanson publiée pour tous les membres !');
+      }
     }
 
-    function deleteUserSong(idx) {
-      userSongsList.splice(idx, 1);
-      saveUserState();
-      renderSongsLibrary();
+    async function deleteUserSong(idx) {
+      const s = userSongsList[idx];
+      if (!s || !s.id || !window.dzDeleteSong) return;
+      await window.dzDeleteSong(s.id);
       showToast('Chanson supprimée.');
     }
-
     function addUserCulture() {
       const name = document.getElementById('cult-inp-name')?.value.trim();
       const genre = document.getElementById('cult-inp-genre')?.value.trim();
@@ -3480,6 +3479,14 @@
       });
       window.dzToggleLike = (id, liked) => updateDoc(doc(db, 'posts', id), { likedBy: liked ? arrayRemove(currentUser.uid) : arrayUnion(currentUser.uid) });
       window.dzDeletePost = (id) => deleteDoc(doc(db, 'posts', id));
+      // --- Chansons partagées entre tous les membres
+      window.dzPublishSong = (song) => addDoc(collection(db, 'songs'), {
+        ...song,
+        uid: currentUser.uid,
+        author: (window.dzUser && window.dzUser.name || 'Musicien DZ').slice(0, 80),
+        createdAt: serverTimestamp()
+      });
+      window.dzDeleteSong = (id) => deleteDoc(doc(db, 'songs', id));
 
       onAuthStateChanged(auth, async (user) => {
         if (!user) {
@@ -3501,7 +3508,11 @@
 
           const q = query(collection(db, 'posts'), orderBy('createdAt', 'desc'), limit(50));
           unsubPosts = onSnapshot(q, (qs) => window.dzSetPosts(qs.docs.map(d => ({ id: d.id, ...d.data() }))), () => {});
-
+          const qSongs = query(collection(db, 'songs'), orderBy('createdAt', 'desc'), limit(100));
+          onSnapshot(qSongs, (qs) => {
+            userSongsList = qs.docs.map(d => ({ id: d.id, ...d.data() }));
+            renderSongsLibrary();
+          }, () => {});
           $('login-gate').classList.add('hidden');
           $('gate-pass').value = ''; $('gate-pass2').value = '';
           if (window.showToast) showToast('Bienvenue sur DZ Music, ' + name + ' !');
@@ -3512,6 +3523,7 @@
         }
       });
     }
+
   </script>
 </body>
 </html>

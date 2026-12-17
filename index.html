@@ -2860,7 +2860,126 @@
     function toggleTheme() {
       document.documentElement.classList.toggle('dark');
     }
+    // === AJOUT TRADUCTION AUTOMATIQUE (EN & AR) ===
+    const EXTRA_TR = {
+      en: {
+        'Ouvrir le cours': 'Open Lesson',
+        'Valider (+50 XP)': 'Complete (+50 XP)',
+        "Écouter l'exemple": 'Listen to example',
+        'Tous types': 'All types',
+        'Toutes (12)': 'All (12)',
+        'Arpège': 'Arpeggio',
+        'Réinitialiser': 'Reset',
+        'Mode Accord': 'Chord Mode',
+        'Notes Manche': 'Fretboard Notes',
+        'Ronde': 'Whole note',
+        'Blanche': 'Half note',
+        'Noire': 'Quarter note',
+        'Croche': 'Eighth note',
+        'Double-croche': 'Sixteenth note',
+        '4 temps complets': '4 full beats',
+        '2 temps': '2 beats',
+        '1 temps (pulsation)': '1 beat (pulse)',
+        '½ demi-temps': '½ half beat',
+        '¼ de temps': '¼ quarter beat',
+        '½ temps (Croche)': '½ beat (Eighth)',
+        '1 temps (Noire)': '1 beat (Quarter)',
+        '2 temps (Blanche)': '2 beats (Half)',
+        '4 temps (Ronde)': '4 beats (Whole)',
+        'Supprimer': 'Delete',
+        'Majeur': 'Major',
+        'Mineur': 'Minor',
+        '7e Dominante': 'Dominant 7th',
+        'Majeur 7': 'Major 7',
+        'Mineur 7': 'Minor 7'
+      },
+      ar: {
+        'Ouvrir le cours': 'افتح الدرس',
+        'Valider (+50 XP)': 'إتمام (+50 XP)',
+        "Écouter l'exemple": 'استمع للمثال',
+        'Tous types': 'كل الأنواع',
+        'Toutes (12)': 'الكل (12)',
+        'Arpège': 'أربيج',
+        'Réinitialiser': 'إعادة ضبط',
+        'Mode Accord': 'وضع الكورد',
+        'Notes Manche': 'نوتات الزند',
+        'Ronde': 'مستديرة (روند)',
+        'Blanche': 'بيضاء (بلانش)',
+        'Noire': 'سوداء (نوار)',
+        'Croche': 'ذات السن (كروش)',
+        'Double-croche': 'ذات السنين',
+        '4 temps complets': '4 أزمنة كاملة',
+        '2 temps': 'زمنان (2)',
+        '1 temps (pulsation)': 'زمن واحد (1)',
+        '½ demi-temps': 'نصف زمن (½)',
+        '¼ de temps': 'ربع زمن (¼)',
+        '½ temps (Croche)': 'نصف زمن (كروش)',
+        '1 temps (Noire)': 'زمن واحد (نوار)',
+        '2 temps (Blanche)': 'زمنان (بلانش)',
+        '4 temps (Ronde)': '4 أزمنة (روند)',
+        'Supprimer': 'حذف',
+        'Majeur': 'ماجور (كبير)',
+        'Mineur': 'مينور (صغير)',
+        '7e Dominante': 'سابعة سائدة',
+        'Majeur 7': 'ماجور 7',
+        'Mineur 7': 'مينور 7'
+      }
+    };
 
+    const PLACEHOLDER_TR = {
+      en: {
+        'Rechercher un accord (ex: Am, Lam, Sol7, Cmaj7)...': 'Search a chord (e.g. Am, G7, Cmaj7)...',
+        'Titre de la chanson...': 'Song title...',
+        'Artiste / Interprète...': 'Artist / Performer...',
+        'Style (Chaâbi, Kabyle, Raï, Pop...)': 'Style (Chaâbi, Kabyle, Raï, Pop...)',
+        'Accords (ex: Am G F E7 ou Lam Sol Fa Mi7)': 'Chords (e.g. Am G F E7)',
+        'Paroles avec accords au-dessus...': 'Lyrics with chords above...',
+        "Nom de l'artiste ou courant musical...": 'Artist name or musical genre...',
+        'Genre / Région...': 'Genre / Region...',
+        'Biographie, histoire ou instruments phares...': 'Biography, history, or main instruments...'
+      },
+      ar: {
+        'Rechercher un accord (ex: Am, Lam, Sol7, Cmaj7)...': 'ابحث عن كورد (مثال: Am, G7, Cmaj7)...',
+        'Titre de la chanson...': 'عنوان الأغنية...',
+        'Artiste / Interprète...': 'الفنان / المؤدي...',
+        'Style (Chaâbi, Kabyle, Raï, Pop...)': 'النمط (شعبي، قبائلي، راي، بوب...)',
+        'Accords (ex: Am G F E7 ou Lam Sol Fa Mi7)': 'الكوردات (مثال: Am G F E7)',
+        'Paroles avec accords au-dessus...': 'الكلمات مع الكوردات...',
+        "Nom de l'artiste ou courant musical...": 'اسم الفنان أو التيار الموسيقي...',
+        'Genre / Région...': 'النوع / المنطقة...',
+        'Biographie, histoire ou instruments phares...': 'السيرة الذاتية أو الآلات الرئيسية...'
+      }
+    };
+
+    function applyExtraTranslations() {
+      if (currentLang === 'fr') return;
+      const dict = EXTRA_TR[currentLang];
+      const phDict = PLACEHOLDER_TR[currentLang];
+      if (!dict) return;
+
+      document.querySelectorAll('button, span, div, h4').forEach(el => {
+        if (el.children.length === 0) {
+          const txt = el.textContent.trim();
+          if (dict[txt]) el.textContent = dict[txt];
+        }
+      });
+
+      document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
+        const ph = el.getAttribute('placeholder');
+        if (phDict && phDict[ph]) el.setAttribute('placeholder', phDict[ph]);
+      });
+    }
+
+    const _origSetLang = setAppLanguage;
+    setAppLanguage = function(lang) {
+      _origSetLang(lang);
+      setTimeout(applyExtraTranslations, 30);
+    };
+    const _origNav = navigateTo;
+    navigateTo = function(sec) {
+      _origNav(sec);
+      setTimeout(applyExtraTranslations, 30);
+    };
     window.addEventListener('DOMContentLoaded', () => {
       updateDashboardStats();
       setAppLanguage(currentLang);

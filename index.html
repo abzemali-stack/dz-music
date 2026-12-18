@@ -2926,31 +2926,136 @@
     // =========================================================================
     // 8. QUIZ INTERACTIF : 200 QUESTIONS • 10 ALÉATOIRES • CHRONO 10 SECONDES
     // =========================================================================
-    function build200QuestionsBank() {
-      const bank = [
-        { q: 'Combien de lignes comporte une portée musicale standard ?', opts: ['4 lignes', '5 lignes', '6 lignes', '7 lignes'], a: 1 },
-        { q: 'Sur quelle ligne se place la Clé de Sol (𝄞) ?', opts: ['1ère ligne', '2ème ligne', '3ème ligne', '4ème ligne'], a: 1 },
-        { q: 'Combien de temps vaut une Noire (♩) ?', opts: ['½ temps', '1 temps', '2 temps', '4 temps'], a: 1 },
-        { q: 'Combien de temps vaut une Croche (♪) ?', opts: ['¼ temps', '½ temps', '1 temps', '2 temps'], a: 1 },
-        { q: 'Combien de temps vaut une Ronde (𝅝) ?', opts: ['2 temps', '3 temps', '4 temps', '6 temps'], a: 2 },
-        { q: 'Combien de temps vaut une Blanche (𝅗𝅥) ?', opts: ['1 temps', '2 temps', '3 temps', '4 temps'], a: 1 },
-        { q: 'Combien de chœurs (files) possède le Mandole algérien traditionnel ?', opts: ['3 files', '4 files', '5 files', '6 files'], a: 2 },
-        { q: 'Quel est l’accordage classique du Mandole Chaâbi à 5 files (aigu → grave) ?', opts: ['Mi-Si-Sol-Ré-La', 'Ré4-La3-Ré3-Sol2-Do2', 'Do-Sol-Ré-La-Mi', 'La-Ré-Sol-Do-Fa'], a: 1 },
-        { q: 'Qui est considéré comme le père fondateur du Chaâbi algérois ?', opts: ['Idir', 'El Hadj M’Hamed El Anka', 'Cheb Khaled', 'Matoub Lounès'], a: 1 },
-        { q: 'Quel Maqâm se caractérise par une seconde augmentée entre le 2e et le 3e degré ?', opts: ['Maqâm Rast', 'Maqâm Hijaz', 'Maqâm Ajam', 'Maqâm Nahawand'], a: 1 },
-        { q: 'De combien de cents un quart de ton (½♭) abaisse-t-il une note ?', opts: ['25 cents', '50 cents', '100 cents', '200 cents'], a: 1 },
-        { q: 'Combien d’accords contient le dictionnaire complet de DZ Music ?', opts: ['24 accords', '48 accords', '72 accords', '96 accords'], a: 2 },
-        { q: 'Quelle est la formule d’une gamme majeure ?', opts: ['T-½-T-T-½-T-T', 'T-T-½-T-T-T-½', 'T-T-T-½-T-T-½', '½-T-T-T-½-T-T'], a: 1 },
-        { q: 'Comment s’appelle le prélude instrumental improvisé dans le Chaâbi ?', opts: ['Khlass', 'Istikhbar', 'Inqilab', 'Insiraf'], a: 1 },
-        { q: 'Quel est l’ordre exact des dièses à l’armure ?', opts: ['Si-Mi-La-Ré-Sol-Do-Fa', 'Fa-Do-Sol-Ré-La-Mi-Si', 'Do-Ré-Mi-Fa-Sol-La-Si', 'Sol-Ré-La-Mi-Si-Fa-Do'], a: 1 },
-        { q: 'Quel est l’ordre exact des bémols à l’armure ?', opts: ['Fa-Do-Sol-Ré-La-Mi-Si', 'Si-Mi-La-Ré-Sol-Do-Fa', 'Mi-La-Ré-Sol-Do-Fa-Si', 'La-Ré-Sol-Do-Fa-Si-Mi'], a: 1 },
-        { q: 'Qui a composé et interprété "Ya Rayah" ?', opts: ['Dahmane El Harrachi', 'Cheb Hasni', 'Akli Yahiatene', 'Lounis Aït Menguellet'], a: 0 },
-        { q: 'Qui est l’auteur du chef-d’œuvre kabyle "A Vava Inouva" ?', opts: ['Idir', 'Takfarinas', 'Ferhat Mehenni', 'Djamel Allam'], a: 0 },
-        { q: 'Combien de demi-tons contient une quinte juste ?', opts: ['5 demi-tons', '6 demi-tons', '7 demi-tons', '8 demi-tons'], a: 2 },
-        { q: 'Combien de demi-tons contient une octave ?', opts: ['8 demi-tons', '10 demi-tons', '12 demi-tons', '14 demi-tons'], a: 2 }
-      ];
+    // =========================================================================
+    // 8. QUIZ INTERACTIF : 200 QUESTIONS TRADUITES (FR / EN / AR)
+    // =========================================================================
+    function build200QuestionsBank(lang = 'fr') {
+      const fixed = {
+        fr: [
+          { q: 'Combien de lignes comporte une portée musicale standard ?', opts: ['4 lignes', '5 lignes', '6 lignes', '7 lignes'], a: 1 },
+          { q: 'Sur quelle ligne se place la Clé de Sol (𝄞) ?', opts: ['1ère ligne', '2ème ligne', '3ème ligne', '4ème ligne'], a: 1 },
+          { q: 'Combien de temps vaut une Noire (♩) ?', opts: ['½ temps', '1 temps', '2 temps', '4 temps'], a: 1 },
+          { q: 'Combien de temps vaut une Croche (♪) ?', opts: ['¼ temps', '½ temps', '1 temps', '2 temps'], a: 1 },
+          { q: 'Combien de temps vaut une Ronde (𝅝) ?', opts: ['2 temps', '3 temps', '4 temps', '6 temps'], a: 2 },
+          { q: 'Combien de temps vaut une Blanche (𝅗𝅥) ?', opts: ['1 temps', '2 temps', '3 temps', '4 temps'], a: 1 },
+          { q: 'Combien de chœurs (files) possède le Mandole algérien traditionnel ?', opts: ['3 files', '4 files', '5 files', '6 files'], a: 2 },
+          { q: 'Quel est l’accordage classique du Mandole Chaâbi à 5 files (aigu → grave) ?', opts: ['Mi-Si-Sol-Ré-La', 'Ré4-La3-Ré3-Sol2-Do2', 'Do-Sol-Ré-La-Mi', 'La-Ré-Sol-Do-Fa'], a: 1 },
+          { q: 'Qui est considéré comme le père fondateur du Chaâbi algérois ?', opts: ['Idir', 'El Hadj M’Hamed El Anka', 'Cheb Khaled', 'Matoub Lounès'], a: 1 },
+          { q: 'Quel Maqâm se caractérise par une seconde augmentée entre le 2e et le 3e degré ?', opts: ['Maqâm Rast', 'Maqâm Hijaz', 'Maqâm Ajam', 'Maqâm Nahawand'], a: 1 },
+          { q: 'De combien de cents un quart de ton (½♭) abaisse-t-il une note ?', opts: ['25 cents', '50 cents', '100 cents', '200 cents'], a: 1 },
+          { q: 'Combien d’accords contient le dictionnaire complet de DZ Music ?', opts: ['24 accords', '48 accords', '72 accords', '96 accords'], a: 2 },
+          { q: 'Quelle est la formule d’une gamme majeure ?', opts: ['T-½-T-T-½-T-T', 'T-T-½-T-T-T-½', 'T-T-T-½-T-T-½', '½-T-T-T-½-T-T'], a: 1 },
+          { q: 'Comment s’appelle le prélude instrumental improvisé dans le Chaâbi ?', opts: ['Khlass', 'Istikhbar', 'Inqilab', 'Insiraf'], a: 1 },
+          { q: 'Quel est l’ordre exact des dièses à l’armure ?', opts: ['Si-Mi-La-Ré-Sol-Do-Fa', 'Fa-Do-Sol-Ré-La-Mi-Si', 'Do-Ré-Mi-Fa-Sol-La-Si', 'Sol-Ré-La-Mi-Si-Fa-Do'], a: 1 },
+          { q: 'Quel est l’ordre exact des bémols à l’armure ?', opts: ['Fa-Do-Sol-Ré-La-Mi-Si', 'Si-Mi-La-Ré-Sol-Do-Fa', 'Mi-La-Ré-Sol-Do-Fa-Si', 'La-Ré-Sol-Do-Fa-Si-Mi'], a: 1 },
+          { q: 'Qui a composé et interprété "Ya Rayah" ?', opts: ['Dahmane El Harrachi', 'Cheb Hasni', 'Akli Yahiatene', 'Lounis Aït Menguellet'], a: 0 },
+          { q: 'Qui est l’auteur du chef-d’œuvre kabyle "A Vava Inouva" ?', opts: ['Idir', 'Takfarinas', 'Ferhat Mehenni', 'Djamel Allam'], a: 0 },
+          { q: 'Combien de demi-tons contient une quinte juste ?', opts: ['5 demi-tons', '6 demi-tons', '7 demi-tons', '8 demi-tons'], a: 2 },
+          { q: 'Combien de demi-tons contient une octave ?', opts: ['8 demi-tons', '10 demi-tons', '12 demi-tons', '14 demi-tons'], a: 2 }
+        ],
+        en: [
+          { q: 'How many lines does a standard musical staff have?', opts: ['4 lines', '5 lines', '6 lines', '7 lines'], a: 1 },
+          { q: 'On which line is the Treble Clef (𝄞) placed?', opts: ['1st line', '2nd line', '3rd line', '4th line'], a: 1 },
+          { q: 'How many beats is a Quarter Note (♩) worth?', opts: ['½ beat', '1 beat', '2 beats', '4 beats'], a: 1 },
+          { q: 'How many beats is an Eighth Note (♪) worth?', opts: ['¼ beat', '½ beat', '1 beat', '2 beats'], a: 1 },
+          { q: 'How many beats is a Whole Note (𝅝) worth?', opts: ['2 beats', '3 beats', '4 beats', '6 beats'], a: 2 },
+          { q: 'How many beats is a Half Note (𝅗𝅥) worth?', opts: ['1 beat', '2 beats', '3 beats', '4 beats'], a: 1 },
+          { q: 'How many courses (double strings) does the traditional Algerian Mandole have?', opts: ['3 courses', '4 courses', '5 courses', '6 courses'], a: 2 },
+          { q: 'What is the classic tuning of the 5-course Chaâbi Mandole (high → low)?', opts: ['E-B-G-D-A', 'D4-A3-D3-G2-C2', 'C-G-D-A-E', 'A-D-G-C-F'], a: 1 },
+          { q: 'Who is considered the founding father of Algiers Chaâbi?', opts: ['Idir', 'El Hadj M’Hamed El Anka', 'Cheb Khaled', 'Matoub Lounès'], a: 1 },
+          { q: 'Which Maqâm features an augmented 2nd between the 2nd and 3rd degrees?', opts: ['Maqâm Rast', 'Maqâm Hijaz', 'Maqâm Ajam', 'Maqâm Nahawand'], a: 1 },
+          { q: 'By how many cents does a quarter tone (½♭) lower a note?', opts: ['25 cents', '50 cents', '100 cents', '200 cents'], a: 1 },
+          { q: 'How many chords are in the complete DZ Music dictionary?', opts: ['24 chords', '48 chords', '72 chords', '96 chords'], a: 2 },
+          { q: 'What is the formula for a major scale?', opts: ['W-H-W-W-H-W-W', 'W-W-H-W-W-W-H', 'W-W-W-H-W-W-H', 'H-W-W-W-H-W-W'], a: 1 },
+          { q: 'What is the improvised instrumental prelude in Chaâbi called?', opts: ['Khlass', 'Istikhbar', 'Inqilab', 'Insiraf'], a: 1 },
+          { q: 'What is the exact order of sharps in a key signature?', opts: ['B-E-A-D-G-C-F', 'F-C-G-D-A-E-B', 'C-D-E-F-G-A-B', 'G-D-A-E-B-F-C'], a: 1 },
+          { q: 'What is the exact order of flats in a key signature?', opts: ['F-C-G-D-A-E-B', 'B-E-A-D-G-C-F', 'E-A-D-G-C-F-B', 'A-D-G-C-F-B-E'], a: 1 },
+          { q: 'Who composed and performed "Ya Rayah"?', opts: ['Dahmane El Harrachi', 'Cheb Hasni', 'Akli Yahiatene', 'Lounis Aït Menguellet'], a: 0 },
+          { q: 'Who wrote the Kabyle masterpiece "A Vava Inouva"?', opts: ['Idir', 'Takfarinas', 'Ferhat Mehenni', 'Djamel Allam'], a: 0 },
+          { q: 'How many semitones are in a perfect fifth?', opts: ['5 semitones', '6 semitones', '7 semitones', '8 semitones'], a: 2 },
+          { q: 'How many semitones are in an octave?', opts: ['8 semitones', '10 semitones', '12 semitones', '14 semitones'], a: 2 }
+        ],
+        ar: [
+          { q: 'كم عدد أسطر المدرج الموسيقي القياسي؟', opts: ['4 أسطر', '5 أسطر', '6 أسطر', '7 أسطر'], a: 1 },
+          { q: 'على أي سطر يُوضع مفتاح صول (𝄞)؟', opts: ['السطر الأول', 'السطر الثاني', 'السطر الثالث', 'السطر الرابع'], a: 1 },
+          { q: 'كم زمناً تساوي النوتة السوداء (♩)؟', opts: ['نصف زمن', 'زمن واحد', 'زمنان', '4 أزمنة'], a: 1 },
+          { q: 'كم زمناً تساوي النوتة ذات السن / الكروش (♪)؟', opts: ['ربع زمن', 'نصف زمن', 'زمن واحد', 'زمنان'], a: 1 },
+          { q: 'كم زمناً تساوي النوتة المستديرة / الروند (𝅝)؟', opts: ['زمنان', '3 أزمنة', '4 أزمنة', '6 أزمنة'], a: 2 },
+          { q: 'كم زمناً تساوي النوتة البيضاء / البلانش (𝅗𝅥)؟', opts: ['زمن واحد', 'زمنان', '3 أزمنة', '4 أزمنة'], a: 1 },
+          { q: 'كم عدد الأوتار المزدوجة في المندول الجزائري التقليدي؟', opts: ['3 أوتار', '4 أوتار', '5 أوتار', '6 أوتار'], a: 2 },
+          { q: 'ما هو الدوزان الكلاسيكي للمندول الشعبي ذي 5 أوتار (حاد ← غليظ)؟', opts: ['Mi-Si-Sol-Re-La', 'Re4-La3-Re3-Sol2-Do2', 'Do-Sol-Re-La-Mi', 'La-Re-Sol-Do-Fa'], a: 1 },
+          { q: 'من يُعتبر الأب المؤسس لموسيقى الشعبي العاصمي؟', opts: ['إيدير', 'الحاج امحمد العنقة', 'الشاب خالد', 'معطوب الوناس'], a: 1 },
+          { q: 'أي مقام يتميز بمسافة ثانية زائدة بين الدرجة الثانية والثالثة؟', opts: ['مقام الرست', 'مقام الحجاز', 'مقام العجم', 'مقام النهاوند'], a: 1 },
+          { q: 'بكم سنت يخفض ربع التون (½♭) النغمة؟', opts: ['25 سنت', '50 سنت', '100 سنت', '200 سنت'], a: 1 },
+          { q: 'كم عدد الكوردات في قاموس DZ Music الكامل؟', opts: ['24 كورد', '48 كورد', '72 كورد', '96 كورد'], a: 2 },
+          { q: 'ما هي صيغة السلم الكبير (الماجور)؟', opts: ['T-½-T-T-½-T-T', 'T-T-½-T-T-T-½', 'T-T-T-½-T-T-½', '½-T-T-T-½-T-T'], a: 1 },
+          { q: 'ماذا يُسمى التمهيد الآلي الارتجالي في موسيقى الشعبي؟', opts: ['الخلاص', 'الاستخبار', 'الانقلاب', 'الانصراف'], a: 1 },
+          { q: 'ما هو الترتيب الصحيح للدييزات (#) في دليل المقام؟', opts: ['Si-Mi-La-Re-Sol-Do-Fa', 'Fa-Do-Sol-Re-La-Mi-Si', 'Do-Re-Mi-Fa-Sol-La-Si', 'Sol-Re-La-Mi-Si-Fa-Do'], a: 1 },
+          { q: 'ما هو الترتيب الصحيح للبيمولات (♭) في دليل المقام؟', opts: ['Fa-Do-Sol-Re-La-Mi-Si', 'Si-Mi-La-Re-Sol-Do-Fa', 'Mi-La-Re-Sol-Do-Fa-Si', 'La-Re-Sol-Do-Fa-Si-Mi'], a: 1 },
+          { q: 'من ألّف وغنّى الأغنية الشهيرة «يا رايح»؟', opts: ['دحمان الحراشي', 'الشاب حسني', 'أكلي يحياتن', 'لونيس آيت منقلات'], a: 0 },
+          { q: 'من هو صاحب التحفة القبائلية «أفافا إينوفا»؟', opts: ['إيدير', 'تاكفاريناس', 'فرحات مهني', 'جمال علام'], a: 0 },
+          { q: 'كم نصف بعد تحتوي الخامسة التامة؟', opts: ['5 أنصاف بعد', '6 أنصاف بعد', '7 أنصاف بعد', '8 أنصاف بعد'], a: 2 },
+          { q: 'كم نصف بعد يحتوي الأوكتاف؟', opts: ['8 أنصاف بعد', '10 أنصاف بعد', '12 نصف بعد', '14 نصف بعد'], a: 2 }
+        ]
+      };
 
-      // Génération dynamique complémentaire pour atteindre exactement 200 questions musicales distinctes
+      const tpl = {
+        fr: {
+          maj: r => `Quelles sont les notes de l’accord ${r} Majeur ?`,
+          min: r => `Quelles sont les notes de l’accord ${r} Mineur (${r}m) ?`,
+          m3: r => `Quelle est la tierce majeure de la note ${r} ?`,
+          p5: r => `Quelle est la quinte juste de la note ${r} ?`,
+          min3: r => `Quelle est la tierce mineure de la note ${r} ?`,
+          d7: r => `Quelles notes forment l’accord ${r}7 (7e de dominante) ?`,
+          maj7: r => `Quelles notes forment l’accord ${r}maj7 ?`,
+          m7: r => `Quelles notes forment l’accord ${r}m7 ?`,
+          sus4: r => `Quelles notes forment l’accord ${r}sus4 ?`,
+          p4: r => `Quelle est la quarte juste au-dessus de ${r} ?`,
+          b7: r => `Quelle est la septième mineure de ${r} ?`,
+          ma7: r => `Quelle est la septième majeure de ${r} ?`,
+          st5: (r, f) => `Combien de demi-tons séparent ${r} de ${f} ?`,
+          st3: (r, t) => `Combien de demi-tons séparent ${r} de ${t} ?`,
+          deg5: r => `Dans la gamme de ${r} Majeur, quel est le 5e degré (Dominante) ?`
+        },
+        en: {
+          maj: r => `What are the notes of the ${r} Major chord?`,
+          min: r => `What are the notes of the ${r} Minor (${r}m) chord?`,
+          m3: r => `What is the major third of the note ${r}?`,
+          p5: r => `What is the perfect fifth of the note ${r}?`,
+          min3: r => `What is the minor third of the note ${r}?`,
+          d7: r => `Which notes form the ${r}7 (dominant 7th) chord?`,
+          maj7: r => `Which notes form the ${r}maj7 chord?`,
+          m7: r => `Which notes form the ${r}m7 chord?`,
+          sus4: r => `Which notes form the ${r}sus4 chord?`,
+          p4: r => `What is the perfect fourth above ${r}?`,
+          b7: r => `What is the minor seventh of ${r}?`,
+          ma7: r => `What is the major seventh of ${r}?`,
+          st5: (r, f) => `How many semitones separate ${r} from ${f}?`,
+          st3: (r, t) => `How many semitones separate ${r} from ${t}?`,
+          deg5: r => `In the key of ${r} Major, what is the 5th degree (Dominant)?`
+        },
+        ar: {
+          maj: r => `ما هي نوتات كورد ${r} الكبير (Major)؟`,
+          min: r => `ما هي نوتات كورد ${r} الصغير (${r}m)؟`,
+          m3: r => `ما هي الثالثة الكبرى لنوتة ${r}؟`,
+          p5: r => `ما هي الخامسة التامة لنوتة ${r}؟`,
+          min3: r => `ما هي الثالثة الصغرى لنوتة ${r}؟`,
+          d7: r => `ما هي النوتات التي تشكّل كورد ${r}7؟`,
+          maj7: r => `ما هي النوتات التي تشكّل كورد ${r}maj7؟`,
+          m7: r => `ما هي النوتات التي تشكّل كورد ${r}m7؟`,
+          sus4: r => `ما هي النوتات التي تشكّل كورد ${r}sus4؟`,
+          p4: r => `ما هي الرابعة التامة فوق نوتة ${r}؟`,
+          b7: r => `ما هي السابعة الصغرى لنوتة ${r}؟`,
+          ma7: r => `ما هي السابعة الكبرى لنوتة ${r}؟`,
+          st5: (r, f) => `كم نصف بعد يفصل بين ${r} و ${f}؟`,
+          st3: (r, t) => `كم نصف بعد يفصل بين ${r} و ${t}؟`,
+          deg5: r => `في سلم ${r} الكبير، ما هي الدرجة الخامسة؟`
+        }
+      };
+
+      const qTpl = tpl[lang] || tpl.fr;
+      const bank = [...(fixed[lang] || fixed.fr)];
+
       CHROMATIC_ORDER.forEach((root, idx) => {
         const thirdMaj = CHROMATIC_ORDER[(idx + 4) % 12];
         const thirdMin = CHROMATIC_ORDER[(idx + 3) % 12];
@@ -2959,21 +3064,21 @@
         const seventhMin = CHROMATIC_ORDER[(idx + 10) % 12];
         const seventhMaj = CHROMATIC_ORDER[(idx + 11) % 12];
 
-        bank.push({ q: `Quelles sont les notes de l’accord ${root} Majeur ?`, opts: [`${root} - ${thirdMaj} - ${fifth}`, `${root} - ${thirdMin} - ${fifth}`, `${root} - ${fourth} - ${fifth}`, `${root} - ${thirdMaj} - ${seventhMin}`], a: 0 });
-        bank.push({ q: `Quelles sont les notes de l’accord ${root} Mineur (${root}m) ?`, opts: [`${root} - ${thirdMaj} - ${fifth}`, `${root} - ${thirdMin} - ${fifth}`, `${root} - ${fourth} - ${fifth}`, `${root} - ${thirdMin} - ${seventhMaj}`], a: 1 });
-        bank.push({ q: `Quelle est la tierce majeure de la note ${root} ?`, opts: [thirdMin, thirdMaj, fourth, fifth], a: 1 });
-        bank.push({ q: `Quelle est la quinte juste de la note ${root} ?`, opts: [fourth, fifth, seventhMin, thirdMaj], a: 1 });
-        bank.push({ q: `Quelle est la tierce mineure de la note ${root} ?`, opts: [thirdMin, thirdMaj, fourth, fifth], a: 0 });
-        bank.push({ q: `Quelles notes forment l’accord ${root}7 (7e de dominante) ?`, opts: [`${root}-${thirdMaj}-${fifth}-${seventhMin}`, `${root}-${thirdMaj}-${fifth}-${seventhMaj}`, `${root}-${thirdMin}-${fifth}-${seventhMin}`, `${root}-${fourth}-${fifth}-${seventhMin}`], a: 0 });
-        bank.push({ q: `Quelles notes forment l’accord ${root}maj7 ?`, opts: [`${root}-${thirdMaj}-${fifth}-${seventhMin}`, `${root}-${thirdMaj}-${fifth}-${seventhMaj}`, `${root}-${thirdMin}-${fifth}-${seventhMaj}`, `${root}-${fourth}-${fifth}-${seventhMaj}`], a: 1 });
-        bank.push({ q: `Quelles notes forment l’accord ${root}m7 ?`, opts: [`${root}-${thirdMin}-${fifth}-${seventhMin}`, `${root}-${thirdMaj}-${fifth}-${seventhMin}`, `${root}-${thirdMin}-${fifth}-${seventhMaj}`, `${root}-${fourth}-${fifth}-${seventhMin}`], a: 0 });
-        bank.push({ q: `Quelles notes forment l’accord ${root}sus4 ?`, opts: [`${root}-${fourth}-${fifth}`, `${root}-${thirdMaj}-${fifth}`, `${root}-${thirdMin}-${fifth}`, `${root}-${fourth}-${seventhMin}`], a: 0 });
-        bank.push({ q: `Quelle est la quarte juste au-dessus de ${root} ?`, opts: [thirdMin, thirdMaj, fourth, fifth], a: 2 });
-        bank.push({ q: `Quelle est la septième mineure de ${root} ?`, opts: [fifth, seventhMin, seventhMaj, fourth], a: 1 });
-        bank.push({ q: `Quelle est la septième majeure de ${root} ?`, opts: [seventhMin, seventhMaj, fifth, thirdMaj], a: 1 });
-        bank.push({ q: `Combien de demi-tons séparent ${root} de ${fifth} ?`, opts: ['5', '6', '7', '8'], a: 2 });
-        bank.push({ q: `Combien de demi-tons séparent ${root} de ${thirdMaj} ?`, opts: ['2', '3', '4', '5'], a: 2 });
-        bank.push({ q: `Dans la gamme de ${root} Majeur, quel est le 5e degré (Dominante) ?`, opts: [fourth, fifth, thirdMaj, seventhMaj], a: 1 });
+        bank.push({ q: qTpl.maj(root), opts: [`${root} - ${thirdMaj} - ${fifth}`, `${root} - ${thirdMin} - ${fifth}`, `${root} - ${fourth} - ${fifth}`, `${root} - ${thirdMaj} - ${seventhMin}`], a: 0 });
+        bank.push({ q: qTpl.min(root), opts: [`${root} - ${thirdMaj} - ${fifth}`, `${root} - ${thirdMin} - ${fifth}`, `${root} - ${fourth} - ${fifth}`, `${root} - ${thirdMin} - ${seventhMaj}`], a: 1 });
+        bank.push({ q: qTpl.m3(root), opts: [thirdMin, thirdMaj, fourth, fifth], a: 1 });
+        bank.push({ q: qTpl.p5(root), opts: [fourth, fifth, seventhMin, thirdMaj], a: 1 });
+        bank.push({ q: qTpl.min3(root), opts: [thirdMin, thirdMaj, fourth, fifth], a: 0 });
+        bank.push({ q: qTpl.d7(root), opts: [`${root}-${thirdMaj}-${fifth}-${seventhMin}`, `${root}-${thirdMaj}-${fifth}-${seventhMaj}`, `${root}-${thirdMin}-${fifth}-${seventhMin}`, `${root}-${fourth}-${fifth}-${seventhMin}`], a: 0 });
+        bank.push({ q: qTpl.maj7(root), opts: [`${root}-${thirdMaj}-${fifth}-${seventhMin}`, `${root}-${thirdMaj}-${fifth}-${seventhMaj}`, `${root}-${thirdMin}-${fifth}-${seventhMaj}`, `${root}-${fourth}-${fifth}-${seventhMaj}`], a: 1 });
+        bank.push({ q: qTpl.m7(root), opts: [`${root}-${thirdMin}-${fifth}-${seventhMin}`, `${root}-${thirdMaj}-${fifth}-${seventhMin}`, `${root}-${thirdMin}-${fifth}-${seventhMaj}`, `${root}-${fourth}-${fifth}-${seventhMin}`], a: 0 });
+        bank.push({ q: qTpl.sus4(root), opts: [`${root}-${fourth}-${fifth}`, `${root}-${thirdMaj}-${fifth}`, `${root}-${thirdMin}-${fifth}`, `${root}-${fourth}-${seventhMin}`], a: 0 });
+        bank.push({ q: qTpl.p4(root), opts: [thirdMin, thirdMaj, fourth, fifth], a: 2 });
+        bank.push({ q: qTpl.b7(root), opts: [fifth, seventhMin, seventhMaj, fourth], a: 1 });
+        bank.push({ q: qTpl.ma7(root), opts: [seventhMin, seventhMaj, fifth, thirdMaj], a: 1 });
+        bank.push({ q: qTpl.st5(root, fifth), opts: ['5', '6', '7', '8'], a: 2 });
+        bank.push({ q: qTpl.st3(root, thirdMaj), opts: ['2', '3', '4', '5'], a: 2 });
+        bank.push({ q: qTpl.deg5(root), opts: [fourth, fifth, thirdMaj, seventhMaj], a: 1 });
       });
 
       return bank.slice(0, 200);
@@ -2999,7 +3104,7 @@
 
     function startNewQuizSession() {
       stopQuizTimer();
-      const shuffled = [...QUIZ_200_BANK].sort(() => Math.random() - 0.5).slice(0, 10);
+      const shuffled = [...build200QuestionsBank(currentLang)].sort(() => Math.random() - 0.5).slice(0, 10);
       quizState = {
         started: true,
         finished: false,

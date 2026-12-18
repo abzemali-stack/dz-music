@@ -1868,8 +1868,39 @@
         { name: 'Croche', beats: 0.5, sym: '♪', desc: '½ demi-temps' },
         { name: 'Double-croche', beats: 0.25, sym: '𝅘𝅥𝅯', desc: '¼ de temps' }
       ];
-
-      container.innerHTML = `
+      const restCards = [
+        {
+          name: { fr: 'Pause', en: 'Whole rest', ar: 'صمت المستديرة (بوز)' },
+          eq: { fr: '= Ronde (4 temps)', en: '= Whole note (4 beats)', ar: '= مستديرة (4 أزمنة)' },
+          sym: '𝄻',
+          desc: { fr: 'Accrochée SOUS la 4ᵉ ligne', en: 'Hangs BELOW the 4th line', ar: 'معلّق تحت السطر الرابع' }
+        },
+        {
+          name: { fr: 'Demi-pause', en: 'Half rest', ar: 'نصف بوز' },
+          eq: { fr: '= Blanche (2 temps)', en: '= Half note (2 beats)', ar: '= بيضاء (زمنان)' },
+          sym: '𝄼',
+          desc: { fr: 'Posée SUR la 3ᵉ ligne', en: 'Sits ON the 3rd line', ar: 'موضوع فوق السطر الثالث' }
+        },
+        {
+          name: { fr: 'Soupir', en: 'Quarter rest', ar: 'صمت السوداء (سوبير)' },
+          eq: { fr: '= Noire (1 temps)', en: '= Quarter note (1 beat)', ar: '= سوداء (زمن واحد)' },
+          sym: '𝄽',
+          desc: { fr: '1 temps de silence', en: '1 beat of silence', ar: 'زمن واحد من الصمت' }
+        },
+        {
+          name: { fr: 'Demi-soupir', en: 'Eighth rest', ar: 'نصف سوبير' },
+          eq: { fr: '= Croche (½ temps)', en: '= Eighth note (½ beat)', ar: '= ذات السن (نصف زمن)' },
+          sym: '𝄾',
+          desc: { fr: '½ temps de silence', en: '½ beat of silence', ar: 'نصف زمن من الصمت' }
+        },
+        {
+          name: { fr: 'Quart de soupir', en: 'Sixteenth rest', ar: 'ربع سوبير' },
+          eq: { fr: '= Double-croche (¼ temps)', en: '= Sixteenth note (¼ beat)', ar: '= ذات السنين (ربع زمن)' },
+          sym: '𝄿',
+          desc: { fr: '¼ temps de silence', en: '¼ beat of silence', ar: 'ربع زمن من الصمت' }
+        }
+      ];
+        container.innerHTML = `
         <!-- 1. LES TEMPS & FIGURES DE NOTES -->
         <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
           <div>
@@ -1885,6 +1916,27 @@
                 <div class="text-[11px] text-emerald-500 font-bold">${rc.desc}</div>
               </button>
             `).join('')}
+          </div>
+          <!-- LES SILENCES (Équivalents des figures de notes) -->
+          <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
+            <div>
+              <span class="text-xs font-extrabold text-amber-500 uppercase">
+                ${currentLang === 'ar' ? 'علامات الصمت • القيم الزمنية' : currentLang === 'en' ? 'Rests • Silence Durations' : 'Les Silences • Durées de Silence'}
+              </span>
+              <h3 class="font-display text-lg font-extrabold">
+                ${currentLang === 'ar' ? 'لكل شكل نوتة علامة صمت مكافئة له' : currentLang === 'en' ? 'Each Note Has an Equivalent Rest' : 'À chaque figure de note correspond un silence'}
+              </h3>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+              ${restCards.map(rs => `
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-center space-y-1.5">
+                  <div class="text-3xl font-bold text-amber-500 leading-none">${rs.sym}</div>
+                  <div class="font-extrabold text-sm">${rs.name[currentLang] || rs.name.fr}</div>
+                  <div class="text-[11px] text-emerald-500 font-bold">${rs.eq[currentLang] || rs.eq.fr}</div>
+                  <div class="text-[10px] text-slate-400">${rs.desc[currentLang] || rs.desc.fr}</div>
+                </div>
+              `).join('')}
+            </div>
           </div>
         </div>
 

@@ -1721,6 +1721,20 @@
     ];
 
     let targetGameNote = STAFF_NOTES[4]; // Sol4 (maintenant bien sur la 2e ligne y=80)
+    const STAFF_RESTS = [
+  { id: 'pause',        name: 'Pause (4 tps)',        sym: '𝄻', isRest: true },
+  { id: 'demi_pause',   name: 'Demi-pause (2 tps)',   sym: '𝄼', isRest: true },
+  { id: 'soupir',       name: 'Soupir (1 tps)',       sym: '𝄽', isRest: true },
+  { id: 'demi_soupir',  name: 'Demi-soupir (½ tps)',  sym: '𝄾', isRest: true },
+  { id: 'quart_soupir', name: 'Quart de soupir (¼ tps)', sym: '𝄿', isRest: true }
+];
+
+// Pool complet pour le jeu interactif (notes + silences)
+const GAME_ITEMS = [...STAFF_NOTES, ...STAFF_RESTS];
+
+function pickNextGameItem() {
+  return GAME_ITEMS[Math.floor(Math.random() * GAME_ITEMS.length)];
+}
     let composedStaffNotes = [
       { id: 'C4', name: 'Do4', y: 120, ledger: true, beats: 1 },
       { id: 'E4', name: 'Mi4', y: 100, ledger: false, beats: 1 },
@@ -1796,17 +1810,19 @@
     }
 
     function checkSightReadingAnswer(chosenId) {
-      if (chosenId === targetGameNote.id) {
-        userState.xp += 15;
-        updateDashboardStats();
-        playNoteName(targetGameNote.id, 'piano', 0.6);
-        showToast(`Bravo ! C'était bien ${targetGameNote.name} (+15 XP)`);
-        targetGameNote = STAFF_NOTES[Math.floor(Math.random() * STAFF_NOTES.length)];
-        renderTheorySection();
-      } else {
-        showToast(`Ce n'est pas ${chosenId}, réessaie !`);
-      }
+  if (chosenId === targetGameNote.id) {
+    userState.xp += 15;
+    updateDashboardStats();
+    if (!targetGameNote.isRest) {
+      playNoteName(targetGameNote.id, 'piano', 0.6);
     }
+    showToast(`Bravo ! C'était bien ${targetGameNote.name} (+15 XP)`);
+    targetGameNote = pickNextGameItem();
+    renderTheorySection();
+  } else {
+    showToast(`Ce n'est pas ça, réessaie !`);
+  }
+}
 
     function renderMultiLineStaffSvg() {
       const notesPerRow = 12;
@@ -1972,18 +1988,25 @@
                 <span class="text-xs font-extrabold text-sky-500 uppercase">${t('gameReadBadge')}</span>
                 <h3 class="font-display text-xl font-extrabold">${t('gameReadTitle')}</h3>
               </div>
-              <button onclick="targetGameNote = STAFF_NOTES[Math.floor(Math.random()*STAFF_NOTES.length)]; renderTheorySection();" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">${t('changeBtn')}</button>
-            </div>
+             <button onclick="targetGameNote = pickNextGameItem(); renderTheorySection();" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">${t('changeBtn')}</button>
             <p class="text-xs text-slate-500">${t('gameReadDesc')}</p>
             <div dir="ltr">
               <svg viewBox="0 0 360 130" class="w-full h-32 bg-slate-950 rounded-2xl border border-slate-800">
-                ${[20, 40, 60, 80, 100].map(ly => `<line x1="20" y1="${ly}" x2="340" y2="${ly}" stroke="#64748b" stroke-width="1.4" />`).join('')}
-                <text x="26" y="92" font-size="68" fill="#38bdf8" font-family="serif">𝄞</text>
-                ${targetGameNote.ledger ? `<line x1="175" y1="${targetGameNote.y}" x2="215" y2="${targetGameNote.y}" stroke="#94a3b8" stroke-width="1.8" />` : ''}
-                <ellipse cx="195" cy="${targetGameNote.y}" rx="10" ry="7.5" fill="#f59e0b" />
-              </svg>
+  ${[20, 40, 60, 80, 100].map(ly => `<line x1="20" y1="${ly}" x2="340" y2="${ly}" stroke="#64748b" stroke-width="1.4" />`).join('')}
+  <text x="26" y="92" font-size="68" fill="#38bdf8" font-family="serif">𝄞</text>
+  ${targetGameNote.isRest
+    ? `<text x="195" y="72" text-anchor="middle" font-size="54" fill="#f59e0b">${targetGameNote.sym}</text>`
+    : `${targetGameNote.ledger ? `<line x1="175" y1="${targetGameNote.y}" x2="215" y2="${targetGameNote.y}" stroke="#94a3b8" stroke-width="1.8" />` : ''}
+       <ellipse cx="195" cy="${targetGameNote.y}" rx="10" ry="7.5" fill="#f59e0b" />`
+  }
+</svg>
             </div>
             <div class="flex flex-wrap gap-1.5" dir="ltr">
+            <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-200 dark:border-slate-800">
+  ${STAFF_RESTS.map(r => `
+    <button onclick="checkSightReadingAnswer('${r.id}')" class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500 hover:text-slate-950 text-amber-500 text-xs font-extrabold transition">${r.sym} ${r.name}</button>
+  `).join('')}
+</div>
               ${STAFF_NOTES.map(n => `
                 <button onclick="checkSightReadingAnswer('${n.id}')" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-500 hover:text-slate-950 text-xs font-extrabold transition">${n.name}</button>
               `).join('')}

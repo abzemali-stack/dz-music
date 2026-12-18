@@ -298,7 +298,7 @@
       <div id="instrument-stage"></div>
     </section>
 
-    <!-- 3. ACADÉMIE (20 COURS APPROFONDIS) -->
+    <!-- 3. ACADÉMIE -->
     <section id="sec-academy" class="app-section hidden animate-section space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
@@ -412,7 +412,7 @@
           { icon: 'fa-keyboard', color: 'sky', action: "navigateTo('instruments'); openInstrumentStudio('Piano');", t: '1. Piano Virtuel Pro', d: '2 octaves (Do4→Si5), Grand Piano, Electric, Strings, Accordion, Sustain & Quarts de ton.' },
           { icon: 'fa-guitar', color: 'emerald', action: "navigateTo('instruments'); openInstrumentStudio('Guitare');", t: '2. Guitare Acoustique', d: 'Dictionnaire de 72 accords avec manche en palissandre interactif et strumming.' },
           { icon: 'fa-graduation-cap', color: 'indigo', action: "navigateTo('academy');", t: '3. Académie (20 Cours)', d: 'Cours approfondis International & Spécial DZ avec chapitres détaillés et démos audio.' },
-          { icon: 'fa-music', color: 'purple', action: "navigateTo('theory');", t: '4. Portée (100 + N&B)', d: 'Toutes les notes, silences, altérations (♯/♭) et export PNG noir et blanc.' },
+          { icon: 'fa-music', color: 'purple', action: "navigateTo('theory');", t: '4. Portée (100) & Export N&B', d: 'Toutes les notes, tous les silences, altérations (♯/♭), 100 symboles & téléchargement PNG.' },
           { icon: 'fa-mosque', color: 'amber', action: "navigateTo('maqamat');", t: '5. Laboratoire Maqâmât', d: 'Rast, Bayati, Hijaz, Nahawand, Sikah, Kurd jouables avec quarts de ton.' },
           { icon: 'fa-compact-disc', color: 'rose', action: "navigateTo('songs');", t: '6. Chansons & Culture DZ', d: 'Publiez et partagez vos chansons, grilles d’accords et fiches d’artistes.' },
           { icon: 'fa-circle-question', color: 'cyan', action: "navigateTo('games');", t: '7. Quiz Pro (1 000 Questions)', d: 'Banque générée de 1 000 questions uniques chronométrées (FR / EN / AR).' },
@@ -443,11 +443,10 @@
         theoryWriteDesc: 'La portée compte <strong>5 lignes</strong> et <strong>4 interlignes</strong> (de bas en haut). La <strong>Clé de Sol (𝄞)</strong> fixe <strong>Sol4</strong> sur la 2ᵉ ligne.',
         gameReadBadge: 'Jeu Interactif • Solfège', gameReadTitle: 'Lire la Note ou le Silence sur la Portée',
         gameReadDesc: 'Observez le symbole affiché et cliquez sur son nom :', changeBtn: 'Changer ↻',
-        staffWriteTitle: 'Écrire & Lire une Portée Complète',
-        staffWriteDesc: 'Ajoutez notes, silences et altérations (jusqu’à <strong>100 symboles</strong>), écoutez-la puis exportez-la en <strong>photo Noir &amp; Blanc</strong>.',
+        staffWriteTitle: 'Écrire & Lire une Portée Complète', staffWriteDesc: 'Ajoutez notes, silences et altérations (jusqu’à <strong>100 symboles</strong>), écoutez-la ou enregistrez-la en photo <strong>Noir & Blanc</strong>.',
         readStaffBtn: 'Lire la portée', undoBtn: '⌫ Annuler', clearAllBtn: 'Tout effacer', durationLbl: 'Durée :',
-        exportTitlePh: 'Titre de la partition...', exportBwBtn: 'Exporter N&B (.png)',
         addNoteLbl: 'Ajouter une Note :', addRestLbl: 'Ajouter un Silence :', accLbl: 'Altération :',
+        exportTitlePh: 'Titre de la partition...', exportBwBtn: 'Exporter N&B (.png)',
         metroSub: 'Outil Rythmique Temps Réel', metroTitle: 'Métronome DZ Studio', metroStart: 'Démarrer', metroStop: 'Arrêter',
         listenScalePiano: 'Écouter la gamme sur le Piano',
         songsAddBadge: 'Contribution Communautaire', songsAddTitle: 'Ajouter une Chanson & ses Accords',
@@ -469,7 +468,7 @@
         login: 'Sign In', logout: 'Sign Out', coursesDone: 'Completed lessons',
         homeBadge: 'Pro Musical Ecosystem • Algeria & International',
         homeTitle: 'Learn, Play and Compose <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 bg-clip-text text-transparent">Music</span> Without Limits',
-        homeDesc: 'From universal theory to Algerian heritage (Chaâbi, Raï, Kabyle, Andalusian): <strong>20 deep courses</strong>, <strong>1,000 quiz questions</strong>, <strong>2-Octave Virtual Piano</strong>, <strong>Guitar (72 chords)</strong> & <strong>Staff Editor (100 symbols + B&W Export)</strong>.',
+        homeDesc: 'From universal theory to Algerian heritage (Chaâbi, Raï, Kabyle, Andalusian): <strong>20 deep courses</strong>, <strong>1,000 quiz questions</strong>, <strong>2-Octave Virtual Piano</strong>, <strong>Guitar (72 chords)</strong> & <strong>Full Staff Editor (100 symbols + B&W Export)</strong>.',
         ctaPiano: 'Open Virtual Piano', ctaGuitar: 'Guitar (72 Chords)', ctaAcademy: 'Explore Academy (20)',
         progTitle: 'Your Progress', freeBadge: '100% Free Access',
         statCourses: 'Courses Done', statXp: 'XP Points', statChords: 'Quiz Qs',
@@ -478,7 +477,7 @@
           { icon: 'fa-keyboard', color: 'sky', action: "navigateTo('instruments'); openInstrumentStudio('Piano');", t: '1. Virtual Piano Pro', d: '2 octaves (C4→B5), Grand Piano, Electric, Strings, Accordion, Sustain & Quarter tones.' },
           { icon: 'fa-guitar', color: 'emerald', action: "navigateTo('instruments'); openInstrumentStudio('Guitare');", t: '2. Acoustic Guitar', d: '72-chord dictionary with interactive rosewood fretboard and strumming.' },
           { icon: 'fa-graduation-cap', color: 'indigo', action: "navigateTo('academy');", t: '3. Academy (20 Courses)', d: 'Deep International & DZ Special lessons with detailed chapters and audio demos.' },
-          { icon: 'fa-music', color: 'purple', action: "navigateTo('theory');", t: '4. Staff (100 + B&W)', d: 'All notes, rests, accidentals (♯/♭) and black & white PNG export.' },
+          { icon: 'fa-music', color: 'purple', action: "navigateTo('theory');", t: '4. Staff (100) & B&W Export', d: 'All notes, all rests, accidentals (♯/♭), 100 symbols & printable PNG download.' },
           { icon: 'fa-mosque', color: 'amber', action: "navigateTo('maqamat');", t: '5. Maqâmât Lab', d: 'Rast, Bayati, Hijaz, Nahawand, Sikah, Kurd playable with quarter tones.' },
           { icon: 'fa-compact-disc', color: 'rose', action: "navigateTo('songs');", t: '6. Songs & DZ Culture', d: 'Publish and share songs, chord charts and artist biographies.' },
           { icon: 'fa-circle-question', color: 'cyan', action: "navigateTo('games');", t: '7. Pro Quiz (1,000 Questions)', d: '1,000 unique timed questions generated in FR / EN / AR.' },
@@ -509,11 +508,10 @@
         theoryWriteDesc: 'The staff has <strong>5 lines</strong> and <strong>4 spaces</strong> (bottom to top). The <strong>Treble Clef (𝄞)</strong> places <strong>G4</strong> on the 2nd line.',
         gameReadBadge: 'Interactive Game • Sight Reading', gameReadTitle: 'Read the Note or Rest on the Staff',
         gameReadDesc: 'Look at the displayed symbol and click its name:', changeBtn: 'Next ↻',
-        staffWriteTitle: 'Write & Play a Complete Staff',
-        staffWriteDesc: 'Add notes, rests and accidentals (up to <strong>100 symbols</strong>), play it, and export as a <strong>Black &amp; White PNG</strong>.',
+        staffWriteTitle: 'Write & Play a Complete Staff', staffWriteDesc: 'Add notes, rests and accidentals (up to <strong>100 symbols</strong>), play it or export as a <strong>Black & White</strong> photo.',
         readStaffBtn: 'Play Staff', undoBtn: '⌫ Undo', clearAllBtn: 'Clear All', durationLbl: 'Duration:',
-        exportTitlePh: 'Sheet title...', exportBwBtn: 'Export B&W (.png)',
         addNoteLbl: 'Add a Note:', addRestLbl: 'Add a Rest:', accLbl: 'Accidental:',
+        exportTitlePh: 'Score title...', exportBwBtn: 'Export B&W (.png)',
         metroSub: 'Real-Time Rhythm Tool', metroTitle: 'DZ Studio Metronome', metroStart: 'Start', metroStop: 'Stop',
         listenScalePiano: 'Play Scale on Piano',
         songsAddBadge: 'Community Contribution', songsAddTitle: 'Add a Song & Its Chords',
@@ -535,7 +533,7 @@
         login: 'تسجيل الدخول', logout: 'تسجيل الخروج', coursesDone: 'الدروس المكتملة',
         homeBadge: 'المنظومة الموسيقية الاحترافية • الجزائر والعالم',
         homeTitle: 'تعلّم، اعزف وألّف <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 bg-clip-text text-transparent">الموسيقى</span> بلا حدود',
-        homeDesc: 'من نظريات الموسيقى العالمية إلى التراث الجزائري: <strong>20 درساً معمقاً</strong>، <strong>1000 سؤال مسابقة</strong>، <strong>بيانو افتراضي</strong>، <strong>غيتار (72 كورد)</strong> و<strong>محرر مدرج (100 رمز + تصدير أبيض وأسود)</strong>.',
+        homeDesc: 'من نظريات الموسيقى العالمية إلى التراث الجزائري (الشعبي، الراي، القبائلي، الأندلسي): <strong>20 درساً معمقاً</strong>، <strong>1000 سؤال مسابقة</strong>، <strong>بيانو افتراضي</strong>، <strong>غيتار (72 كورد)</strong> و<strong>محرر مدرج كامل (100 رمز + تصدير أبيض وأسود)</strong>.',
         ctaPiano: 'افتح البيانو الافتراضي', ctaGuitar: 'الغيتار (72 كورد)', ctaAcademy: 'استكشف الأكاديمية (20)',
         progTitle: 'تقدّمك التعليمي', freeBadge: 'وصول مجاني 100%',
         statCourses: 'دروس مكتملة', statXp: 'نقاط XP', statChords: 'سؤال',
@@ -544,7 +542,7 @@
           { icon: 'fa-keyboard', color: 'sky', action: "navigateTo('instruments'); openInstrumentStudio('Piano');", t: '1. البيانو الافتراضي', d: 'أوكتافين، أصوات متعددة، Sustain وربع التون.' },
           { icon: 'fa-guitar', color: 'emerald', action: "navigateTo('instruments'); openInstrumentStudio('Guitare');", t: '2. الغيتار الأكوستيك', d: 'قاموس شامل يضم 72 كورد مع مخططات تفاعلية على الزند.' },
           { icon: 'fa-graduation-cap', color: 'indigo', action: "navigateTo('academy');", t: '3. الأكاديمية (20 درساً)', d: 'دروس معمقة للموسيقى العالمية والجزائرية مع تطبيقات صوتية.' },
-          { icon: 'fa-music', color: 'purple', action: "navigateTo('theory');", t: '4. المدرج (100 + أبيض وأسود)', d: 'جميع النوتات وعلامات الصمت وتصدير صورة أبيض وأسود للطباعة.' },
+          { icon: 'fa-music', color: 'purple', action: "navigateTo('theory');", t: '4. المدرج (100) وتصدير صورة', d: 'جميع النوتات وعلامات الصمت والتحويلات مع تحميل PNG أبيض وأسود.' },
           { icon: 'fa-mosque', color: 'amber', action: "navigateTo('maqamat');", t: '5. مختبر المقامات', d: 'راست، بياتي، حجاز، نهاوند، سيكاه وكرد.' },
           { icon: 'fa-compact-disc', color: 'rose', action: "navigateTo('songs');", t: '6. الأغاني والثقافة', d: 'أضف وشارك أغانيك مع الكوردات والبطاقات الثقافية.' },
           { icon: 'fa-circle-question', color: 'cyan', action: "navigateTo('games');", t: '7. المسابقة (1000 سؤال)', d: 'بنك يضم 1000 سؤال موسيقي متنوع بمؤقت.' },
@@ -575,11 +573,10 @@
         theoryWriteDesc: 'يتكون المدرج من <strong>5 أسطر</strong> و<strong>4 فسحات</strong>. يحدد <strong>مفتاح صول (𝄞)</strong> نوتة <strong>Sol4</strong> على السطر الثاني.',
         gameReadBadge: 'لعبة تفاعلية • قراءة النوتات', gameReadTitle: 'اقرأ النوتة أو علامة الصمت',
         gameReadDesc: 'لاحظ الرمز المعروض واضغط على اسمه الصحيح:', changeBtn: 'تغيير ↻',
-        staffWriteTitle: 'اكتب واقرأ المدرج الكامل',
-        staffWriteDesc: 'أضف النوتات وعلامات الصمت والتحويلات (حتى <strong>100 رمز</strong>) ثم صدّرها كـ <strong>صورة أبيض وأسود</strong>.',
+        staffWriteTitle: 'اكتب واقرأ المدرج الكامل', staffWriteDesc: 'أضف النوتات وعلامات الصمت والتحويلات (حتى <strong>100 رمز</strong>) أو احفظها كصورة <strong>أبيض وأسود</strong>.',
         readStaffBtn: 'قراءة المدرج', undoBtn: '⌫ تراجع', clearAllBtn: 'مسح الكل', durationLbl: 'المدة:',
-        exportTitlePh: 'عنوان المقطوعة...', exportBwBtn: 'تصدير أبيض وأسود (.png)',
         addNoteLbl: 'أضف نوتة:', addRestLbl: 'أضف علامة صمت:', accLbl: 'علامة تحويل:',
+        exportTitlePh: 'عنوان المقطوعة...', exportBwBtn: 'حفظ أبيض وأسود (.png)',
         metroSub: 'أداة ضبط الإيقاع المباشر', metroTitle: 'ميترونوم DZ Studio', metroStart: 'تشغيل', metroStop: 'إيقاف',
         listenScalePiano: 'استمع للمقام على البيانو',
         songsAddBadge: 'مساهمة الأعضاء', songsAddTitle: 'أضف أغنية مع الكوردات',
@@ -1108,7 +1105,7 @@
     }
 
     // =========================================================================
-    // 4. THÉORIE, PORTÉE (100 SYMBOLES + EXPORT N&B PNG) & MÉTRONOME
+    // 4. THÉORIE, PORTÉE COMPLÈTE (100 SYMBOLES + EXPORT N&B PNG) & MÉTRONOME
     // =========================================================================
     const MAX_STAFF_SYMBOLS = 100;
     const STAFF_NOTES = [
@@ -1137,7 +1134,6 @@
       { id:'F4', name:'Fa4', y:90, beats:1, acc:'#' },
       { id:'G4', name:'Sol4', y:80, beats:2, acc:'' }
     ];
-    let staffExportTitle = '';
     let selectedBeatDuration = 1, selectedAccidental = '', playingStaffIndex = -1, staffPlaybackTimers = [];
     let metroBpm = 100, metroSignature = '4/4', metroRunning = false, metroTimer = null, metroBeatIdx = 0;
 
@@ -1208,58 +1204,53 @@
 
     function exportStaffAsBWImage() {
       if (!composedStaffNotes.length) return showToast('La portée est vide.');
-      const title = (staffExportTitle || document.getElementById('staff-export-title')?.value || 'Partition DZ Music').trim();
+      const title = (document.getElementById('staff-export-title')?.value || 'Partition DZ Music').trim();
       const perRow = 12;
       const rows = Math.max(1, Math.ceil(composedStaffNotes.length / perRow));
       const rh = 140;
-      const headerH = 72;
+      const headerH = 65;
       const svgW = 780;
-      const svgH = headerH + rows * rh + 36;
+      const svgH = headerH + rows * rh + 30;
       const bpb = parseInt(metroSignature.split('/')[0], 10) || 4;
       const measureBeats = bpb * (metroSignature.endsWith('/8') ? 0.5 : 1);
 
       let body = `
         <rect x="0" y="0" width="${svgW}" height="${svgH}" fill="#ffffff"/>
-        <text x="${svgW / 2}" y="38" text-anchor="middle" font-size="25" font-weight="bold" fill="#000000" font-family="serif">${escHtml(title)}</text>
-        <text x="${svgW - 24}" y="38" text-anchor="end" font-size="12" fill="#333333" font-family="sans-serif">${metroBpm} BPM • ${metroSignature}</text>
-        <text x="24" y="38" font-size="11" fill="#555555" font-family="sans-serif">DZ Music Pro</text>
-        <line x1="20" y1="52" x2="${svgW - 20}" y2="52" stroke="#cccccc" stroke-width="1"/>
+        <text x="${svgW / 2}" y="38" text-anchor="middle" font-size="24" font-weight="bold" fill="#000000" font-family="serif">${escHtml(title)}</text>
+        <text x="${svgW - 24}" y="38" text-anchor="end" font-size="12" fill="#444444" font-family="sans-serif">${metroBpm} BPM • ${metroSignature}</text>
       `;
 
       for (let r = 0; r < rows; r++) {
-        const yo = headerH + r * rh + 10;
-        [20, 40, 60, 80, 100].forEach(ly => {
-          body += `<line x1="20" y1="${yo + ly}" x2="760" y2="${yo + ly}" stroke="#000000" stroke-width="1.3"/>`;
+        const yo = headerH + r * rh + 12;
+        [20,40,60,80,100].forEach(ly => {
+          body += `<line x1="20" y1="${yo+ly}" x2="760" y2="${yo+ly}" stroke="#000000" stroke-width="1.3"/>`;
         });
-        body += `<text x="24" y="${yo + 92}" font-size="68" fill="#000000" font-family="serif">𝄞</text>`;
+        body += `<text x="24" y="${yo+92}" font-size="68" fill="#000000" font-family="serif">𝄞</text>`;
         if (r === 0) {
           const [num, den] = metroSignature.split('/');
-          body += `<text x="78" y="${yo + 54}" text-anchor="middle" font-size="24" font-weight="800" fill="#000000" font-family="serif">${num}</text>`;
-          body += `<text x="78" y="${yo + 88}" text-anchor="middle" font-size="24" font-weight="800" fill="#000000" font-family="serif">${den}</text>`;
+          body += `<text x="78" y="${yo+54}" text-anchor="middle" font-size="24" font-weight="800" fill="#000000" font-family="serif">${num}</text>`;
+          body += `<text x="78" y="${yo+88}" text-anchor="middle" font-size="24" font-weight="800" fill="#000000" font-family="serif">${den}</text>`;
         }
-
         let bc = 0;
-        const slice = composedStaffNotes.slice(r * perRow, (r + 1) * perRow);
+        const slice = composedStaffNotes.slice(r*perRow, (r+1)*perRow);
         slice.forEach((n, i) => {
-          const cx = 122 + i * 52;
+          const cx = 122 + i*52;
           if (n.isRest) {
-            if (n.id === 'pause') body += `<rect x="${cx - 10}" y="${yo + 40}" width="20" height="8" fill="#000000"/>`;
-            else if (n.id === 'demi_pause') body += `<rect x="${cx - 10}" y="${yo + 52}" width="20" height="8" fill="#000000"/>`;
-            else body += `<text x="${cx}" y="${yo + 74}" text-anchor="middle" font-size="${n.id === 'soupir' ? 46 : 42}" fill="#000000" font-family="serif">${n.sym}</text>`;
-            body += `<text x="${cx}" y="${yo + 128}" text-anchor="middle" font-size="9" fill="#333333" font-family="sans-serif">${n.shortName}</text>`;
+            if (n.id === 'pause') body += `<rect x="${cx-10}" y="${yo+40}" width="20" height="8" fill="#000000"/>`;
+            else if (n.id === 'demi_pause') body += `<rect x="${cx-10}" y="${yo+52}" width="20" height="8" fill="#000000"/>`;
+            else body += `<text x="${cx}" y="${yo+74}" text-anchor="middle" font-size="${n.id==='soupir'?46:42}" fill="#000000" font-family="serif">${n.sym}</text>`;
           } else {
             const cy = yo + n.y;
-            if (n.ledger) body += `<line x1="${cx - 14}" y1="${cy}" x2="${cx + 14}" y2="${cy}" stroke="#000000" stroke-width="1.5"/>`;
-            if (n.acc) body += `<text x="${cx - 17}" y="${cy + 6}" text-anchor="middle" font-size="18" font-weight="bold" fill="#000000">${n.acc === '#' ? '♯' : '♭'}</text>`;
-            body += `<ellipse cx="${cx}" cy="${cy}" rx="8.5" ry="6.2" transform="rotate(-15 ${cx} ${cy})" fill="${n.beats >= 2 ? '#ffffff' : '#000000'}" stroke="#000000" stroke-width="2.2"/>`;
-            if (n.beats < 4) body += `<line x1="${cx + 7.5}" y1="${cy}" x2="${cx + 7.5}" y2="${cy - 34}" stroke="#000000" stroke-width="2"/>`;
-            if (n.beats <= 0.5) body += `<path d="M ${cx + 7.5} ${cy - 34} Q ${cx + 19} ${cy - 26} ${cx + 15} ${cy - 15}" fill="none" stroke="#000000" stroke-width="2"/>`;
-            if (n.beats === 0.25) body += `<path d="M ${cx + 7.5} ${cy - 26} Q ${cx + 19} ${cy - 18} ${cx + 15} ${cy - 7}" fill="none" stroke="#000000" stroke-width="2"/>`;
-            body += `<text x="${cx}" y="${yo + 128}" text-anchor="middle" font-size="9" fill="#333333" font-family="sans-serif">${n.name}${n.acc === '#' ? '♯' : n.acc === 'b' ? '♭' : ''}</text>`;
+            if (n.ledger) body += `<line x1="${cx-14}" y1="${cy}" x2="${cx+14}" y2="${cy}" stroke="#000000" stroke-width="1.5"/>`;
+            if (n.acc) body += `<text x="${cx-17}" y="${cy+6}" text-anchor="middle" font-size="18" font-weight="bold" fill="#000000">${n.acc==='#'?'♯':'♭'}</text>`;
+            body += `<ellipse cx="${cx}" cy="${cy}" rx="8.5" ry="6.2" transform="rotate(-15 ${cx} ${cy})" fill="${n.beats>=2?'#ffffff':'#000000'}" stroke="#000000" stroke-width="2.2"/>`;
+            if (n.beats < 4) body += `<line x1="${cx+7.5}" y1="${cy}" x2="${cx+7.5}" y2="${cy-34}" stroke="#000000" stroke-width="2"/>`;
+            if (n.beats <= 0.5) body += `<path d="M ${cx+7.5} ${cy-34} Q ${cx+19} ${cy-26} ${cx+15} ${cy-15}" fill="none" stroke="#000000" stroke-width="2"/>`;
+            if (n.beats === 0.25) body += `<path d="M ${cx+7.5} ${cy-26} Q ${cx+19} ${cy-18} ${cx+15} ${cy-7}" fill="none" stroke="#000000" stroke-width="2"/>`;
           }
           bc += n.beats;
           if (bc >= measureBeats && i < slice.length - 1) {
-            body += `<line x1="${cx + 26}" y1="${yo + 20}" x2="${cx + 26}" y2="${yo + 100}" stroke="#000000" stroke-width="1.4"/>`;
+            body += `<line x1="${cx+26}" y1="${yo+20}" x2="${cx+26}" y2="${yo+100}" stroke="#000000" stroke-width="1.4"/>`;
             bc = 0;
           }
         });
@@ -1284,9 +1275,8 @@
         a.download = `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'partition'}.png`;
         a.href = canvas.toDataURL('image/png');
         a.click();
-        showToast('Partition enregistrée en noir et blanc (.png) !');
+        showToast('Partition enregistrée en noir et blanc !');
       };
-      img.onerror = () => { URL.revokeObjectURL(url); showToast('Erreur lors de la création de l’image.'); };
       img.src = url;
     }
 
@@ -1409,18 +1399,18 @@
         <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-emerald-500/30 space-y-4 shadow-lg">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div><h3 class="font-display text-xl font-extrabold">${t('staffWriteTitle')} (${composedStaffNotes.length}/${MAX_STAFF_SYMBOLS})</h3><p class="text-xs text-slate-500">${t('staffWriteDesc')}</p></div>
-            <div class="flex flex-wrap gap-2">
-              <button onclick="playComposedStaff()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition">▶ ${t('readStaffBtn')}</button>
-              <button onclick="stopComposedStaff()" class="px-3 py-2 rounded-xl bg-amber-500/20 text-amber-500 text-xs font-extrabold transition">■ Stop</button>
-              <button onclick="composedStaffNotes.pop();renderTheorySection();" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold transition">${t('undoBtn')}</button>
-              <button onclick="stopComposedStaff();composedStaffNotes=[];renderTheorySection();" class="px-3 py-2 rounded-xl bg-rose-500/15 text-rose-500 text-xs font-bold transition">${t('clearAllBtn')}</button>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="playComposedStaff()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">▶ ${t('readStaffBtn')}</button>
+              <button onclick="stopComposedStaff()" class="px-3 py-2 rounded-xl bg-amber-500/20 text-amber-500 text-xs font-extrabold">■ Stop</button>
+              <button onclick="composedStaffNotes.pop();renderTheorySection();" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">${t('undoBtn')}</button>
+              <button onclick="stopComposedStaff();composedStaffNotes=[];renderTheorySection();" class="px-3 py-2 rounded-xl bg-rose-500/15 text-rose-500 text-xs font-bold">${t('clearAllBtn')}</button>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2 p-3 rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-            <input id="staff-export-title" type="text" value="${escHtml(staffExportTitle)}" oninput="staffExportTitle=this.value" placeholder="${t('exportTitlePh')}" class="flex-1 min-w-[180px] px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs focus:outline-none focus:border-emerald-500" />
-            <button onclick="exportStaffAsBWImage()" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 hover:opacity-90 text-xs font-extrabold shadow transition">
-              <i class="fa-solid fa-download me-1.5"></i> ${t('exportBwBtn')}
+          <div class="flex flex-wrap items-center gap-2 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+            <input id="staff-export-title" type="text" placeholder="${t('exportTitlePh')}" class="flex-1 min-w-[180px] px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:border-emerald-500"/>
+            <button onclick="exportStaffAsBWImage()" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 text-xs font-extrabold hover:opacity-90 transition">
+              <i class="fa-solid fa-download me-1"></i> ${t('exportBwBtn')}
             </button>
           </div>
 
@@ -1732,7 +1722,7 @@
         bank.push({ q: L(`Quel symbole anglais correspond à "${s}" ?`, `Which English letter matches "${s}"?`, `ما هو الرمز الإنجليزي للنوتة "${s}"؟`), opts:[root, M2, p4, p5], a:0 });
       });
 
-      bank.push(
+      const extras = [
         { q: L('Équivalent silence de la Ronde ?', 'Rest equivalent to a Whole Note?', 'علامة الصمت المكافئة للمستديرة؟'), opts:['Pause (4 tps)','Demi-pause (2 tps)','Soupir (1 tps)','Demi-soupir (½ tps)'], a:0 },
         { q: L('Équivalent silence de la Blanche ?', 'Rest equivalent to a Half Note?', 'علامة الصمت المكافئة للبيضاء؟'), opts:['Pause','Demi-pause','Soupir','Quart de soupir'], a:1 },
         { q: L('Équivalent silence de la Noire ?', 'Rest equivalent to a Quarter Note?', 'علامة الصمت المكافئة للسوداء؟'), opts:['Pause','Demi-pause','Soupir','Demi-soupir'], a:2 },
@@ -1743,7 +1733,8 @@
         { q: L('Quelle école andalouse est liée à Constantine ?', 'Which Andalusian school is tied to Constantine?', 'أي مدرسة أندلسية ترتبط بقسنطينة؟'), opts:['Malouf','Gharnati','Sanaâ','Chaâbi'], a:0 },
         { q: L('Quelle école andalouse est liée à Tlemcen ?', 'Which Andalusian school is tied to Tlemcen?', 'أي مدرسة أندلسية ترتبط بتلمسان؟'), opts:['Malouf','Gharnati','Sanaâ','Diwan'], a:1 },
         { q: L('Quelle école andalouse est liée à Alger ?', 'Which Andalusian school is tied to Algiers?', 'أي مدرسة أندلسية ترتبط بالجزائر العاصمة؟'), opts:['Malouf','Gharnati','Sanaâ','Staïfi'], a:2 }
-      );
+      ];
+      bank.push(...extras);
 
       let n = 1;
       while (bank.length < 1000) {
@@ -1754,11 +1745,15 @@
         const o1 = 3 + (n % 3);
         if (n % 3 === 0) {
           const f = (NOTE_FREQS[`${r1}${o1}`] || 440).toFixed(1);
-          bank.push({ q: L(`Fréquence approximative de ${r1}${o1} ?`, `Approx. frequency of ${r1}${o1}?`, `التردد التقريبي للنوتة ${r1}${o1}؟`), opts:[`${f} Hz`,`${(NOTE_FREQS[`${r1}${o1}`]*1.12).toFixed(1)} Hz`,`${(NOTE_FREQS[`${r1}${o1}`]*0.89).toFixed(1)} Hz`,`${(NOTE_FREQS[`${r1}${o1}`]*1.25).toFixed(1)} Hz`], a:0 });
+          const w1 = (NOTE_FREQS[`${r1}${o1}`] * 1.12).toFixed(1);
+          const w2 = (NOTE_FREQS[`${r1}${o1}`] * 0.89).toFixed(1);
+          const w3 = (NOTE_FREQS[`${r1}${o1}`] * 1.25).toFixed(1);
+          bank.push({ q: L(`Fréquence approximative de ${r1}${o1} ?`, `Approx. frequency of ${r1}${o1}?`, `التردد التقريبي للنوتة ${r1}${o1}؟`), opts:[`${f} Hz`,`${w1} Hz`,`${w2} Hz`,`${w3} Hz`], a:0 });
         } else if (n % 3 === 1) {
           bank.push({ q: L(`Combien de demi-tons entre ${r1} et ${r2} (en montant) ?`, `Semitones from ${r1} up to ${r2}?`, `كم نصف بعد من ${r1} إلى ${r2} صعوداً؟`), opts:[`${dist}`,`${(dist%11)+1}`,`${((dist+2)%11)+1}`,`${((dist+4)%11)+1}`], a:0 });
         } else {
-          const bpm = [60,80,100,120,140,160][n % 6];
+          const bpms = [60,80,100,120,140,160];
+          const bpm = bpms[n % bpms.length];
           const ms = Math.round(60000 / bpm);
           bank.push({ q: L(`À ${bpm} BPM, quelle est la durée d'un temps (en ms) ?`, `At ${bpm} BPM, how long is one beat (ms)?`, `عند سرعة ${bpm} BPM كم مدة الزمن الواحد بالملي ثانية؟`), opts:[`${ms} ms`,`${ms+120} ms`,`${Math.max(150,ms-110)} ms`,`${ms*2} ms`], a:0 });
         }
@@ -1804,4 +1799,279 @@
     function renderQuizBox() {
       const box = document.getElementById('quiz-box');
       if (!box) return;
-      if (!quizState
+      if (!quizState.started) {
+        box.innerHTML = `<div class="text-center max-w-xl mx-auto py-8 space-y-5">
+          <span class="px-3.5 py-1.5 rounded-full bg-cyan-500/15 text-cyan-500 text-xs font-extrabold">${t('quizBadge')}</span>
+          <h2 class="font-display text-3xl font-extrabold">${t('quizTitle')}</h2>
+          <p class="text-sm text-slate-500">${t('quizDesc')}</p>
+          <button onclick="startNewQuizSession()" class="px-7 py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:brightness-110 text-white font-extrabold text-sm shadow-xl transition">▶ ${t('quizStartBtn')}</button>
+        </div>`;
+        return;
+      }
+      if (quizState.finished) {
+        box.innerHTML = `<div class="text-center max-w-xl mx-auto py-8 space-y-5">
+          <span class="px-3.5 py-1.5 rounded-full bg-emerald-500/15 text-emerald-500 text-xs font-extrabold">${t('quizDoneBadge')}</span>
+          <h2 class="font-display text-3xl font-extrabold">${t('quizFinalScore')} : ${quizState.score} / 10</h2>
+          <button onclick="startNewQuizSession()" class="px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs transition">↻ ${t('quizReplayBtn')}</button>
+        </div>`;
+        return;
+      }
+      const q = quizState.questions[quizState.index];
+      box.innerHTML = `<div class="max-w-2xl mx-auto space-y-5">
+        <div class="flex justify-between text-xs font-extrabold">
+          <span class="text-emerald-500">Question ${quizState.index+1} / 10</span>
+          <span id="quiz-timer-val" class="px-3 py-1 rounded-full ${quizState.timeLeft<=3?'bg-rose-500 text-white':'bg-amber-500/20 text-amber-500'}">${quizState.timeLeft}s</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden" dir="ltr">
+          <div id="quiz-timer-bar" class="h-full bg-gradient-to-r from-emerald-500 to-sky-500 transition-all duration-500" style="width:${quizState.timeLeft*10}%"></div>
+        </div>
+        <h3 class="font-display text-xl font-extrabold">${q.q}</h3>
+        <div class="grid sm:grid-cols-2 gap-3">
+          ${q.opts.map((opt, i) => {
+            let cls = 'bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/20';
+            if (quizState.answered) {
+              if (i === q.a) cls = 'bg-emerald-600 text-white';
+              else if (i === quizState.chosenIdx) cls = 'bg-rose-600 text-white';
+            }
+            return `<button onclick="submitQuizAnswer(${i})" class="p-4 rounded-2xl text-left text-xs font-extrabold transition ${cls}">${opt}</button>`;
+          }).join('')}
+        </div>
+        ${quizState.answered?`<div class="flex justify-end"><button onclick="nextQuizQuestion()" class="px-5 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold transition">${quizState.index+1>=10?t('quizFinishBtn'):t('quizNextBtn')}</button></div>`:''}
+      </div>`;
+    }
+
+    // =========================================================================
+    // 9. COMMUNAUTÉ
+    // =========================================================================
+    function renderCommunity() {
+      const feed = document.getElementById('community-feed');
+      if (!feed) return;
+      if (!communityPosts.length) {
+        feed.innerHTML = `<div class="p-6 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500 text-center">${t('commEmpty')}</div>`;
+        return;
+      }
+      feed.innerHTML = communityPosts.map(p => {
+        const likedBy = Array.isArray(p.likedBy) ? p.likedBy : [];
+        const liked = likedBy.includes(window.dzUid);
+        const id = escHtml(p.id);
+        return `<div class="p-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <div><span class="font-extrabold text-xs">${escHtml(p.author)}</span><span class="text-[11px] text-emerald-500 ms-2">${escHtml(p.role)}</span></div>
+            <div class="flex items-center gap-3">
+              <button onclick="dzLikePost('${id}')" class="text-xs ${liked?'text-rose-500':'text-slate-400'} font-bold"><i class="fa-solid fa-heart me-1"></i>${likedBy.length}</button>
+              ${p.uid===window.dzUid?`<button onclick="dzRemovePost('${id}')" class="text-xs text-slate-400 hover:text-rose-500"><i class="fa-solid fa-trash"></i></button>`:''}
+            </div>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 whitespace-pre-line">${escHtml(p.text)}</p>
+        </div>`;
+      }).join('');
+    }
+    async function publishCommunityPost() {
+      const inp = document.getElementById('community-post-input');
+      if (!inp || !inp.value.trim() || !window.dzPublishPost) return;
+      try { await window.dzPublishPost(inp.value.trim().slice(0, 1000)); inp.value = ''; showToast('Message publié !'); }
+      catch (e) { showToast('Publication impossible.'); }
+    }
+    function dzLikePost(id) { const p = communityPosts.find(x => x.id === id); if (p && window.dzToggleLike) window.dzToggleLike(id, (p.likedBy||[]).includes(window.dzUid)); }
+    function dzRemovePost(id) { if (window.dzDeletePost) window.dzDeletePost(id); }
+
+    // =========================================================================
+    // 10. LANGUE, NAVIGATION & THÈME
+    // =========================================================================
+    function renderHomePillars() {
+      const grid = document.getElementById('home-pillars-grid');
+      if (!grid) return;
+      grid.innerHTML = t('pillars').map((p, idx) => `
+        <div onclick="${p.action}" class="studio-card card-stagger group cursor-pointer p-5 rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-${p.color}-500/70 shadow-sm hover:shadow-xl space-y-2.5" style="animation-delay:${idx*0.04}s">
+          <div class="w-12 h-12 rounded-2xl bg-${p.color}-500/15 text-${p.color}-500 group-hover:bg-${p.color}-500 group-hover:text-white flex items-center justify-center text-xl transition">
+            <i class="fa-solid ${p.icon}"></i>
+          </div>
+          <h3 class="font-display font-extrabold text-lg">${p.t}</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${p.d}</p>
+        </div>`).join('');
+    }
+
+    function setAppLanguage(lang) {
+      currentLang = I18N[lang] ? lang : 'fr';
+      lsSet('dz_music_lang', currentLang);
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.querySelectorAll('.lang-btn').forEach(b => { b.classList.remove('bg-emerald-600','text-white'); b.classList.add('text-slate-600','dark:text-slate-300'); });
+      const lb = document.getElementById(`lang-btn-${currentLang}`);
+      if (lb) { lb.classList.add('bg-emerald-600','text-white'); lb.classList.remove('text-slate-600','dark:text-slate-300'); }
+
+      const d = I18N[currentLang];
+      Object.keys(d.nav).forEach(k => {
+        const e1 = document.getElementById(`nav-${k}`), e2 = document.getElementById(`mnav-${k}`);
+        if (e1) e1.textContent = d.nav[k];
+        if (e2) e2.textContent = d.nav[k];
+      });
+      const setH = (id, v) => { const e = document.getElementById(id); if (e) e.innerHTML = v; };
+      const setT = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      setH('home-badge', `<i class="fa-solid fa-sparkles"></i> ${d.homeBadge}`);
+      setH('home-hero-title', d.homeTitle); setH('home-hero-desc', d.homeDesc);
+      setH('home-cta-piano', `<i class="fa-solid fa-keyboard"></i> ${d.ctaPiano}`);
+      setH('home-cta-guitar', `<i class="fa-solid fa-guitar"></i> ${d.ctaGuitar}`);
+      setH('home-cta-academy', `<i class="fa-solid fa-graduation-cap"></i> ${d.ctaAcademy}`);
+      setT('home-prog-title', d.progTitle); setT('home-free-badge', d.freeBadge);
+      setT('lbl-stat-courses', d.statCourses); setT('lbl-stat-xp', d.statXp); setT('lbl-stat-chords', d.statChords);
+      setT('lbl-acad-progress', d.acadProg);
+      setH('home-cta-quiz', `<i class="fa-solid fa-bolt me-1.5"></i> ${d.ctaQuiz}`);
+      renderHomePillars();
+
+      setT('inst-sec-title', d.instTitle); setT('inst-sec-desc', d.instDesc);
+      setT('inst-tab-Piano', d.tabPiano); setT('inst-tab-Guitare', d.tabGuitar);
+      setT('acad-sec-title', d.acadTitle); setT('acad-sec-desc', d.acadDesc);
+      setT('acad-filter-all', d.filterAll); setT('acad-filter-dz', d.filterDz); setT('acad-filter-int', d.filterInt);
+      setT('maqam-sec-title', d.maqamTitle); setT('maqam-sec-desc', d.maqamDesc);
+      setT('comm-sec-title', d.commTitle); setT('comm-pub-btn', d.commPubBtn);
+      const ci = document.getElementById('community-post-input'); if (ci) ci.placeholder = d.commPlaceholder;
+      setT('footer-tagline', d.footer);
+      if (!userState.name) setT('auth-header-label', d.login);
+
+      if (currentSection === 'instruments') openInstrumentStudio(currentInstrument);
+      if (currentSection === 'academy') renderAcademyCourses('ALL');
+      if (currentSection === 'theory') renderTheorySection();
+      if (currentSection === 'maqamat') renderMaqamatSection();
+      if (currentSection === 'songs') renderSongsLibrary();
+      if (currentSection === 'games') renderQuizBox();
+      if (currentSection === 'community') renderCommunity();
+    }
+
+    function navigateTo(id) {
+      currentSection = id;
+      if (id !== 'games') stopQuizTimer();
+      document.querySelectorAll('.app-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`sec-${id}`)?.classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => { b.classList.remove('bg-emerald-600','text-white','shadow-sm'); b.classList.add('text-slate-600','dark:text-slate-300'); });
+      document.getElementById(`nav-${id}`)?.classList.add('bg-emerald-600','text-white','shadow-sm');
+      document.querySelectorAll('.mnav-btn').forEach(b => { b.classList.remove('bg-emerald-600','text-white'); b.classList.add('bg-slate-200','dark:bg-slate-800'); });
+      document.getElementById(`mnav-${id}`)?.classList.add('bg-emerald-600','text-white');
+
+      if (id === 'instruments') openInstrumentStudio(currentInstrument);
+      if (id === 'academy') renderAcademyCourses('ALL');
+      if (id === 'theory') renderTheorySection();
+      if (id === 'maqamat') renderMaqamatSection();
+      if (id === 'songs') renderSongsLibrary();
+      if (id === 'games') renderQuizBox();
+      if (id === 'community') renderCommunity();
+    }
+
+    function toggleTheme() { document.documentElement.classList.toggle('dark'); }
+    window.addEventListener('DOMContentLoaded', () => { updateDashboardStats(); setAppLanguage(currentLang); navigateTo('home'); });
+  </script>
+
+  <!-- FIREBASE MODULE -->
+  <script>setTimeout(() => { if (!window.__dzReady && window.dzGateFail) window.dzGateFail('noload'); }, 9000);</script>
+  <script type="module">
+    import { firebaseConfig } from './firebase-config.js';
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut }
+      from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+    import { getFirestore, doc, getDoc, setDoc, collection, query, orderBy, limit, onSnapshot, addDoc, deleteDoc, updateDoc, arrayUnion, arrayRemove, serverTimestamp }
+      from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+    const $ = id => document.getElementById(id);
+    const TXT = {
+      fr: { title:'Bienvenue sur DZ Music', loading:'Chargement…', descLogin:'Connectez-vous pour accéder à la plateforme.', descSignup:'Créez votre compte pour accéder à la plateforme.',
+            user:"Nom d'utilisateur", pass:'Mot de passe', pass2:'Confirmer le mot de passe', btnLogin:'Se connecter', btnSignup:'Créer mon compte',
+            toSignup:'Pas encore de compte ? Créer un compte', toLogin:'Déjà un compte ? Se connecter',
+            config:'Renseignez firebase-config.js pour activer la connexion.', noload:'Impossible de charger Firebase. Vérifiez internet et firebase-config.js.',
+            note:"Nom d'utilisateur : 3 à 20 caractères. Mot de passe : 6 caractères minimum.",
+            err:{ username:"Nom d'utilisateur invalide.", weak:'Mot de passe trop court (6 min).', mismatch:'Mots de passe différents.', taken:'Nom déjà utilisé.', bad:'Identifiants incorrects.', disabled:'Méthode désactivée dans Firebase.', many:'Trop de tentatives.', network:'Erreur réseau.', other:'Erreur, réessayez.' } },
+      en: { title:'Welcome to DZ Music', loading:'Loading…', descLogin:'Sign in to access the platform.', descSignup:'Create your account.',
+            user:'Username', pass:'Password', pass2:'Confirm password', btnLogin:'Sign in', btnSignup:'Create account',
+            toSignup:'No account? Create one', toLogin:'Have an account? Sign in',
+            config:'Fill in firebase-config.js.', noload:'Could not load Firebase.',
+            note:'Username: 3–20 chars. Password: 6+ chars.',
+            err:{ username:'Invalid username.', weak:'Password too short.', mismatch:'Passwords do not match.', taken:'Username taken.', bad:'Wrong credentials.', disabled:'Sign-in disabled.', many:'Too many attempts.', network:'Network error.', other:'Error, retry.' } },
+      ar: { title:'مرحباً بك في DZ Music', loading:'جارٍ التحميل…', descLogin:'سجّل الدخول للوصول إلى المنصة.', descSignup:'أنشئ حسابك.',
+            user:'اسم المستخدم', pass:'كلمة المرور', pass2:'تأكيد كلمة المرور', btnLogin:'دخول', btnSignup:'إنشاء حساب',
+            toSignup:'ليس لديك حساب؟ أنشئ واحداً', toLogin:'لديك حساب؟ سجّل الدخول',
+            config:'املأ ملف firebase-config.js.', noload:'تعذّر تحميل Firebase.',
+            note:'اسم المستخدم: 3 إلى 20 حرفاً. كلمة المرور: 6 أحرف على الأقل.',
+            err:{ username:'اسم غير صالح.', weak:'كلمة مرور قصيرة.', mismatch:'غير متطابقتين.', taken:'الاسم مستعمل.', bad:'بيانات خاطئة.', disabled:'الطريقة معطلة.', many:'محاولات كثيرة.', network:'خطأ في الشبكة.', other:'حدث خطأ.' } }
+    };
+
+    const DOMAIN = '@dzmusic.local';
+    let gateState = 'loading', mode = 'login', errKey = '', errCode = '';
+    const L = () => TXT[window.currentLang] || TXT.fr;
+
+    function renderGate() {
+      const x = L();
+      $('gate-title').textContent = x.title;
+      $('gate-form').classList.toggle('hidden', gateState !== 'ready');
+      $('gate-desc').textContent = gateState==='loading'?x.loading:gateState==='config'?x.config:gateState==='noload'?x.noload:(mode==='signup'?x.descSignup:x.descLogin);
+      $('gate-user').placeholder = x.user; $('gate-pass').placeholder = x.pass; $('gate-pass2').placeholder = x.pass2;
+      $('gate-pass2').classList.toggle('hidden', mode !== 'signup');
+      $('gate-btn').textContent = mode==='signup'?x.btnSignup:x.btnLogin;
+      $('gate-switch').textContent = mode==='signup'?x.toLogin:x.toSignup;
+      const msg = errKey ? x.err[errKey] + (errKey==='other'&&errCode?` (${errCode})`:'') : '';
+      $('gate-msg').textContent = msg; $('gate-msg').classList.toggle('hidden', !msg); $('gate-note').textContent = x.note;
+    }
+    const setGate = s => { gateState = s; $('login-gate').classList.remove('hidden'); renderGate(); };
+    window.dzGateText = renderGate; window.dzGateFail = setGate;
+    window.dzSwitchMode = () => { mode = mode==='signup'?'login':'signup'; errKey=''; renderGate(); };
+
+    const cfg = firebaseConfig || {};
+    if (!cfg.apiKey || String(cfg.apiKey).startsWith('VOTRE')) { window.__dzReady = true; setGate('config'); }
+    else {
+      const app = initializeApp(cfg), auth = getAuth(app), db = getFirestore(app);
+      window.__dzReady = true;
+      let currentUser = null, loaded = false, lastSaved = '', timer = null, unsubPosts = null, unsubSongs = null;
+      async function saveNow(force) {
+        if (!currentUser || (!loaded && !force)) return;
+        const d = window.dzGetData(), snap = JSON.stringify(d);
+        if (!force && snap === lastSaved) return;
+        lastSaved = snap;
+        await setDoc(doc(db, 'users', currentUser.uid), { ...d, updatedAt: serverTimestamp() }, { merge: true });
+      }
+      window.dzSaveCloud = () => { clearTimeout(timer); timer = setTimeout(() => saveNow().catch(()=>{}), 800); };
+      window.dzSubmit = async ev => {
+        ev.preventDefault();
+        const u = $('gate-user').value.trim().toLowerCase(), p = $('gate-pass').value;
+        errKey = ''; errCode = '';
+        if (!/^[a-z0-9._-]{3,20}$/.test(u)) { errKey = 'username'; return renderGate(); }
+        if (p.length < 6) { errKey = 'weak'; return renderGate(); }
+        if (mode === 'signup' && p !== $('gate-pass2').value) { errKey = 'mismatch'; return renderGate(); }
+        const btn = $('gate-btn'); btn.disabled = true; btn.classList.add('opacity-60');
+        try {
+          if (mode === 'signup') { const cred = await createUserWithEmailAndPassword(auth, u + DOMAIN, p); await updateProfile(cred.user, { displayName: u }); }
+          else await signInWithEmailAndPassword(auth, u + DOMAIN, p);
+        } catch (e) {
+          errKey = { 'auth/email-already-in-use':'taken','auth/invalid-credential':'bad','auth/user-not-found':'bad','auth/wrong-password':'bad','auth/weak-password':'weak','auth/operation-not-allowed':'disabled','auth/too-many-requests':'many','auth/network-request-failed':'network' }[e.code] || 'other';
+          errCode = e.code || '';
+        }
+        btn.disabled = false; btn.classList.remove('opacity-60'); renderGate();
+      };
+      window.dzLogout = async () => { await signOut(auth); location.reload(); };
+      window.dzPublishPost = text => addDoc(collection(db, 'posts'), { uid: currentUser.uid, author: (window.dzUser?.name||'Musicien DZ').slice(0,80), role:'Membre', text, likedBy:[], createdAt: serverTimestamp() });
+      window.dzToggleLike = (id, liked) => updateDoc(doc(db, 'posts', id), { likedBy: liked ? arrayRemove(currentUser.uid) : arrayUnion(currentUser.uid) });
+      window.dzDeletePost = id => deleteDoc(doc(db, 'posts', id));
+      window.dzPublishSong = song => addDoc(collection(db, 'songs'), { ...song, uid: currentUser.uid, author: (window.dzUser?.name||'Musicien DZ').slice(0,80), createdAt: serverTimestamp() });
+      window.dzDeleteSong = id => deleteDoc(doc(db, 'songs', id));
+      onAuthStateChanged(auth, async user => {
+        if (!user) {
+          if (unsubPosts) { unsubPosts(); unsubPosts = null; }
+          if (unsubSongs) { unsubSongs(); unsubSongs = null; }
+          currentUser = null; loaded = false; window.dzUid = null; setGate('ready'); return;
+        }
+        try {
+          currentUser = user;
+          const snap = await getDoc(doc(db, 'users', user.uid));
+          const base = snap.exists() ? snap.data() : {};
+          const name = user.displayName || (user.email||'').split('@')[0] || 'Musicien DZ';
+          window.dzApplyData({ name, completedCourses: base.completedCourses, xp: base.xp, songs: base.songs, culture: base.culture }, { uid: user.uid, email:'', photoURL:'' });
+          lastSaved = JSON.stringify(window.dzGetData());
+          if (!snap.exists()) await saveNow(true);
+          loaded = true;
+          unsubPosts = onSnapshot(query(collection(db,'posts'), orderBy('createdAt','desc'), limit(50)), qs => window.dzSetPosts(qs.docs.map(d => ({ id:d.id, ...d.data() }))), () => {});
+          unsubSongs = onSnapshot(query(collection(db,'songs'), orderBy('createdAt','desc'), limit(100)), qs => { userSongsList = qs.docs.map(d => ({ id:d.id, ...d.data() })); if (window.currentSection==='songs') renderSongsLibrary(); }, () => {});
+          $('login-gate').classList.add('hidden'); $('gate-pass').value = ''; $('gate-pass2').value = '';
+          if (window.showToast) showToast('Bienvenue sur DZ Music Pro, ' + name + ' !');
+        } catch (e) { errKey = 'other'; errCode = e.code || ''; await signOut(auth).catch(()=>{}); setGate('ready'); }
+      });
+    }
+  </script>
+</body>
+</html>

@@ -396,6 +396,7 @@
     // 0. UTILITAIRES & I18N (FR / EN / AR)
     // =========================================================================
     let currentLang = lsGet('dz_music_lang') || 'fr';
+    window.currentLang = currentLang;
 
     const I18N = {
       fr: {
@@ -614,6 +615,7 @@
     let userCultureList = [];
     let communityPosts = [];
     let currentSection = 'home';
+    window.currentSection = currentSection;
 
     function saveUserState() { if (window.dzSaveCloud) window.dzSaveCloud(); }
     function updateDashboardStats() {
@@ -662,6 +664,7 @@
       setAppLanguage(currentLang);
     };
     window.dzSetPosts = list => { communityPosts = list; if (currentSection === 'community') renderCommunity(); };
+    window.dzSetSongs = list => { userSongsList = list; if (currentSection === 'songs') renderSongsLibrary(); };
 
     // =========================================================================
     // 2. MOTEUR AUDIO WEB AUDIO API + 72 ACCORDS
@@ -1220,6 +1223,7 @@
         <text x="${svgW - 24}" y="38" text-anchor="end" font-size="12" fill="#444444" font-family="sans-serif">${metroBpm} BPM • ${metroSignature}</text>
       `;
 
+      let bc = 0; // Compteur continu sur toute la partition
       for (let r = 0; r < rows; r++) {
         const yo = headerH + r * rh + 12;
         [20,40,60,80,100].forEach(ly => {
@@ -1231,10 +1235,10 @@
           body += `<text x="78" y="${yo+54}" text-anchor="middle" font-size="24" font-weight="800" fill="#000000" font-family="serif">${num}</text>`;
           body += `<text x="78" y="${yo+88}" text-anchor="middle" font-size="24" font-weight="800" fill="#000000" font-family="serif">${den}</text>`;
         }
-        let bc = 0;
-        const slice = composedStaffNotes.slice(r*perRow, (r+1)*perRow);
+        const slice = composedStaffNotes.slice(r * perRow, (r + 1) * perRow);
         slice.forEach((n, i) => {
-          const cx = 122 + i*52;
+          const gi = r * perRow + i;
+          const cx = 122 + i * 52;
           if (n.isRest) {
             if (n.id === 'pause') body += `<rect x="${cx-10}" y="${yo+40}" width="20" height="8" fill="#000000"/>`;
             else if (n.id === 'demi_pause') body += `<rect x="${cx-10}" y="${yo+52}" width="20" height="8" fill="#000000"/>`;
@@ -1248,10 +1252,11 @@
             if (n.beats <= 0.5) body += `<path d="M ${cx+7.5} ${cy-34} Q ${cx+19} ${cy-26} ${cx+15} ${cy-15}" fill="none" stroke="#000000" stroke-width="2"/>`;
             if (n.beats === 0.25) body += `<path d="M ${cx+7.5} ${cy-26} Q ${cx+19} ${cy-18} ${cx+15} ${cy-7}" fill="none" stroke="#000000" stroke-width="2"/>`;
           }
-          bc += n.beats;
-          if (bc >= measureBeats && i < slice.length - 1) {
+          bc += Number(n.beats) || 0;
+          if (bc >= measureBeats - 0.001 && gi < composedStaffNotes.length - 1) {
             body += `<line x1="${cx+26}" y1="${yo+20}" x2="${cx+26}" y2="${yo+100}" stroke="#000000" stroke-width="1.4"/>`;
-            bc = 0;
+            bc = bc % measureBeats;
+            if (bc < 0.001 || Math.abs(bc - measureBeats) < 0.001) bc = 0;
           }
         });
       }
@@ -1285,6 +1290,7 @@
       const bpb = parseInt(metroSignature.split('/')[0], 10) || 4;
       const measureBeats = bpb * (metroSignature.endsWith('/8') ? 0.5 : 1);
       let svg = '';
+      let bc = 0; // Compteur continu sur toute la portée
       for (let r = 0; r < rows; r++) {
         const yo = r * rh + 12;
         [20,40,60,80,100].forEach(ly => svg += `<line x1="20" y1="${yo+ly}" x2="760" y2="${yo+ly}" stroke="#64748b" stroke-width="1.4"/>`);
@@ -1294,10 +1300,9 @@
           svg += `<text x="78" y="${yo+54}" text-anchor="middle" font-size="24" font-weight="800" fill="#e2e8f0" font-family="serif">${num}</text>`;
           svg += `<text x="78" y="${yo+88}" text-anchor="middle" font-size="24" font-weight="800" fill="#e2e8f0" font-family="serif">${den}</text>`;
         }
-        let bc = 0;
-        const slice = composedStaffNotes.slice(r*perRow, (r+1)*perRow);
+        const slice = composedStaffNotes.slice(r * perRow, (r + 1) * perRow);
         slice.forEach((n, i) => {
-          const gi = r*perRow + i, cx = 122 + i*52, isActive = gi === playingStaffIndex;
+          const gi = r * perRow + i, cx = 122 + i * 52, isActive = gi === playingStaffIndex;
           if (n.isRest) {
             const rc = isActive ? '#f59e0b' : '#fbbf24';
             if (n.id === 'pause') svg += `<rect x="${cx-10}" y="${yo+40}" width="20" height="8" fill="${rc}" rx="1"/>`;
@@ -1314,8 +1319,12 @@
             if (n.beats === 0.25) svg += `<path d="M ${cx+7.5} ${cy-26} Q ${cx+19} ${cy-18} ${cx+15} ${cy-7}" fill="none" stroke="${fill}" stroke-width="2.2"/>`;
             svg += `<text x="${cx}" y="${yo+128}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#94a3b8">${n.name}${n.acc==='#'?'♯':n.acc==='b'?'♭':''}</text>`;
           }
-          bc += n.beats;
-          if (bc >= measureBeats && i < slice.length - 1) { svg += `<line x1="${cx+26}" y1="${yo+20}" x2="${cx+26}" y2="${yo+100}" stroke="#475569" stroke-width="1.6"/>`; bc = 0; }
+          bc += Number(n.beats) || 0;
+          if (bc >= measureBeats - 0.001 && gi < composedStaffNotes.length - 1) {
+            svg += `<line x1="${cx+26}" y1="${yo+20}" x2="${cx+26}" y2="${yo+100}" stroke="#475569" stroke-width="1.6"/>`;
+            bc = bc % measureBeats;
+            if (bc < 0.001 || Math.abs(bc - measureBeats) < 0.001) bc = 0;
+          }
         });
       }
       return `<svg viewBox="0 0 780 ${rows*rh+24}" class="w-full h-auto bg-slate-950 rounded-2xl border border-slate-800">${svg}</svg>`;
@@ -1893,6 +1902,7 @@
 
     function setAppLanguage(lang) {
       currentLang = I18N[lang] ? lang : 'fr';
+      window.currentLang = currentLang;
       lsSet('dz_music_lang', currentLang);
       document.documentElement.lang = currentLang;
       document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
@@ -1940,6 +1950,7 @@
 
     function navigateTo(id) {
       currentSection = id;
+      window.currentSection = id;
       if (id !== 'games') stopQuizTimer();
       document.querySelectorAll('.app-section').forEach(s => s.classList.add('hidden'));
       document.getElementById(`sec-${id}`)?.classList.remove('hidden');
@@ -2066,7 +2077,7 @@
           if (!snap.exists()) await saveNow(true);
           loaded = true;
           unsubPosts = onSnapshot(query(collection(db,'posts'), orderBy('createdAt','desc'), limit(50)), qs => window.dzSetPosts(qs.docs.map(d => ({ id:d.id, ...d.data() }))), () => {});
-          unsubSongs = onSnapshot(query(collection(db,'songs'), orderBy('createdAt','desc'), limit(100)), qs => { userSongsList = qs.docs.map(d => ({ id:d.id, ...d.data() })); if (window.currentSection==='songs') renderSongsLibrary(); }, () => {});
+          unsubSongs = onSnapshot(query(collection(db,'songs'), orderBy('createdAt','desc'), limit(100)), qs => window.dzSetSongs(qs.docs.map(d => ({ id:d.id, ...d.data() }))), () => {});
           $('login-gate').classList.add('hidden'); $('gate-pass').value = ''; $('gate-pass2').value = '';
           if (window.showToast) showToast('Bienvenue sur DZ Music Pro, ' + name + ' !');
         } catch (e) { errKey = 'other'; errCode = e.code || ''; await signOut(auth).catch(()=>{}); setGate('ready'); }

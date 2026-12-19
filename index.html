@@ -45,25 +45,136 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+    /* =====================================================================
+       EFFETS RGB, LIVE ACTIVITY & TRANSITIONS
+       ===================================================================== */
+    @keyframes rgbShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .rgb-top-bar {
+      height: 3px;
+      background: linear-gradient(90deg, #ff0080, #ff8c00, #facc15, #10b981, #06b6d4, #6366f1, #ec4899, #ff0080);
+      background-size: 300% 100%;
+      animation: rgbShift 5.5s linear infinite;
+      box-shadow: 0 0 14px rgba(16,185,129,0.65);
+      transition: height 0.2s ease, box-shadow 0.2s ease;
+    }
+    body.audio-playing .rgb-top-bar {
+      height: 5px;
+      box-shadow: 0 0 26px rgba(236, 72, 153, 0.95), 0 0 40px rgba(6, 182, 212, 0.9);
+    }
+    .rgb-text {
+      background: linear-gradient(90deg, #10b981, #06b6d4, #8b5cf6, #ec4899, #f59e0b, #10b981);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: rgbShift 6.5s linear infinite;
+    }
+    .rgb-border-card {
+      position: relative;
+      z-index: 0;
+    }
+    .rgb-border-card::before {
+      content: '';
+      position: absolute;
+      inset: -1.5px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: linear-gradient(120deg, #10b981, #06b6d4, #6366f1, #ec4899, #f59e0b, #10b981);
+      background-size: 300% 300%;
+      animation: rgbShift 7.5s linear infinite;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0.65;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .rgb-border-card:hover::before { opacity: 1; }
+
+    .rgb-glow-btn {
+      background: linear-gradient(90deg, #10b981, #06b6d4, #6366f1, #10b981);
+      background-size: 250% 100%;
+      animation: rgbShift 5s linear infinite;
+      box-shadow: 0 0 22px rgba(6, 182, 212, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .rgb-glow-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 0 32px rgba(236, 72, 153, 0.5);
+    }
+
     @keyframes floatOrb {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(24px, -20px) scale(1.08); }
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.35; }
+      33% { transform: translate(50px, -35px) scale(1.2); opacity: 0.55; }
+      66% { transform: translate(-40px, 28px) scale(0.9); opacity: 0.28; }
     }
     .orb-float-1 { animation: floatOrb 12s ease-in-out infinite; }
     .orb-float-2 { animation: floatOrb 15s ease-in-out infinite reverse; }
+    .orb-float-3 { animation: floatOrb 18s ease-in-out infinite; }
 
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(14px) scale(0.99); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    @keyframes noteRise {
+      0% { transform: translateY(15px) scale(0.5) rotate(-10deg); opacity: 0; }
+      18% { opacity: 0.75; }
+      80% { opacity: 0.45; }
+      100% { transform: translateY(-105vh) scale(1.25) rotate(22deg); opacity: 0; }
     }
-    .animate-section { animation: fadeSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .card-stagger { animation: fadeSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .floating-note {
+      position: fixed;
+      bottom: -40px;
+      pointer-events: none;
+      z-index: -5;
+      font-weight: 800;
+      filter: drop-shadow(0 0 10px currentColor);
+      animation: noteRise linear forwards;
+    }
+
+    /* Transitions fluides de section */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(20px) scale(0.985); filter: blur(4px); }
+      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+    .animate-section { animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .card-stagger { animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    /* Pop-up d'activité Live qui apparaît et disparaît */
+    @keyframes liveTickerIn {
+      from { opacity: 0; transform: translate(-24px, 12px) scale(0.95); }
+      to { opacity: 1; transform: translate(0, 0) scale(1); }
+    }
+    @keyframes liveTickerOut {
+      from { opacity: 1; transform: translate(0, 0) scale(1); }
+      to { opacity: 0; transform: translate(-18px, 8px) scale(0.96); }
+    }
+    .live-popup-in { animation: liveTickerIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .live-popup-out { animation: liveTickerOut 0.35s ease both; }
+
+    /* Bandeau défilant */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 26s linear infinite;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+
+    @keyframes liveFade {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.95); }
+    }
+    .live-badge-pulse { animation: liveFade 2s ease-in-out infinite; }
 
     @keyframes eqPulse {
       0%, 100% { transform: scaleY(0.22); }
       50% { transform: scaleY(1); }
     }
-    .eq-bar-active { animation: eqPulse 0.42s ease-in-out infinite; }
+    .eq-bar-active { animation: eqPulse 0.36s ease-in-out infinite; }
 
     @keyframes stringVibrate {
       0%, 100% { transform: translateY(-50%) scaleY(1); }
@@ -81,7 +192,8 @@
     .piano-white-key:hover { filter: brightness(0.97); }
     .piano-white-key:active, .piano-white-key.key-pressed {
       transform: translateY(3px);
-      box-shadow: inset 0 -2px 0 #94a3b8, 0 1px 3px rgba(0,0,0,0.5);
+      background: linear-gradient(180deg, #e0f2fe 0%, #a5f3fc 100%);
+      box-shadow: inset 0 -2px 0 #06b6d4, 0 0 18px rgba(6,182,212,0.75);
     }
     .piano-white-chord {
       background: linear-gradient(180deg, #e0f2fe 0%, #7dd3fc 75%, #38bdf8 100%);
@@ -94,7 +206,8 @@
     }
     .piano-black-key:active, .piano-black-key.key-pressed {
       transform: translateY(3px);
-      box-shadow: inset 0 -2px 0 #000000, 0 2px 4px rgba(0,0,0,0.8);
+      background: linear-gradient(180deg, #ec4899 0%, #8b5cf6 100%);
+      box-shadow: inset 0 -2px 0 #000000, 0 0 22px rgba(236,72,153,0.9);
     }
     .piano-black-chord {
       background: linear-gradient(180deg, #38bdf8 0%, #0284c7 80%, #0369a1 100%);
@@ -108,14 +221,17 @@
     }
 
     .glass-panel {
-      background: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
     }
     .studio-card {
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
     }
-    .studio-card:hover { transform: translateY(-4px); }
+    .studio-card:hover {
+      transform: translateY(-6px) scale(1.015);
+      box-shadow: 0 20px 40px -12px rgba(6, 182, 212, 0.3), 0 0 20px rgba(236, 72, 153, 0.16);
+    }
 
     @media (max-width: 640px) {
       input, textarea, select { font-size: 16px !important; }
@@ -133,31 +249,51 @@
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-[#050810] dark:text-slate-100 min-h-screen flex flex-col selection:bg-emerald-500 selection:text-slate-950 relative">
 
+  <!-- Barre RGB supérieure -->
+  <div class="rgb-top-bar fixed top-0 inset-x-0 z-50"></div>
+
+  <!-- Halos RGB flottants & notes musicales -->
   <div class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
-    <div class="orb-float-1 absolute -top-32 left-1/4 w-[28rem] h-[28rem] rounded-full bg-emerald-500/10 blur-[110px]"></div>
-    <div class="orb-float-2 absolute bottom-0 right-1/4 w-[30rem] h-[30rem] rounded-full bg-sky-500/10 blur-[120px]"></div>
+    <div class="orb-float-1 absolute -top-32 left-1/5 w-[30rem] h-[30rem] rounded-full bg-emerald-500/18 blur-[125px]"></div>
+    <div class="orb-float-2 absolute top-1/3 right-1/6 w-[28rem] h-[28rem] rounded-full bg-fuchsia-500/15 blur-[130px]"></div>
+    <div class="orb-float-3 absolute -bottom-24 left-1/3 w-[32rem] h-[32rem] rounded-full bg-cyan-500/18 blur-[130px]"></div>
+  </div>
+  <div id="ambient-notes-layer" class="pointer-events-none fixed inset-0 overflow-hidden -z-10"></div>
+
+  <!-- POP-UP D'ACTIVITÉ EN DIRECT (apparaît & disparaît) -->
+  <div id="live-activity-popup" class="hidden fixed bottom-5 left-5 z-40 max-w-xs rgb-border-card glass-panel px-4 py-3 rounded-2xl text-white shadow-2xl border border-cyan-500/30 flex items-center gap-3 pointer-events-none">
+    <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center text-slate-950 text-sm shrink-0">
+      <i id="live-popup-icon" class="fa-solid fa-music"></i>
+    </span>
+    <div class="min-w-0">
+      <div class="flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+        <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">Activité Live</span>
+      </div>
+      <p id="live-popup-text" class="text-xs font-semibold text-slate-100 truncate"></p>
+    </div>
   </div>
 
   <!-- PORTE D'ENTRÉE (Firebase Auth) -->
   <div id="login-gate" class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-950 text-slate-100 overflow-y-auto"
-       style="background-image: radial-gradient(circle at 20% 15%, rgba(16,185,129,.28), transparent 55%), radial-gradient(circle at 85% 85%, rgba(56,189,248,.22), transparent 50%);">
-    <div class="relative w-full max-w-md rounded-3xl glass-panel border border-slate-800 p-8 text-center space-y-5 shadow-2xl animate-section">
-      <div class="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-br from-emerald-500 via-teal-500 to-amber-500 flex items-center justify-center text-white font-display font-extrabold text-2xl shadow-lg shadow-emerald-500/30">DZ</div>
+       style="background-image: radial-gradient(circle at 20% 15%, rgba(16,185,129,.28), transparent 55%), radial-gradient(circle at 85% 20%, rgba(236,72,153,.20), transparent 50%), radial-gradient(circle at 75% 85%, rgba(56,189,248,.24), transparent 50%);">
+    <div class="rgb-border-card relative w-full max-w-md rounded-3xl glass-panel p-8 text-center space-y-5 shadow-2xl animate-section">
+      <div class="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-br from-emerald-500 via-cyan-500 to-fuchsia-500 flex items-center justify-center text-white font-display font-extrabold text-2xl shadow-lg shadow-cyan-500/30 live-badge-pulse">DZ</div>
       <div>
-        <h1 id="gate-title" class="font-display font-extrabold text-2xl">Bienvenue sur DZ Music</h1>
+        <h1 id="gate-title" class="font-display font-extrabold text-2xl rgb-text">Bienvenue sur DZ Music</h1>
         <p class="text-[11px] text-emerald-400 font-semibold mt-1 tracking-wider uppercase">Discover • Learn • Play • Share</p>
       </div>
       <p id="gate-desc" class="text-sm text-slate-300">Chargement…</p>
       <form id="gate-form" class="hidden space-y-3 text-left" onsubmit="dzSubmit(event)">
         <input id="gate-user" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" dir="ltr"
-               class="w-full px-4 py-3 rounded-2xl bg-slate-800/90 border border-slate-700 text-sm focus:outline-none focus:border-emerald-500 transition" />
+               class="w-full px-4 py-3 rounded-2xl bg-slate-800/90 border border-slate-700 text-sm focus:outline-none focus:border-cyan-400 transition" />
         <input id="gate-pass" type="password" autocomplete="current-password" maxlength="64" dir="ltr"
-               class="w-full px-4 py-3 rounded-2xl bg-slate-800/90 border border-slate-700 text-sm focus:outline-none focus:border-emerald-500 transition" />
+               class="w-full px-4 py-3 rounded-2xl bg-slate-800/90 border border-slate-700 text-sm focus:outline-none focus:border-cyan-400 transition" />
         <input id="gate-pass2" type="password" autocomplete="new-password" maxlength="64" dir="ltr"
-               class="hidden w-full px-4 py-3 rounded-2xl bg-slate-800/90 border border-slate-700 text-sm focus:outline-none focus:border-emerald-500 transition" />
+               class="hidden w-full px-4 py-3 rounded-2xl bg-slate-800/90 border border-slate-700 text-sm focus:outline-none focus:border-cyan-400 transition" />
         <p id="gate-msg" class="hidden text-xs text-rose-400 break-words text-center"></p>
-        <button id="gate-btn" type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-110 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition"></button>
-        <button id="gate-switch" type="button" onclick="dzSwitchMode()" class="w-full text-xs text-emerald-400 hover:underline"></button>
+        <button id="gate-btn" type="submit" class="rgb-glow-btn w-full py-3.5 rounded-2xl text-slate-950 font-extrabold text-sm"></button>
+        <button id="gate-switch" type="button" onclick="dzSwitchMode()" class="w-full text-xs text-cyan-400 hover:underline"></button>
       </form>
       <p id="gate-note" class="text-[11px] text-slate-500"></p>
       <div class="flex items-center justify-center gap-1 text-[11px] font-extrabold" dir="ltr">
@@ -169,24 +305,28 @@
   </div>
 
   <!-- HEADER -->
-  <header class="sticky top-0 z-40 bg-white/85 dark:bg-[#070b14]/85 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/70 shadow-sm">
+  <header class="sticky top-[3px] z-40 bg-white/80 dark:bg-[#070b14]/85 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/70 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left shrink-0 group">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 via-teal-500 to-amber-500 flex items-center justify-center text-white font-display font-extrabold text-lg shadow-lg shadow-emerald-500/25 group-hover:scale-105 group-hover:rotate-3 transition">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 via-cyan-500 to-fuchsia-500 flex items-center justify-center text-white font-display font-extrabold text-lg shadow-lg shadow-cyan-500/30 group-hover:scale-110 group-hover:rotate-6 transition">
           DZ
         </div>
         <div>
-          <span class="font-display font-extrabold text-lg tracking-tight block leading-none">DZ Music <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-500 font-extrabold align-middle ms-1">PRO</span></span>
-          <span class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">Discover • Learn • Play • Share</span>
+          <span class="font-display font-extrabold text-lg tracking-tight block leading-none">DZ Music <span class="text-[10px] px-1.5 py-0.5 rounded bg-gradient-to-r from-emerald-500/20 to-fuchsia-500/20 border border-cyan-500/30 text-cyan-400 font-extrabold align-middle ms-1">PRO</span></span>
+          <span class="text-[11px] rgb-text font-semibold">Discover • Learn • Play • Share</span>
         </div>
       </button>
 
-      <div class="hidden md:flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-        <span class="text-[10px] font-extrabold text-slate-400 mr-1.5 uppercase">Audio</span>
+      <div class="hidden md:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800">
+        <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold text-emerald-500 uppercase tracking-wider live-badge-pulse">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#10b981]"></span> <span id="active-musicians-count">24</span> en ligne
+        </span>
+        <span class="w-px h-3.5 bg-slate-300 dark:bg-slate-700"></span>
         <span class="eq-bar w-1 h-3.5 rounded-full bg-emerald-500 origin-bottom scale-y-25 transition"></span>
-        <span class="eq-bar w-1 h-3.5 rounded-full bg-sky-500 origin-bottom scale-y-25 transition" style="animation-delay:0.09s"></span>
-        <span class="eq-bar w-1 h-3.5 rounded-full bg-amber-500 origin-bottom scale-y-25 transition" style="animation-delay:0.18s"></span>
-        <span class="eq-bar w-1 h-3.5 rounded-full bg-rose-500 origin-bottom scale-y-25 transition" style="animation-delay:0.12s"></span>
+        <span class="eq-bar w-1 h-3.5 rounded-full bg-cyan-400 origin-bottom scale-y-25 transition" style="animation-delay:0.09s"></span>
+        <span class="eq-bar w-1 h-3.5 rounded-full bg-violet-500 origin-bottom scale-y-25 transition" style="animation-delay:0.18s"></span>
+        <span class="eq-bar w-1 h-3.5 rounded-full bg-pink-500 origin-bottom scale-y-25 transition" style="animation-delay:0.12s"></span>
+        <span class="eq-bar w-1 h-3.5 rounded-full bg-amber-400 origin-bottom scale-y-25 transition" style="animation-delay:0.22s"></span>
       </div>
 
       <nav class="hidden xl:flex items-center gap-1 bg-slate-100/90 dark:bg-slate-900/90 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-800">
@@ -206,10 +346,10 @@
           <button onclick="setAppLanguage('en')" id="lang-btn-en" class="lang-btn px-2 py-1.5 rounded-lg transition">EN</button>
           <button onclick="setAppLanguage('ar')" id="lang-btn-ar" class="lang-btn px-2 py-1.5 rounded-lg transition">عربي</button>
         </div>
-        <button onclick="toggleTheme()" title="Clair / Sombre" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-amber-400 hover:scale-105 transition">
+        <button onclick="toggleTheme()" title="Clair / Sombre" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-amber-400 hover:scale-105 hover:rotate-12 transition">
           <i class="fa-solid fa-circle-half-stroke"></i>
         </button>
-        <button id="auth-header-btn" onclick="openAuthModal()" class="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-110 text-white text-xs font-extrabold shadow transition flex items-center gap-1.5">
+        <button id="auth-header-btn" onclick="openAuthModal()" class="rgb-glow-btn px-3.5 py-2.5 rounded-xl text-slate-950 text-xs font-extrabold flex items-center gap-1.5">
           <i class="fa-solid fa-user"></i> <span id="auth-header-label">Connexion</span>
         </button>
       </div>
@@ -225,6 +365,22 @@
       <button onclick="navigateTo('games')" id="mnav-games" class="mnav-btn px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 transition"></button>
       <button onclick="navigateTo('community')" id="mnav-community" class="mnav-btn px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 transition"></button>
     </div>
+
+    <!-- Bandeau RGB défilant -->
+    <div class="overflow-hidden border-t border-slate-200/60 dark:border-slate-800/80 bg-slate-900/95 text-[11px] font-bold text-slate-300 py-1.5" dir="ltr">
+      <div class="marquee-track gap-8 px-4">
+        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> PIANO VIRTUEL 2 OCTAVES + QUARTS DE TON</span>
+        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> GUITARE ACOUSTIQUE : 72 ACCORDS INTERACTIFS</span>
+        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span> PORTÉE UNIVERSELLE : 100 SYMBOLES & EXPORT N&B</span>
+        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-pink-400"></span> ACADÉMIE : 20 COURS APPROFONDIS (DZ & INT)</span>
+        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> QUIZ PRO : 1 000 QUESTIONS CHRONOMÉTRÉES</span>
+        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> PIANO VIRTUEL 2 OCTAVES + QUARTS DE TON</span>
+        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> GUITARE ACOUSTIQUE : 72 ACCORDS INTERACTIFS</span>
+        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span> PORTÉE UNIVERSELLE : 100 SYMBOLES & EXPORT N&B</span>
+        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-pink-400"></span> ACADÉMIE : 20 COURS APPROFONDIS (DZ & INT)</span>
+        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> QUIZ PRO : 1 000 QUESTIONS CHRONOMÉTRÉES</span>
+      </div>
+    </div>
   </header>
 
   <!-- CONTENU PRINCIPAL -->
@@ -232,50 +388,50 @@
 
     <!-- 1. ACCUEIL -->
     <section id="sec-home" class="app-section animate-section space-y-8">
-      <div class="p-6 sm:p-10 rounded-[2rem] bg-gradient-to-br from-slate-900 via-emerald-950/90 to-slate-950 text-white border border-emerald-500/25 shadow-2xl relative overflow-hidden">
-        <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-emerald-500/15 blur-3xl"></div>
-        <div class="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-sky-500/15 blur-3xl"></div>
+      <div class="rgb-border-card p-6 sm:p-10 rounded-[2rem] bg-gradient-to-br from-slate-900 via-[#0a1324] to-slate-950 text-white shadow-2xl relative overflow-hidden">
+        <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-fuchsia-500/20 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-cyan-500/20 blur-3xl"></div>
         <div class="grid lg:grid-cols-12 gap-8 items-center relative z-10">
           <div class="lg:col-span-8 space-y-5">
-            <span id="home-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-extrabold"></span>
+            <span id="home-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs font-extrabold live-badge-pulse"></span>
             <h1 id="home-hero-title" class="font-display text-3xl sm:text-5xl font-extrabold leading-[1.12] tracking-tight"></h1>
             <p id="home-hero-desc" class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl"></p>
             <div class="flex flex-wrap gap-3 pt-1">
-              <button id="home-cta-piano" onclick="navigateTo('instruments'); openInstrumentStudio('Piano');" class="px-5 py-3.5 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-sky-500/25 hover:-translate-y-0.5 transition flex items-center gap-2"></button>
+              <button id="home-cta-piano" onclick="navigateTo('instruments'); openInstrumentStudio('Piano');" class="rgb-glow-btn px-5 py-3.5 rounded-2xl text-slate-950 font-extrabold text-sm flex items-center gap-2"></button>
               <button id="home-cta-guitar" onclick="navigateTo('instruments'); openInstrumentStudio('Guitare');" class="px-5 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/25 hover:-translate-y-0.5 transition flex items-center gap-2"></button>
-              <button id="home-cta-academy" onclick="navigateTo('academy');" class="px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-extrabold text-sm border border-white/15 transition flex items-center gap-2"></button>
+              <button id="home-cta-academy" onclick="navigateTo('academy');" class="px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-extrabold text-sm border border-white/15 hover:-translate-y-0.5 transition flex items-center gap-2"></button>
             </div>
           </div>
 
-          <div class="lg:col-span-4 p-6 rounded-3xl glass-panel border border-white/15 space-y-4 shadow-2xl">
+          <div class="lg:col-span-4 p-6 rounded-3xl glass-panel border border-cyan-500/25 space-y-4 shadow-2xl">
             <div class="flex items-center justify-between">
-              <span id="home-prog-title" class="text-xs font-extrabold text-emerald-400 uppercase tracking-wider"></span>
-              <span id="home-free-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-extrabold"></span>
+              <span id="home-prog-title" class="text-xs font-extrabold rgb-text uppercase tracking-wider"></span>
+              <span id="home-free-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-extrabold live-badge-pulse"></span>
             </div>
             <div class="grid grid-cols-3 gap-2 text-center">
-              <div class="p-3 rounded-2xl bg-slate-950/80 border border-white/5">
+              <div class="p-3 rounded-2xl bg-slate-950/80 border border-emerald-500/20 hover:border-emerald-400 transition">
                 <span id="stat-courses" class="font-display text-2xl font-extrabold text-emerald-400 block">0</span>
                 <span id="lbl-stat-courses" class="text-[11px] text-slate-400"></span>
               </div>
-              <div class="p-3 rounded-2xl bg-slate-950/80 border border-white/5">
-                <span id="stat-score" class="font-display text-2xl font-extrabold text-sky-400 block">0</span>
+              <div class="p-3 rounded-2xl bg-slate-950/80 border border-cyan-500/20 hover:border-cyan-400 transition">
+                <span id="stat-score" class="font-display text-2xl font-extrabold text-cyan-400 block">0</span>
                 <span id="lbl-stat-xp" class="text-[11px] text-slate-400"></span>
               </div>
-              <div class="p-3 rounded-2xl bg-slate-950/80 border border-white/5">
-                <span class="font-display text-2xl font-extrabold text-amber-400 block">1000</span>
+              <div class="p-3 rounded-2xl bg-slate-950/80 border border-pink-500/20 hover:border-pink-400 transition">
+                <span class="font-display text-2xl font-extrabold text-pink-400 block">1000</span>
                 <span id="lbl-stat-chords" class="text-[11px] text-slate-400"></span>
               </div>
             </div>
             <div class="space-y-1">
               <div class="flex justify-between text-[11px] text-slate-400">
                 <span id="lbl-acad-progress">Progression Académie</span>
-                <span id="stat-pct" class="font-bold text-emerald-400">0%</span>
+                <span id="stat-pct" class="font-bold text-cyan-400">0%</span>
               </div>
-              <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden" dir="ltr">
-                <div id="stat-pct-bar" class="h-full bg-gradient-to-r from-emerald-500 to-sky-500 transition-all duration-700" style="width:0%"></div>
+              <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden" dir="ltr">
+                <div id="stat-pct-bar" class="h-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-fuchsia-500 transition-all duration-700" style="width:0%"></div>
               </div>
             </div>
-            <button id="home-cta-quiz" onclick="navigateTo('games');" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-extrabold text-xs shadow-lg hover:brightness-105 transition"></button>
+            <button id="home-cta-quiz" onclick="navigateTo('games');" class="rgb-glow-btn w-full py-3 rounded-xl text-slate-950 font-extrabold text-xs"></button>
           </div>
         </div>
       </div>
@@ -287,7 +443,7 @@
     <section id="sec-instruments" class="app-section hidden animate-section space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 id="inst-sec-title" class="font-display text-2xl sm:text-3xl font-extrabold"></h2>
+          <h2 id="inst-sec-title" class="font-display text-2xl sm:text-3xl font-extrabold rgb-text"></h2>
           <p id="inst-sec-desc" class="text-sm text-slate-500 dark:text-slate-400"></p>
         </div>
         <div class="flex flex-wrap gap-2">
@@ -302,7 +458,7 @@
     <section id="sec-academy" class="app-section hidden animate-section space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 id="acad-sec-title" class="font-display text-2xl sm:text-3xl font-extrabold"></h2>
+          <h2 id="acad-sec-title" class="font-display text-2xl sm:text-3xl font-extrabold rgb-text"></h2>
           <p id="acad-sec-desc" class="text-sm text-slate-500 dark:text-slate-400"></p>
         </div>
         <div class="flex flex-wrap gap-2">
@@ -312,7 +468,7 @@
         </div>
       </div>
       <div id="academy-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-      <div id="course-reader" class="hidden p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-emerald-500/40 shadow-2xl space-y-5 animate-section"></div>
+      <div id="course-reader" class="hidden rgb-border-card p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 shadow-2xl space-y-5 animate-section"></div>
     </section>
 
     <!-- 4. THÉORIE, PORTÉE (100 SYMBOLES + TOUTES MESURES + EXPORT N&B) & MÉTRONOME -->
@@ -323,7 +479,7 @@
     <!-- 5. MAQÂMÂT -->
     <section id="sec-maqamat" class="app-section hidden animate-section space-y-6">
       <div>
-        <h2 id="maqam-sec-title" class="font-display text-2xl sm:text-3xl font-extrabold"></h2>
+        <h2 id="maqam-sec-title" class="font-display text-2xl sm:text-3xl font-extrabold rgb-text"></h2>
         <p id="maqam-sec-desc" class="text-sm text-slate-500 dark:text-slate-400"></p>
       </div>
       <div id="maqamat-grid" class="grid md:grid-cols-2 gap-5"></div>
@@ -334,17 +490,17 @@
 
     <!-- 7. QUIZ (1 000 QUESTIONS) -->
     <section id="sec-games" class="app-section hidden animate-section space-y-6">
-      <div id="quiz-box" class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4"></div>
+      <div id="quiz-box" class="rgb-border-card p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 shadow-xl space-y-4"></div>
     </section>
 
     <!-- 8. COMMUNAUTÉ -->
     <section id="sec-community" class="app-section hidden animate-section space-y-6">
       <div class="max-w-3xl mx-auto space-y-4">
-        <h2 id="comm-sec-title" class="font-display text-2xl font-extrabold"></h2>
-        <div class="p-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3 shadow-sm">
-          <textarea id="community-post-input" rows="2" class="w-full p-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500 transition"></textarea>
+        <h2 id="comm-sec-title" class="font-display text-2xl font-extrabold rgb-text"></h2>
+        <div class="rgb-border-card p-4 rounded-3xl bg-white dark:bg-slate-900 space-y-3 shadow-sm">
+          <textarea id="community-post-input" rows="2" class="w-full p-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-cyan-500 transition"></textarea>
           <div class="flex justify-end">
-            <button id="comm-pub-btn" onclick="publishCommunityPost()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition"></button>
+            <button id="comm-pub-btn" onclick="publishCommunityPost()" class="rgb-glow-btn px-5 py-2.5 rounded-xl text-slate-950 text-xs font-extrabold"></button>
           </div>
         </div>
         <div id="community-feed" class="space-y-3"></div>
@@ -354,11 +510,11 @@
 
   <!-- MODALE MON COMPTE -->
   <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl text-center animate-section">
+    <div class="rgb-border-card bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl text-center animate-section">
       <div class="flex justify-end">
         <button onclick="closeAuthModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <img id="acct-photo" alt="" referrerpolicy="no-referrer" class="hidden w-20 h-20 rounded-full mx-auto border-2 border-emerald-500 object-cover" />
+      <img id="acct-photo" alt="" referrerpolicy="no-referrer" class="hidden w-20 h-20 rounded-full mx-auto border-2 border-cyan-500 object-cover" />
       <div>
         <h3 id="acct-name" class="font-display font-extrabold text-xl"></h3>
         <p id="acct-email" class="text-xs text-slate-500 break-all"></p>
@@ -371,8 +527,8 @@
     </div>
   </div>
 
-  <!-- TOAST -->
-  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl bg-slate-900 text-white border border-emerald-500/40 text-xs font-bold shadow-2xl animate-section"></div>
+  <!-- TOAST RGB -->
+  <div id="toast-box" class="rgb-border-card fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs font-bold shadow-2xl animate-section"></div>
 
   <!-- FOOTER -->
   <footer class="border-t border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-[#070b14]/90 py-8 px-4 mt-8">
@@ -393,7 +549,70 @@
 
   <script>
     // =========================================================================
-    // 0. UTILITAIRES & I18N (FR / EN / AR)
+    // 0. PARTICULES MUSICALES RGB & ACTIVITÉ LIVE (APPARAISSENT / DISPARAISSENT)
+    // =========================================================================
+    (function startAmbientNotes() {
+      const layer = document.getElementById('ambient-notes-layer');
+      if (!layer) return;
+      const glyphs = ['♪', '♫', '𝄞', '♯', '♭', '♩'];
+      const colors = ['#10b981', '#06b6d4', '#8b5cf6', '#ec4899', '#f59e0b'];
+      setInterval(() => {
+        if (document.hidden || layer.children.length > 15) return;
+        const el = document.createElement('span');
+        el.className = 'floating-note';
+        el.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+        el.style.left = `${Math.random() * 96}%`;
+        el.style.fontSize = `${16 + Math.random() * 20}px`;
+        el.style.color = colors[Math.floor(Math.random() * colors.length)];
+        const dur = 9 + Math.random() * 8;
+        el.style.animationDuration = `${dur}s`;
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), dur * 1000 + 200);
+      }, 1400);
+    })();
+
+    (function startLiveActivity() {
+      const popup = document.getElementById('live-activity-popup');
+      const iconEl = document.getElementById('live-popup-icon');
+      const textEl = document.getElementById('live-popup-text');
+      const countEl = document.getElementById('active-musicians-count');
+      const feed = [
+        { icon: 'fa-keyboard', text: 'Nouveau solo enregistré sur le Piano Virtuel' },
+        { icon: 'fa-mosque', text: 'Exploration active du Maqâm Hijaz' },
+        { icon: 'fa-trophy', text: 'Un musicien a réussi 10/10 au Quiz Pro' },
+        { icon: 'fa-guitar', text: 'Accord Am7 joué sur la Guitare Acoustique' },
+        { icon: 'fa-music', text: 'Partition exportée en Noir & Blanc (.png)' },
+        { icon: 'fa-graduation-cap', text: 'Cours "Le Mandole Chaâbi" validé (+50 XP)' }
+      ];
+      let i = 0;
+      setInterval(() => {
+        if (countEl) {
+          const cur = parseInt(countEl.textContent, 10) || 24;
+          const next = Math.max(12, Math.min(48, cur + (Math.random() > 0.5 ? 1 : -1)));
+          countEl.textContent = next;
+        }
+      }, 5500);
+
+      setInterval(() => {
+        if (document.hidden || !popup || !textEl || !iconEl) return;
+        const gate = document.getElementById('login-gate');
+        if (gate && !gate.classList.contains('hidden')) return;
+        const item = feed[i % feed.length];
+        i++;
+        iconEl.className = `fa-solid ${item.icon}`;
+        textEl.textContent = item.text;
+        popup.classList.remove('hidden', 'live-popup-out');
+        popup.classList.add('live-popup-in');
+        setTimeout(() => {
+          popup.classList.remove('live-popup-in');
+          popup.classList.add('live-popup-out');
+          setTimeout(() => popup.classList.add('hidden'), 360);
+        }, 4200);
+      }, 9500);
+    })();
+
+    // =========================================================================
+    // 1. UTILITAIRES & I18N (FR / EN / AR)
     // =========================================================================
     let currentLang = lsGet('dz_music_lang') || 'fr';
     window.currentLang = currentLang;
@@ -403,7 +622,7 @@
         nav: { home: 'Accueil', instruments: 'Piano & Instruments', academy: 'Académie', theory: 'Théorie & Portée', maqamat: 'Maqâmât DZ', songs: 'Chansons & Culture', games: 'Quiz (1000)', community: 'Communauté' },
         login: 'Connexion', logout: 'Se déconnecter', coursesDone: 'Cours terminés',
         homeBadge: "L'Écosystème Musical Pro • Algérie & International",
-        homeTitle: 'Apprenez, Jouez et Composez la <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 bg-clip-text text-transparent">Musique</span> sans Limites',
+        homeTitle: 'Apprenez, Jouez et Composez la <span class="rgb-text">Musique</span> sans Limites',
         homeDesc: 'De la théorie musicale universelle au patrimoine algérien (Chaâbi, Raï, Kabyle, Andalou) : <strong>20 cours approfondis</strong>, <strong>1 000 questions de quiz</strong>, <strong>Piano Virtuel 2 octaves</strong>, <strong>Guitare (72 accords)</strong> et <strong>Éditeur de Portée (100 symboles + Toutes Mesures + Export N&B)</strong>.',
         ctaPiano: 'Ouvrir le Piano Virtuel', ctaGuitar: 'Guitare (72 Accords)', ctaAcademy: "Explorer l'Académie (20)",
         progTitle: 'Votre Progression', freeBadge: 'Accès Libre 100%',
@@ -468,7 +687,7 @@
         nav: { home: 'Home', instruments: 'Piano & Instruments', academy: 'Academy', theory: 'Theory & Staff', maqamat: 'Maqâmât DZ', songs: 'Songs & Culture', games: 'Quiz (1000)', community: 'Community' },
         login: 'Sign In', logout: 'Sign Out', coursesDone: 'Completed lessons',
         homeBadge: 'Pro Musical Ecosystem • Algeria & International',
-        homeTitle: 'Learn, Play and Compose <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 bg-clip-text text-transparent">Music</span> Without Limits',
+        homeTitle: 'Learn, Play and Compose <span class="rgb-text">Music</span> Without Limits',
         homeDesc: 'From universal theory to Algerian heritage (Chaâbi, Raï, Kabyle, Andalusian): <strong>20 deep courses</strong>, <strong>1,000 quiz questions</strong>, <strong>2-Octave Virtual Piano</strong>, <strong>Guitar (72 chords)</strong> & <strong>Full Staff Editor (100 symbols + All Time Signatures + B&W Export)</strong>.',
         ctaPiano: 'Open Virtual Piano', ctaGuitar: 'Guitar (72 Chords)', ctaAcademy: 'Explore Academy (20)',
         progTitle: 'Your Progress', freeBadge: '100% Free Access',
@@ -533,7 +752,7 @@
         nav: { home: 'الرئيسية', instruments: 'البيانو والآلات', academy: 'الأكاديمية', theory: 'الصولفيج والمدرج', maqamat: 'المقامات الجزائرية', songs: 'الأغاني والثقافة', games: 'المسابقة (1000)', community: 'المجتمع' },
         login: 'تسجيل الدخول', logout: 'تسجيل الخروج', coursesDone: 'الدروس المكتملة',
         homeBadge: 'المنظومة الموسيقية الاحترافية • الجزائر والعالم',
-        homeTitle: 'تعلّم، اعزف وألّف <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 bg-clip-text text-transparent">الموسيقى</span> بلا حدود',
+        homeTitle: 'تعلّم، اعزف وألّف <span class="rgb-text">الموسيقى</span> بلا حدود',
         homeDesc: 'من نظريات الموسيقى العالمية إلى التراث الجزائري (الشعبي، الراي، القبائلي، الأندلسي): <strong>20 درساً معمقاً</strong>، <strong>1000 سؤال مسابقة</strong>، <strong>بيانو افتراضي</strong>، <strong>غيتار (72 كورد)</strong> و<strong>محرر مدرج كامل (100 رمز + كل الموازين + تصدير أبيض وأسود)</strong>.',
         ctaPiano: 'افتح البيانو الافتراضي', ctaGuitar: 'الغيتار (72 كورد)', ctaAcademy: 'استكشف الأكاديمية (20)',
         progTitle: 'تقدّمك التعليمي', freeBadge: 'وصول مجاني 100%',
@@ -608,7 +827,7 @@
     }
 
     // =========================================================================
-    // 1. ÉTAT UTILISATEUR & FIREBASE BRIDGE
+    // 2. ÉTAT UTILISATEUR & FIREBASE BRIDGE
     // =========================================================================
     let userState = { name: null, completedCourses: [], xp: 120 };
     let userSongsList = [];
@@ -667,7 +886,7 @@
     window.dzSetSongs = list => { userSongsList = list; if (currentSection === 'songs') renderSongsLibrary(); };
 
     // =========================================================================
-    // 2. MOTEUR AUDIO WEB AUDIO API + 72 ACCORDS
+    // 3. MOTEUR AUDIO WEB AUDIO API + 72 ACCORDS
     // =========================================================================
     let audioCtx = null;
     function getAudioCtx() {
@@ -680,9 +899,11 @@
     }
 
     function pulseAudioBars(ms = 360) {
+      document.body.classList.add('audio-playing');
       document.querySelectorAll('.eq-bar, .lcd-eq-bar').forEach(b => b.classList.add('eq-bar-active'));
       clearTimeout(window.__eqTimer);
       window.__eqTimer = setTimeout(() => {
+        document.body.classList.remove('audio-playing');
         document.querySelectorAll('.eq-bar, .lcd-eq-bar').forEach(b => b.classList.remove('eq-bar-active'));
       }, ms);
     }
@@ -764,7 +985,7 @@
     });
 
     // =========================================================================
-    // 3. PIANO & GUITARE
+    // 4. PIANO & GUITARE
     // =========================================================================
     let currentInstrument = 'Piano', pianoTone = 'Grand Piano', pianoOctaveShift = 0, pianoSustain = true, quarterToneActive = false, showPianoLabels = true;
     let isRecordingPiano = false, recordStartTime = 0, recordedPianoTake = [], isPointerDown = false, lastGlissNote = '';
@@ -823,7 +1044,7 @@
             </div>
             <div class="flex gap-2">
               <button onclick="${arpAction}" class="px-3.5 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 text-xs font-extrabold transition"><i class="fa-solid fa-wave-square text-${accent}-400 me-1"></i> ${t('arpeggioBtn')}</button>
-              <button onclick="${playAction}" class="px-5 py-2.5 rounded-2xl bg-${accent}-500 hover:brightness-105 text-slate-950 text-xs font-extrabold shadow-lg transition"><i class="fa-solid fa-volume-high me-1"></i> ${inst === 'piano' ? t('playChordBtn') : t('strumBtn')}</button>
+              <button onclick="${playAction}" class="rgb-glow-btn px-5 py-2.5 rounded-2xl text-slate-950 text-xs font-extrabold"><i class="fa-solid fa-volume-high me-1"></i> ${inst === 'piano' ? t('playChordBtn') : t('strumBtn')}</button>
             </div>
           </div>
           <div class="space-y-2">
@@ -958,24 +1179,24 @@
           {note:'F#5',label:'Fa#',key:'',leftPct:76.3},{note:'G#5',label:'Sol#',key:'',leftPct:83.5},{note:'A#5',label:'La#',key:'',leftPct:90.7}
         ];
         stage.innerHTML = `
-          <div class="rounded-3xl bg-gradient-to-b from-slate-900 via-slate-950 to-black text-white border border-slate-700/80 shadow-2xl overflow-hidden">
+          <div class="rgb-border-card rounded-3xl bg-gradient-to-b from-slate-900 via-slate-950 to-black text-white shadow-2xl overflow-hidden">
             <div class="p-5 sm:p-6 bg-slate-950/90 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
               <div class="flex items-center gap-3.5">
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center text-slate-950 text-xl shadow-lg"><i class="fa-solid fa-keyboard"></i></div>
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-400 to-fuchsia-600 flex items-center justify-center text-slate-950 text-xl shadow-lg"><i class="fa-solid fa-keyboard"></i></div>
                 <div>
                   <span class="text-[11px] font-extrabold text-sky-400 uppercase tracking-wider">${t('pianoSub')}</span>
                   <h3 class="font-display text-2xl font-extrabold">${t('pianoHeading')}</h3>
                 </div>
               </div>
-              <div class="flex flex-wrap items-center gap-3 px-4 py-2.5 rounded-2xl bg-black/90 border border-sky-500/40">
+              <div class="flex flex-wrap items-center gap-3 px-4 py-2.5 rounded-2xl bg-black/90 border border-cyan-500/40">
                 <div>
                   <span class="text-[10px] text-slate-400 uppercase block">${t('lcdNoteFreq')}</span>
-                  <span id="piano-lcd" class="font-mono font-extrabold text-sky-400 text-sm">Do4 (C4) • 261.6 Hz</span>
+                  <span id="piano-lcd" class="font-mono font-extrabold text-cyan-400 text-sm">Do4 (C4) • 261.6 Hz</span>
                 </div>
                 <div class="flex items-end gap-0.5 h-6 px-2">
-                  <span class="lcd-eq-bar w-1 h-4 rounded-full bg-sky-400 origin-bottom scale-y-25"></span>
+                  <span class="lcd-eq-bar w-1 h-4 rounded-full bg-cyan-400 origin-bottom scale-y-25"></span>
                   <span class="lcd-eq-bar w-1 h-6 rounded-full bg-emerald-400 origin-bottom scale-y-25" style="animation-delay:.08s"></span>
-                  <span class="lcd-eq-bar w-1 h-5 rounded-full bg-amber-400 origin-bottom scale-y-25" style="animation-delay:.16s"></span>
+                  <span class="lcd-eq-bar w-1 h-5 rounded-full bg-fuchsia-400 origin-bottom scale-y-25" style="animation-delay:.16s"></span>
                 </div>
                 <button onclick="togglePianoRecording()" class="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold ${isRecordingPiano?'bg-rose-600 animate-pulse':'bg-slate-800 text-rose-400'}">● ${isRecordingPiano?'STOP':'REC'}</button>
                 <button onclick="playRecordedPianoTake()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-emerald-400 text-[11px] font-extrabold">▶ ${recordedPianoTake.length}</button>
@@ -983,12 +1204,12 @@
             </div>
             <div class="px-5 py-3 bg-slate-900/90 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap gap-1.5">
-                ${['Grand Piano','Electric Piano','Strings','Accordion'].map(tn => `<button onclick="pianoTone='${tn}';openInstrumentStudio('Piano');" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${pianoTone===tn?'bg-sky-500 text-slate-950':'bg-slate-800 text-slate-300'}">${tn}</button>`).join('')}
+                ${['Grand Piano','Electric Piano','Strings','Accordion'].map(tn => `<button onclick="pianoTone='${tn}';openInstrumentStudio('Piano');" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${pianoTone===tn?'bg-cyan-500 text-slate-950':'bg-slate-800 text-slate-300'}">${tn}</button>`).join('')}
               </div>
               <div class="flex flex-wrap items-center gap-2">
                 <div class="flex items-center bg-slate-800 rounded-xl p-0.5 text-xs font-extrabold">
                   <button onclick="pianoOctaveShift=Math.max(-1,pianoOctaveShift-1);openInstrumentStudio('Piano');" class="px-2 py-1">Oct -</button>
-                  <span class="px-2 text-sky-400 font-mono">${pianoOctaveShift>=0?'+'+pianoOctaveShift:pianoOctaveShift}</span>
+                  <span class="px-2 text-cyan-400 font-mono">${pianoOctaveShift>=0?'+'+pianoOctaveShift:pianoOctaveShift}</span>
                   <button onclick="pianoOctaveShift=Math.min(1,pianoOctaveShift+1);openInstrumentStudio('Piano');" class="px-2 py-1">Oct +</button>
                 </div>
                 <button onclick="pianoSustain=!pianoSustain;openInstrumentStudio('Piano');" class="px-3 py-1.5 rounded-xl text-xs font-extrabold ${pianoSustain?'bg-emerald-500 text-slate-950':'bg-slate-800 text-slate-300'}">Sustain ${pianoSustain?'ON':'OFF'}</button>
@@ -998,7 +1219,7 @@
             </div>
             <div class="p-4 sm:p-6 bg-gradient-to-b from-[#2c120b] via-[#1a0a06] to-slate-950">
               <div class="overflow-x-auto pb-2" dir="ltr">
-                <div class="min-w-[740px] rounded-2xl bg-slate-950 p-2.5 pt-3 border-t-4 border-rose-700 shadow-2xl">
+                <div class="min-w-[740px] rounded-2xl bg-slate-950 p-2.5 pt-3 border-t-4 border-pink-600 shadow-2xl">
                   <div class="relative h-52 select-none"
                     ontouchmove="event.preventDefault();const el=document.elementFromPoint(event.touches[0].clientX,event.touches[0].clientY)?.closest('[data-piano-note]');if(el&&el.dataset.pianoNote!==lastGlissNote){lastGlissNote=el.dataset.pianoNote;triggerPianoKey(lastGlissNote);}">
                     <div class="grid gap-1 h-full" style="grid-template-columns:repeat(14,minmax(0,1fr));">
@@ -1022,11 +1243,11 @@
                 </div>
               </div>
               <div class="mt-2 flex flex-wrap justify-between text-[11px] text-slate-400">
-                <span>${t('pcKeysHint')}</span><span class="text-sky-400 font-bold">${t('twoOctaves')}</span>
+                <span>${t('pcKeysHint')}</span><span class="text-cyan-400 font-bold">${t('twoOctaves')}</span>
               </div>
             </div>
             <div class="p-5 sm:p-6 bg-slate-950 border-t border-slate-800 space-y-3">
-              <h4 class="font-display font-extrabold text-base text-sky-400">${t('dict72Piano')}</h4>
+              <h4 class="font-display font-extrabold text-base text-cyan-400">${t('dict72Piano')}</h4>
               <p class="text-[11px] text-slate-400">${t('dict72PianoDesc')}</p>
               ${renderChordDictionaryPanel('piano')}
             </div>
@@ -1045,11 +1266,11 @@
         const inlays = [3,5,7,9,12];
         stage.innerHTML = `
           <div class="grid lg:grid-cols-12 gap-5">
-            <div class="lg:col-span-4 p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg space-y-3">
+            <div class="lg:col-span-4 rgb-border-card p-5 rounded-3xl bg-white dark:bg-slate-900 shadow-lg space-y-3">
               <span class="text-[10px] font-extrabold text-emerald-500 uppercase">${t('dict72Title')}</span>
               ${renderChordDictionaryPanel('guitar')}
             </div>
-            <div class="lg:col-span-8 rounded-3xl bg-gradient-to-br from-[#2a1408] via-[#1c0d05] to-[#120803] text-amber-100 border border-amber-700/40 shadow-2xl overflow-hidden">
+            <div class="lg:col-span-8 rgb-border-card rounded-3xl bg-gradient-to-br from-[#2a1408] via-[#1c0d05] to-[#120803] text-amber-100 shadow-2xl overflow-hidden">
               <div class="p-5 bg-black/30 border-b border-amber-800/30 flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <span class="text-[11px] font-extrabold text-amber-300 uppercase">${t('fretboardSub')}</span>
@@ -1061,7 +1282,7 @@
                     <button onclick="guitarPlayMode='notes';openInstrumentStudio('Guitare');" class="px-2.5 py-1.5 rounded-lg ${guitarPlayMode==='notes'?'bg-amber-400 text-slate-950':'text-amber-200'}">${t('modeNotes')}</button>
                   </div>
                   <button onclick="playGuitarChordVoicingWithVisual('${selectedChordName}',0.16)" class="px-3.5 py-2 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs font-extrabold">${t('arpeggioBtn')}</button>
-                  <button onclick="playGuitarChordVoicingWithVisual('${selectedChordName}',0.055)" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold">${t('strumBtn')}</button>
+                  <button onclick="playGuitarChordVoicingWithVisual('${selectedChordName}',0.055)" class="rgb-glow-btn px-4 py-2 rounded-xl text-slate-950 text-xs font-extrabold">${t('strumBtn')}</button>
                 </div>
               </div>
               <div class="p-4 sm:p-6 overflow-x-auto" dir="ltr">
@@ -1108,7 +1329,7 @@
     }
 
     // =========================================================================
-    // 4. THÉORIE, PORTÉE (100 SYMBOLES + TOUTES MESURES + EXPORT N&B)
+    // 5. THÉORIE, PORTÉE (100 SYMBOLES + TOUTES MESURES + EXPORT N&B)
     // =========================================================================
     const MAX_STAFF_SYMBOLS = 100;
     const ALL_SIGNATURES = ['2/4','3/4','4/4','5/4','2/2','3/8','6/8','7/8','9/8','12/8'];
@@ -1206,7 +1427,6 @@
       } else showToast('Ce n’est pas ça, réessaie !');
     }
 
-    // Formule universelle pour TOUTES les signatures (2/4, 3/4, 4/4, 5/4, 2/2, 3/8, 6/8, 7/8, 9/8, 12/8...)
     function getMeasureUnits(signature) {
       const [numStr, denStr] = String(signature || '4/4').split('/');
       const num = parseInt(numStr, 10) || 4;
@@ -1214,7 +1434,6 @@
       return Math.round(num * (400 / den));
     }
 
-    // Moteur universel en ENTIERS (1 noire = 100 unités) : 0 erreur de virgule flottante, 0 débordement
     function buildExpandedStaffSymbols(symbols, signature) {
       const out = [];
       const SCALE = 100;
@@ -1233,10 +1452,7 @@
         const res = [];
         let rem = totalUnits;
         for (const d of REST_DEFS) {
-          while (rem >= d.units) {
-            res.push({ ...d });
-            rem -= d.units;
-          }
+          while (rem >= d.units) { res.push({ ...d }); rem -= d.units; }
         }
         return res;
       }
@@ -1245,10 +1461,7 @@
         const res = [];
         let rem = totalUnits;
         for (const v of [400, 200, 100, 50, 25]) {
-          while (rem >= v) {
-            res.push({ ...noteObj, beats: v / SCALE });
-            rem -= v;
-          }
+          while (rem >= v) { res.push({ ...noteObj, beats: v / SCALE }); rem -= v; }
         }
         return res;
       }
@@ -1257,15 +1470,12 @@
         let left = Math.round((Number(n.beats) || 0) * SCALE);
         while (left > 0) {
           const remaining = mUnits - bc;
-
           if (left <= remaining) {
             bc += left;
             const barAfter = bc === mUnits;
             if (n.isRest) {
               const parts = splitRestUnits(left);
-              parts.forEach((p, idx) => {
-                out.push({ ...p, origIdx, barAfter: barAfter && idx === parts.length - 1 });
-              });
+              parts.forEach((p, idx) => out.push({ ...p, origIdx, barAfter: barAfter && idx === parts.length - 1 }));
             } else {
               out.push({ ...n, beats: left / SCALE, origIdx, barAfter });
             }
@@ -1274,14 +1484,10 @@
           } else {
             if (n.isRest) {
               const parts = splitRestUnits(remaining);
-              parts.forEach((p, idx) => {
-                out.push({ ...p, origIdx, barAfter: idx === parts.length - 1 });
-              });
+              parts.forEach((p, idx) => out.push({ ...p, origIdx, barAfter: idx === parts.length - 1 }));
             } else {
               const parts = splitNoteUnits(n, remaining);
-              parts.forEach((p, idx) => {
-                out.push({ ...p, origIdx, barAfter: idx === parts.length - 1 });
-              });
+              parts.forEach((p, idx) => out.push({ ...p, origIdx, barAfter: idx === parts.length - 1 }));
             }
             left -= remaining;
             bc = 0;
@@ -1297,12 +1503,8 @@
       const title = (document.getElementById('staff-export-title')?.value || 'Partition DZ Music').trim();
       const expanded = buildExpandedStaffSymbols(composedStaffNotes, metroSignature);
 
-      const perRow = 12;
-      const rows = Math.max(1, Math.ceil(expanded.length / perRow));
-      const rh = 140;
-      const headerH = 65;
-      const svgW = 780;
-      const svgH = headerH + rows * rh + 30;
+      const perRow = 12, rows = Math.max(1, Math.ceil(expanded.length / perRow)), rh = 140, headerH = 65;
+      const svgW = 780, svgH = headerH + rows * rh + 30;
 
       let body = `
         <rect x="0" y="0" width="${svgW}" height="${svgH}" fill="#ffffff"/>
@@ -1312,9 +1514,7 @@
 
       for (let r = 0; r < rows; r++) {
         const yo = headerH + r * rh + 12;
-        [20,40,60,80,100].forEach(ly => {
-          body += `<line x1="20" y1="${yo+ly}" x2="760" y2="${yo+ly}" stroke="#000000" stroke-width="1.3"/>`;
-        });
+        [20,40,60,80,100].forEach(ly => body += `<line x1="20" y1="${yo+ly}" x2="760" y2="${yo+ly}" stroke="#000000" stroke-width="1.3"/>`);
         body += `<text x="24" y="${yo+92}" font-size="68" fill="#000000" font-family="serif">𝄞</text>`;
         if (r === 0) {
           const [num, den] = metroSignature.split('/');
@@ -1323,8 +1523,7 @@
         }
         const slice = expanded.slice(r * perRow, (r + 1) * perRow);
         slice.forEach((n, i) => {
-          const gi = r * perRow + i;
-          const cx = 122 + i * 52;
+          const gi = r * perRow + i, cx = 122 + i * 52;
           if (n.isRest) {
             if (n.beats >= 4) body += `<rect x="${cx-11}" y="${yo+40}" width="22" height="8" fill="#000000"/>`;
             else if (n.beats >= 2) body += `<rect x="${cx-11}" y="${yo+52}" width="22" height="8" fill="#000000"/>`;
@@ -1338,9 +1537,7 @@
             if (n.beats <= 0.5) body += `<path d="M ${cx+7.5} ${cy-34} Q ${cx+19} ${cy-26} ${cx+15} ${cy-15}" fill="none" stroke="#000000" stroke-width="2"/>`;
             if (n.beats === 0.25) body += `<path d="M ${cx+7.5} ${cy-26} Q ${cx+19} ${cy-18} ${cx+15} ${cy-7}" fill="none" stroke="#000000" stroke-width="2"/>`;
           }
-          if (n.barAfter && gi < expanded.length - 1) {
-            body += `<line x1="${cx+26}" y1="${yo+20}" x2="${cx+26}" y2="${yo+100}" stroke="#000000" stroke-width="1.4"/>`;
-          }
+          if (n.barAfter && gi < expanded.length - 1) body += `<line x1="${cx+26}" y1="${yo+20}" x2="${cx+26}" y2="${yo+100}" stroke="#000000" stroke-width="1.4"/>`;
         });
       }
 
@@ -1349,20 +1546,14 @@
       const url = URL.createObjectURL(blob);
       const img = new Image();
       img.onload = () => {
-        const scale = 2;
-        const canvas = document.createElement('canvas');
-        canvas.width = svgW * scale;
-        canvas.height = svgH * scale;
+        const scale = 2, canvas = document.createElement('canvas');
+        canvas.width = svgW * scale; canvas.height = svgH * scale;
         const ctx = canvas.getContext('2d');
-        ctx.scale(scale, scale);
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, svgW, svgH);
-        ctx.drawImage(img, 0, 0);
+        ctx.scale(scale, scale); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, svgW, svgH); ctx.drawImage(img, 0, 0);
         URL.revokeObjectURL(url);
         const a = document.createElement('a');
         a.download = `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'partition'}.png`;
-        a.href = canvas.toDataURL('image/png');
-        a.click();
+        a.href = canvas.toDataURL('image/png'); a.click();
         showToast('Partition enregistrée en noir et blanc !');
       };
       img.src = url;
@@ -1385,13 +1576,13 @@
         slice.forEach((n, i) => {
           const gi = r * perRow + i, cx = 122 + i * 52, isActive = n.origIdx === playingStaffIndex;
           if (n.isRest) {
-            const rc = isActive ? '#f59e0b' : '#fbbf24';
+            const rc = isActive ? '#ec4899' : '#fbbf24';
             if (n.beats >= 4) svg += `<rect x="${cx-11}" y="${yo+40}" width="22" height="8" fill="${rc}" rx="1"/>`;
             else if (n.beats >= 2) svg += `<rect x="${cx-11}" y="${yo+52}" width="22" height="8" fill="${rc}" rx="1"/>`;
             else svg += `<text x="${cx}" y="${yo+74}" text-anchor="middle" font-size="${n.beats>=1?46:42}" fill="${rc}" font-family="serif">${n.sym}</text>`;
             svg += `<text x="${cx}" y="${yo+128}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#fbbf24">${n.shortName}</text>`;
           } else {
-            const cy = yo + n.y, fill = isActive ? '#f59e0b' : (n.beats <= 0.5 ? '#38bdf8' : '#10b981');
+            const cy = yo + n.y, fill = isActive ? '#ec4899' : (n.beats <= 0.5 ? '#06b6d4' : '#10b981');
             if (n.ledger) svg += `<line x1="${cx-14}" y1="${cy}" x2="${cx+14}" y2="${cy}" stroke="#94a3b8" stroke-width="1.6"/>`;
             if (n.acc) svg += `<text x="${cx-17}" y="${cy+6}" text-anchor="middle" font-size="18" font-weight="bold" fill="${fill}">${n.acc==='#'?'♯':'♭'}</text>`;
             svg += `<ellipse cx="${cx}" cy="${cy}" rx="8.5" ry="6.2" transform="rotate(-15 ${cx} ${cy})" fill="${n.beats>=2?'none':fill}" stroke="${fill}" stroke-width="2.4"/>`;
@@ -1400,9 +1591,7 @@
             if (n.beats === 0.25) svg += `<path d="M ${cx+7.5} ${cy-26} Q ${cx+19} ${cy-18} ${cx+15} ${cy-7}" fill="none" stroke="${fill}" stroke-width="2.2"/>`;
             svg += `<text x="${cx}" y="${yo+128}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#94a3b8">${n.name}${n.acc==='#'?'♯':n.acc==='b'?'♭':''}</text>`;
           }
-          if (n.barAfter && gi < expanded.length - 1) {
-            svg += `<line x1="${cx+26}" y1="${yo+20}" x2="${cx+26}" y2="${yo+100}" stroke="#475569" stroke-width="1.6"/>`;
-          }
+          if (n.barAfter && gi < expanded.length - 1) svg += `<line x1="${cx+26}" y1="${yo+20}" x2="${cx+26}" y2="${yo+100}" stroke="#475569" stroke-width="1.6"/>`;
         });
       }
       return `<svg viewBox="0 0 780 ${rows*rh+24}" class="w-full h-auto bg-slate-950 rounded-2xl border border-slate-800">${svg}</svg>`;
@@ -1418,7 +1607,7 @@
         { name:'Double-croche', beats:0.25, sym:'𝅘𝅥𝅯', desc:'¼ tps' }
       ];
       container.innerHTML = `
-        <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-5 shadow-sm">
+        <div class="rgb-border-card p-6 rounded-3xl bg-white dark:bg-slate-900 space-y-5 shadow-sm">
           <div>
             <span class="text-xs font-extrabold text-purple-500 uppercase">${t('theoryRhythmBadge')}</span>
             <h2 class="font-display text-2xl font-extrabold">${t('theoryRhythmTitle')}</h2>
@@ -1441,7 +1630,7 @@
         </div>
 
         <div class="grid lg:grid-cols-2 gap-6">
-          <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+          <div class="rgb-border-card p-6 rounded-3xl bg-white dark:bg-slate-900 space-y-4">
             <span class="text-xs font-extrabold text-emerald-500 uppercase">${t('theoryWriteBadge')}</span>
             <h3 class="font-display text-xl font-extrabold">${t('theoryWriteTitle')}</h3>
             <p class="text-xs text-slate-500">${t('theoryWriteDesc')}</p>
@@ -1460,7 +1649,7 @@
               </svg>
             </div>
           </div>
-          <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+          <div class="rgb-border-card p-6 rounded-3xl bg-white dark:bg-slate-900 space-y-4">
             <div class="flex items-center justify-between">
               <div><span class="text-xs font-extrabold text-sky-500 uppercase">${t('gameReadBadge')}</span><h3 class="font-display text-xl font-extrabold">${t('gameReadTitle')}</h3></div>
               <button onclick="targetGameNote=pickNextGameItem();renderTheorySection();" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">${t('changeBtn')}</button>
@@ -1483,11 +1672,11 @@
           </div>
         </div>
 
-        <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-emerald-500/30 space-y-4 shadow-lg">
+        <div class="rgb-border-card p-6 rounded-3xl bg-white dark:bg-slate-900 space-y-4 shadow-lg">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div><h3 class="font-display text-xl font-extrabold">${t('staffWriteTitle')} (${composedStaffNotes.length}/${MAX_STAFF_SYMBOLS})</h3><p class="text-xs text-slate-500">${t('staffWriteDesc')}</p></div>
             <div class="flex flex-wrap items-center gap-2">
-              <button onclick="playComposedStaff()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">▶ ${t('readStaffBtn')}</button>
+              <button onclick="playComposedStaff()" class="rgb-glow-btn px-4 py-2 rounded-xl text-slate-950 text-xs font-extrabold">▶ ${t('readStaffBtn')}</button>
               <button onclick="stopComposedStaff()" class="px-3 py-2 rounded-xl bg-amber-500/20 text-amber-500 text-xs font-extrabold">■ Stop</button>
               <button onclick="composedStaffNotes.pop();renderTheorySection();" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">${t('undoBtn')}</button>
               <button onclick="stopComposedStaff();composedStaffNotes=[];renderTheorySection();" class="px-3 py-2 rounded-xl bg-rose-500/15 text-rose-500 text-xs font-bold">${t('clearAllBtn')}</button>
@@ -1526,21 +1715,21 @@
           <div dir="ltr">${renderMultiLineStaffSvg()}</div>
         </div>
 
-        <div class="p-6 rounded-3xl bg-slate-900 text-white border border-slate-800 space-y-4">
+        <div class="rgb-border-card p-6 rounded-3xl bg-slate-900 text-white space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div><span class="text-xs font-extrabold text-amber-400 uppercase">${t('metroSub')}</span><h3 class="font-display text-2xl font-extrabold">${t('metroTitle')} — ${metroBpm} BPM (${metroSignature})</h3></div>
             <div class="flex gap-2">${Array.from({length:bpb}).map(() => `<span class="metro-dot w-4 h-4 rounded-full bg-slate-700 transition"></span>`).join('')}</div>
           </div>
           <div class="flex flex-wrap items-center gap-3">
-            <input type="range" min="40" max="220" value="${metroBpm}" oninput="metroBpm=+this.value;if(metroRunning){toggleMetronome();toggleMetronome();}else{renderTheorySection();}" class="flex-1 min-w-[180px] accent-emerald-500"/>
+            <input type="range" min="40" max="220" value="${metroBpm}" oninput="metroBpm=+this.value;if(metroRunning){toggleMetronome();toggleMetronome();}else{renderTheorySection();}" class="flex-1 min-w-[180px] accent-cyan-400"/>
             <div class="flex flex-wrap gap-1.5" dir="ltr">${ALL_SIGNATURES.map(s => `<button onclick="metroSignature='${s}';if(metroRunning){toggleMetronome();toggleMetronome();}else{renderTheorySection();}" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold ${metroSignature===s?'bg-amber-500 text-slate-950':'bg-slate-800'}">${s}</button>`).join('')}</div>
-            <button onclick="toggleMetronome()" class="px-5 py-2.5 rounded-2xl text-xs font-extrabold ${metroRunning?'bg-rose-600':'bg-emerald-500 text-slate-950'}">${metroRunning?t('metroStop'):t('metroStart')}</button>
+            <button onclick="toggleMetronome()" class="px-5 py-2.5 rounded-2xl text-xs font-extrabold ${metroRunning?'bg-rose-600':'rgb-glow-btn text-slate-950'}">${metroRunning?t('metroStop'):t('metroStart')}</button>
           </div>
         </div>`;
     }
 
     // =========================================================================
-    // 5. ACADÉMIE (20 COURS APPROFONDIS)
+    // 6. ACADÉMIE (20 COURS APPROFONDIS)
     // =========================================================================
     const ACADEMY_COURSES = [
       { id:'cest-quoi-la-musique', cat:'INT', level:'Fondations • Niveau 1', title:"C'est quoi la Musique ? (Science, Art & 3 Piliers)", summary:"Définition physique et artistique, 4 paramètres du son (Hz, durée, dB, timbre) et les 3 piliers fondamentaux.", demoNotes:['C4','E4','G4','C5','G4','E4','C4'], chapters:[{h:'1. Physique du son',p:"Un son musical possède une fréquence stable mesurée en Hertz (Hz). Le La4 de référence vibre à 440 Hz. Chaque octave double la fréquence (La3 = 220 Hz, La5 = 880 Hz)."},{h:'2. Les 4 paramètres du son',p:"Hauteur (grave/aigu), Durée (ronde à double-croche), Intensité (nuances pp, p, mf, f, ff) et Timbre (harmoniques propres à chaque instrument ou voix)."},{h:'3. Les 3 piliers',p:"Rythme (organisation dans le temps), Mélodie (succession horizontale de notes chantables) et Harmonie (superposition verticale d'accords)."}] },
@@ -1570,7 +1759,7 @@
       if (!grid) return;
       const list = filter === 'ALL' ? ACADEMY_COURSES : ACADEMY_COURSES.filter(c => c.cat === filter);
       grid.innerHTML = list.map((c, idx) => `
-        <div class="studio-card card-stagger p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 flex flex-col justify-between space-y-4 shadow-sm" style="animation-delay:${Math.min(idx*0.03,0.4)}s">
+        <div class="studio-card card-stagger p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/70 flex flex-col justify-between space-y-4 shadow-sm" style="animation-delay:${Math.min(idx*0.03,0.4)}s">
           <div class="space-y-2">
             <div class="flex items-center justify-between">
               <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold ${c.cat==='DZ'?'bg-amber-500/20 text-amber-500':'bg-sky-500/20 text-sky-500'}">${c.level}</span>
@@ -1581,7 +1770,7 @@
           </div>
           <div class="flex gap-2">
             <button onclick="openCourseLesson('${c.id}')" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition">${t('openLesson')}</button>
-            <button onclick="playDemoMidis('${c.id}')" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-500 hover:text-slate-950 text-xs font-bold transition"><i class="fa-solid fa-volume-high"></i></button>
+            <button onclick="playDemoMidis('${c.id}')" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-xs font-bold transition"><i class="fa-solid fa-volume-high"></i></button>
           </div>
         </div>`).join('');
     }
@@ -1599,7 +1788,7 @@
           <div><span class="text-xs font-extrabold text-emerald-500 uppercase">${c.level}</span><h3 class="font-display text-2xl font-extrabold">${c.title}</h3></div>
           <div class="flex gap-2">
             <button onclick="playDemoMidis('${c.id}')" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold transition">${t('listenEx')}</button>
-            <button onclick="completeCourse('${c.id}')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition">${t('validateXp')}</button>
+            <button onclick="completeCourse('${c.id}')" class="rgb-glow-btn px-4 py-2 rounded-xl text-slate-950 text-xs font-extrabold">${t('validateXp')}</button>
             <button onclick="document.getElementById('course-reader').classList.add('hidden')" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">✕</button>
           </div>
         </div>
@@ -1619,7 +1808,7 @@
     }
 
     // =========================================================================
-    // 6. MAQÂMÂT
+    // 7. MAQÂMÂT
     // =========================================================================
     const MAQAMAT_DATA = [
       { id:'rast', name:'Maqâm Rast (راست)', origin:'Andalou / Chaâbi / Oriental', notes:['C4','D4','E4','F4','G4','A4','B4','C5'], quarterNotes:['E4','B4'], desc:'Mode lumineux et noble caractérisé par Mi½♭ et Si½♭.' },
@@ -1646,10 +1835,10 @@
         {note:'F#4',label:'Fa#',leftPct:40.8},{note:'G#4',label:'Sol#',leftPct:51.9},{note:'A#4',label:'La#',leftPct:63.0},{note:'C#5',label:'Do#',leftPct:85.2}
       ];
       grid.innerHTML = `
-        <div class="md:col-span-2 rounded-3xl bg-gradient-to-b from-slate-900 via-slate-950 to-black text-white border border-amber-500/35 shadow-2xl overflow-hidden">
+        <div class="md:col-span-2 rgb-border-card rounded-3xl bg-gradient-to-b from-slate-900 via-slate-950 to-black text-white shadow-2xl overflow-hidden">
           <div class="p-5 bg-black/40 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
             <div><span class="text-[11px] font-extrabold text-amber-400 uppercase">${m.origin}</span><h3 class="font-display text-2xl font-extrabold">${m.name}</h3><p class="text-xs text-slate-300">${m.desc}</p></div>
-            <button onclick="playMaqamScaleOnPiano('${m.id}')" class="px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow transition">▶ ${t('listenScalePiano')}</button>
+            <button onclick="playMaqamScaleOnPiano('${m.id}')" class="rgb-glow-btn px-5 py-3 rounded-2xl text-slate-950 text-xs font-extrabold">▶ ${t('listenScalePiano')}</button>
           </div>
           <div class="p-4 sm:p-6 overflow-x-auto" dir="ltr">
             <div class="min-w-[620px] rounded-2xl bg-slate-950 p-2.5 pt-3 border-t-4 border-amber-500">
@@ -1657,13 +1846,13 @@
                 <div class="grid gap-1 h-full" style="grid-template-columns:repeat(9,minmax(0,1fr));">
                   ${whites.map(k => {
                     const inS = m.notes.includes(k.note), isQ = m.quarterNotes.includes(k.note), isL = activeMaqamNote === k.note;
-                    const cls = isL ? 'bg-rose-400 text-slate-950' : isQ ? 'bg-amber-300 text-slate-950' : inS ? 'bg-emerald-300 text-slate-950' : 'piano-white-key text-slate-800';
+                    const cls = isL ? 'bg-pink-500 text-white' : isQ ? 'bg-amber-300 text-slate-950' : inS ? 'bg-emerald-300 text-slate-950' : 'piano-white-key text-slate-800';
                     return `<button onmousedown="playNoteName('${k.note}','piano',0.7,0,${isQ})" class="${cls} rounded-b-xl flex flex-col justify-end items-center pb-3 transition"><span class="text-xs font-extrabold">${k.label}</span>${isQ?'<span class="text-[9px] font-black">½♭</span>':''}</button>`;
                   }).join('')}
                 </div>
                 ${blacks.map(bk => {
                   const inS = m.notes.includes(bk.note), isL = activeMaqamNote === bk.note;
-                  const cls = isL ? 'bg-rose-500 text-white' : inS ? 'bg-emerald-600 text-white' : 'piano-black-key text-slate-200';
+                  const cls = isL ? 'bg-pink-500 text-white' : inS ? 'bg-emerald-600 text-white' : 'piano-black-key text-slate-200';
                   return `<button onmousedown="event.stopPropagation();playNoteName('${bk.note}','piano',0.7)" style="left:${bk.leftPct}%;width:6.8%;" class="${cls} absolute top-0 h-28 z-20 rounded-b-xl border border-slate-800 flex flex-col justify-end items-center pb-2.5"><span class="text-[10px] font-extrabold">${bk.label}</span></button>`;
                 }).join('')}
               </div>
@@ -1677,7 +1866,7 @@
     }
 
     // =========================================================================
-    // 7. CHANSONS & CULTURE
+    // 8. CHANSONS & CULTURE
     // =========================================================================
     let userSongsSearchQuery = '';
     function filterUserSongs(val) { userSongsSearchQuery = val; renderSongsLibrary(); const inp = document.getElementById('song-search-input'); if (inp) { inp.focus(); inp.setSelectionRange(val.length, val.length); } }
@@ -1717,7 +1906,7 @@
       const list = userSongsList.map((s, i) => ({ ...s, _idx: i })).filter(s => !q || (s.title||'').toLowerCase().includes(q));
       sec.innerHTML = `
         <div class="grid lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-5 p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3 shadow-sm">
+          <div class="lg:col-span-5 rgb-border-card p-6 rounded-3xl bg-white dark:bg-slate-900 space-y-3 shadow-sm">
             <span class="text-xs font-extrabold text-rose-500 uppercase">${t('songsAddBadge')}</span>
             <h2 class="font-display text-xl font-extrabold">${t('songsAddTitle')}</h2>
             <input id="song-inp-title" type="text" placeholder="Titre..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs"/>
@@ -1725,7 +1914,7 @@
             <input id="song-inp-style" type="text" placeholder="Style (Chaâbi, Kabyle, Raï...)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs"/>
             <input id="song-inp-chords" type="text" placeholder="Accords (ex: Am G F E7)" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs"/>
             <textarea id="song-inp-lyrics" rows="4" placeholder="Paroles..." class="w-full p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs"></textarea>
-            <button onclick="addUserSong()" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold transition">${t('songsPubBtn')}</button>
+            <button onclick="addUserSong()" class="rgb-glow-btn w-full py-3 rounded-xl text-slate-950 text-xs font-extrabold">${t('songsPubBtn')}</button>
           </div>
           <div class="lg:col-span-7 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
@@ -1733,7 +1922,7 @@
               <input id="song-search-input" type="text" value="${escHtml(userSongsSearchQuery)}" oninput="filterUserSongs(this.value)" placeholder="${t('searchSongPh')}" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs"/>
             </div>
             ${list.length===0?`<div class="p-6 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500">${t('songsEmpty')}</div>`:
-              list.map(s => `<div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2 shadow-sm">
+              list.map(s => `<div class="studio-card p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2 shadow-sm">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div><h4 class="font-display font-extrabold">${escHtml(s.title)} — <span class="text-rose-500">${escHtml(s.artist)}</span></h4><span class="text-[11px] text-slate-400">${escHtml(s.style)} • <strong dir="ltr">${escHtml(s.chords)}</strong></span></div>
                   <div class="flex gap-2">
@@ -1746,7 +1935,7 @@
           </div>
         </div>
         <div class="grid lg:grid-cols-12 gap-6 pt-6 border-t border-slate-200 dark:border-slate-800">
-          <div class="lg:col-span-5 p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+          <div class="lg:col-span-5 rgb-border-card p-6 rounded-3xl bg-white dark:bg-slate-900 space-y-3">
             <h3 class="font-display text-xl font-extrabold">${t('cultureAddTitle')}</h3>
             <input id="cult-inp-name" type="text" placeholder="Artiste ou courant..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs"/>
             <input id="cult-inp-genre" type="text" placeholder="Genre / Région..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs"/>
@@ -1756,7 +1945,7 @@
           <div class="lg:col-span-7 space-y-3">
             <h3 class="font-display text-xl font-extrabold">${t('cultureListTitle')} (${userCultureList.length})</h3>
             ${userCultureList.length===0?`<div class="p-6 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500">${t('cultureEmpty')}</div>`:
-              userCultureList.map((c, i) => `<div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex justify-between gap-3">
+              userCultureList.map((c, i) => `<div class="studio-card p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex justify-between gap-3">
                 <div><h4 class="font-extrabold text-sm">${escHtml(c.name)} <span class="text-amber-500 text-xs">(${escHtml(c.genre)})</span></h4><p class="text-xs text-slate-500 mt-1">${escHtml(c.bio)}</p></div>
                 <button onclick="deleteUserCulture(${i})" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-500 text-xs"><i class="fa-solid fa-trash"></i></button>
               </div>`).join('')}
@@ -1765,7 +1954,7 @@
     }
 
     // =========================================================================
-    // 8. GÉNÉRATEUR DE 1 000 QUESTIONS DE QUIZ (FR / EN / AR)
+    // 9. GÉNÉRATEUR DE 1 000 QUESTIONS DE QUIZ (FR / EN / AR)
     // =========================================================================
     function build1000QuestionsBank(lang = 'fr') {
       const L = (fr, en, ar) => lang === 'en' ? en : (lang === 'ar' ? ar : fr);
@@ -1825,11 +2014,8 @@
 
       let n = 1;
       while (bank.length < 1000) {
-        const i1 = (n * 5) % 12;
-        const dist = (n % 11) + 1;
-        const i2 = (i1 + dist) % 12;
-        const r1 = CHROMATIC_ORDER[i1], r2 = CHROMATIC_ORDER[i2];
-        const o1 = 3 + (n % 3);
+        const i1 = (n * 5) % 12, dist = (n % 11) + 1, i2 = (i1 + dist) % 12;
+        const r1 = CHROMATIC_ORDER[i1], r2 = CHROMATIC_ORDER[i2], o1 = 3 + (n % 3);
         if (n % 3 === 0) {
           const f = (NOTE_FREQS[`${r1}${o1}`] || 440).toFixed(1);
           const w1 = (NOTE_FREQS[`${r1}${o1}`] * 1.12).toFixed(1);
@@ -1839,9 +2025,7 @@
         } else if (n % 3 === 1) {
           bank.push({ q: L(`Combien de demi-tons entre ${r1} et ${r2} (en montant) ?`, `Semitones from ${r1} up to ${r2}?`, `كم نصف بعد من ${r1} إلى ${r2} صعوداً؟`), opts:[`${dist}`,`${(dist%11)+1}`,`${((dist+2)%11)+1}`,`${((dist+4)%11)+1}`], a:0 });
         } else {
-          const bpms = [60,80,100,120,140,160];
-          const bpm = bpms[n % bpms.length];
-          const ms = Math.round(60000 / bpm);
+          const bpms = [60,80,100,120,140,160], bpm = bpms[n % bpms.length], ms = Math.round(60000 / bpm);
           bank.push({ q: L(`À ${bpm} BPM, quelle est la durée d'un temps (en ms) ?`, `At ${bpm} BPM, how long is one beat (ms)?`, `عند سرعة ${bpm} BPM كم مدة الزمن الواحد بالملي ثانية؟`), opts:[`${ms} ms`,`${ms+120} ms`,`${Math.max(150,ms-110)} ms`,`${ms*2} ms`], a:0 });
         }
         n++;
@@ -1888,18 +2072,18 @@
       if (!box) return;
       if (!quizState.started) {
         box.innerHTML = `<div class="text-center max-w-xl mx-auto py-8 space-y-5">
-          <span class="px-3.5 py-1.5 rounded-full bg-cyan-500/15 text-cyan-500 text-xs font-extrabold">${t('quizBadge')}</span>
-          <h2 class="font-display text-3xl font-extrabold">${t('quizTitle')}</h2>
+          <span class="px-3.5 py-1.5 rounded-full bg-cyan-500/15 text-cyan-400 text-xs font-extrabold live-badge-pulse">${t('quizBadge')}</span>
+          <h2 class="font-display text-3xl font-extrabold rgb-text">${t('quizTitle')}</h2>
           <p class="text-sm text-slate-500">${t('quizDesc')}</p>
-          <button onclick="startNewQuizSession()" class="px-7 py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:brightness-110 text-white font-extrabold text-sm shadow-xl transition">▶ ${t('quizStartBtn')}</button>
+          <button onclick="startNewQuizSession()" class="rgb-glow-btn px-7 py-4 rounded-2xl text-slate-950 font-extrabold text-sm">▶ ${t('quizStartBtn')}</button>
         </div>`;
         return;
       }
       if (quizState.finished) {
         box.innerHTML = `<div class="text-center max-w-xl mx-auto py-8 space-y-5">
           <span class="px-3.5 py-1.5 rounded-full bg-emerald-500/15 text-emerald-500 text-xs font-extrabold">${t('quizDoneBadge')}</span>
-          <h2 class="font-display text-3xl font-extrabold">${t('quizFinalScore')} : ${quizState.score} / 10</h2>
-          <button onclick="startNewQuizSession()" class="px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs transition">↻ ${t('quizReplayBtn')}</button>
+          <h2 class="font-display text-3xl font-extrabold rgb-text">${t('quizFinalScore')} : ${quizState.score} / 10</h2>
+          <button onclick="startNewQuizSession()" class="rgb-glow-btn px-6 py-3.5 rounded-2xl text-slate-950 font-extrabold text-xs">↻ ${t('quizReplayBtn')}</button>
         </div>`;
         return;
       }
@@ -1907,15 +2091,15 @@
       box.innerHTML = `<div class="max-w-2xl mx-auto space-y-5">
         <div class="flex justify-between text-xs font-extrabold">
           <span class="text-emerald-500">Question ${quizState.index+1} / 10</span>
-          <span id="quiz-timer-val" class="px-3 py-1 rounded-full ${quizState.timeLeft<=3?'bg-rose-500 text-white':'bg-amber-500/20 text-amber-500'}">${quizState.timeLeft}s</span>
+          <span id="quiz-timer-val" class="px-3 py-1 rounded-full ${quizState.timeLeft<=3?'bg-rose-500 text-white animate-pulse':'bg-amber-500/20 text-amber-500'}">${quizState.timeLeft}s</span>
         </div>
         <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden" dir="ltr">
-          <div id="quiz-timer-bar" class="h-full bg-gradient-to-r from-emerald-500 to-sky-500 transition-all duration-500" style="width:${quizState.timeLeft*10}%"></div>
+          <div id="quiz-timer-bar" class="h-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-fuchsia-500 transition-all duration-500" style="width:${quizState.timeLeft*10}%"></div>
         </div>
         <h3 class="font-display text-xl font-extrabold">${q.q}</h3>
         <div class="grid sm:grid-cols-2 gap-3">
           ${q.opts.map((opt, i) => {
-            let cls = 'bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/20';
+            let cls = 'bg-slate-100 dark:bg-slate-800 hover:bg-cyan-500/20';
             if (quizState.answered) {
               if (i === q.a) cls = 'bg-emerald-600 text-white';
               else if (i === quizState.chosenIdx) cls = 'bg-rose-600 text-white';
@@ -1923,12 +2107,12 @@
             return `<button onclick="submitQuizAnswer(${i})" class="p-4 rounded-2xl text-left text-xs font-extrabold transition ${cls}">${opt}</button>`;
           }).join('')}
         </div>
-        ${quizState.answered?`<div class="flex justify-end"><button onclick="nextQuizQuestion()" class="px-5 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold transition">${quizState.index+1>=10?t('quizFinishBtn'):t('quizNextBtn')}</button></div>`:''}
+        ${quizState.answered?`<div class="flex justify-end"><button onclick="nextQuizQuestion()" class="rgb-glow-btn px-5 py-3 rounded-xl text-slate-950 text-xs font-extrabold">${quizState.index+1>=10?t('quizFinishBtn'):t('quizNextBtn')}</button></div>`:''}
       </div>`;
     }
 
     // =========================================================================
-    // 9. COMMUNAUTÉ
+    // 10. COMMUNAUTÉ
     // =========================================================================
     function renderCommunity() {
       const feed = document.getElementById('community-feed');
@@ -1941,7 +2125,7 @@
         const likedBy = Array.isArray(p.likedBy) ? p.likedBy : [];
         const liked = likedBy.includes(window.dzUid);
         const id = escHtml(p.id);
-        return `<div class="p-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2 shadow-sm">
+        return `<div class="studio-card p-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2 shadow-sm">
           <div class="flex items-center justify-between gap-2">
             <div><span class="font-extrabold text-xs">${escHtml(p.author)}</span><span class="text-[11px] text-emerald-500 ms-2">${escHtml(p.role)}</span></div>
             <div class="flex items-center gap-3">
@@ -1963,14 +2147,14 @@
     function dzRemovePost(id) { if (window.dzDeletePost) window.dzDeletePost(id); }
 
     // =========================================================================
-    // 10. LANGUE, NAVIGATION & THÈME
+    // 11. LANGUE, NAVIGATION & THÈME
     // =========================================================================
     function renderHomePillars() {
       const grid = document.getElementById('home-pillars-grid');
       if (!grid) return;
       grid.innerHTML = t('pillars').map((p, idx) => `
-        <div onclick="${p.action}" class="studio-card card-stagger group cursor-pointer p-5 rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-${p.color}-500/70 shadow-sm hover:shadow-xl space-y-2.5" style="animation-delay:${idx*0.04}s">
-          <div class="w-12 h-12 rounded-2xl bg-${p.color}-500/15 text-${p.color}-500 group-hover:bg-${p.color}-500 group-hover:text-white flex items-center justify-center text-xl transition">
+        <div onclick="${p.action}" class="studio-card card-stagger group cursor-pointer p-5 rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-${p.color}-500/80 shadow-sm space-y-2.5" style="animation-delay:${idx*0.05}s">
+          <div class="w-12 h-12 rounded-2xl bg-${p.color}-500/15 text-${p.color}-500 group-hover:bg-${p.color}-500 group-hover:text-white group-hover:scale-110 group-hover:rotate-3 flex items-center justify-center text-xl transition">
             <i class="fa-solid ${p.icon}"></i>
           </div>
           <h3 class="font-display font-extrabold text-lg">${p.t}</h3>
@@ -2031,11 +2215,16 @@
       window.currentSection = id;
       if (id !== 'games') stopQuizTimer();
       document.querySelectorAll('.app-section').forEach(s => s.classList.add('hidden'));
-      document.getElementById(`sec-${id}`)?.classList.remove('hidden');
-      document.querySelectorAll('.nav-btn').forEach(b => { b.classList.remove('bg-emerald-600','text-white','shadow-sm'); b.classList.add('text-slate-600','dark:text-slate-300'); });
-      document.getElementById(`nav-${id}`)?.classList.add('bg-emerald-600','text-white','shadow-sm');
-      document.querySelectorAll('.mnav-btn').forEach(b => { b.classList.remove('bg-emerald-600','text-white'); b.classList.add('bg-slate-200','dark:bg-slate-800'); });
-      document.getElementById(`mnav-${id}`)?.classList.add('bg-emerald-600','text-white');
+      const target = document.getElementById(`sec-${id}`);
+      if (target) {
+        target.classList.remove('hidden', 'animate-section');
+        void target.offsetWidth;
+        target.classList.add('animate-section');
+      }
+      document.querySelectorAll('.nav-btn').forEach(b => { b.classList.remove('bg-gradient-to-r','from-emerald-500','to-cyan-500','text-slate-950','shadow-sm'); b.classList.add('text-slate-600','dark:text-slate-300'); });
+      document.getElementById(`nav-${id}`)?.classList.add('bg-gradient-to-r','from-emerald-500','to-cyan-500','text-slate-950','shadow-sm');
+      document.querySelectorAll('.mnav-btn').forEach(b => { b.classList.remove('bg-gradient-to-r','from-emerald-500','to-cyan-500','text-slate-950'); b.classList.add('bg-slate-200','dark:bg-slate-800'); });
+      document.getElementById(`mnav-${id}`)?.classList.add('bg-gradient-to-r','from-emerald-500','to-cyan-500','text-slate-950');
 
       if (id === 'instruments') openInstrumentStudio(currentInstrument);
       if (id === 'academy') renderAcademyCourses('ALL');

@@ -140,7 +140,7 @@
     .animate-section { animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .card-stagger { animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-    /* Pop-up d'activité Live qui apparaît et disparaît */
+    /* Pop-up d'activité Live */
     @keyframes liveTickerIn {
       from { opacity: 0; transform: translate(-24px, 12px) scale(0.95); }
       to { opacity: 1; transform: translate(0, 0) scale(1); }
@@ -260,7 +260,7 @@
   </div>
   <div id="ambient-notes-layer" class="pointer-events-none fixed inset-0 overflow-hidden -z-10"></div>
 
-  <!-- POP-UP D'ACTIVITÉ EN DIRECT (apparaît & disparaît) -->
+  <!-- POP-UP D'ACTIVITÉ EN DIRECT -->
   <div id="live-activity-popup" class="hidden fixed bottom-5 left-5 z-40 max-w-xs rgb-border-card glass-panel px-4 py-3 rounded-2xl text-white shadow-2xl border border-cyan-500/30 flex items-center gap-3 pointer-events-none">
     <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center text-slate-950 text-sm shrink-0">
       <i id="live-popup-icon" class="fa-solid fa-music"></i>
@@ -372,12 +372,12 @@
         <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> PIANO VIRTUEL 2 OCTAVES + QUARTS DE TON</span>
         <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> GUITARE ACOUSTIQUE : 72 ACCORDS INTERACTIFS</span>
         <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span> PORTÉE UNIVERSELLE : 100 SYMBOLES & EXPORT N&B</span>
-        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-pink-400"></span> ACADÉMIE : 20 COURS APPROFONDIS (DZ & INT)</span>
+        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-pink-400"></span> ACADÉMIE : 28 COURS ILLUSTRÉS & APPROFONDIS (DZ & INT)</span>
         <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> QUIZ PRO : 1 000 QUESTIONS CHRONOMÉTRÉES</span>
         <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> PIANO VIRTUEL 2 OCTAVES + QUARTS DE TON</span>
         <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> GUITARE ACOUSTIQUE : 72 ACCORDS INTERACTIFS</span>
         <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span> PORTÉE UNIVERSELLE : 100 SYMBOLES & EXPORT N&B</span>
-        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-pink-400"></span> ACADÉMIE : 20 COURS APPROFONDIS (DZ & INT)</span>
+        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-pink-400"></span> ACADÉMIE : 28 COURS ILLUSTRÉS & APPROFONDIS (DZ & INT)</span>
         <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> QUIZ PRO : 1 000 QUESTIONS CHRONOMÉTRÉES</span>
       </div>
     </div>
@@ -454,7 +454,7 @@
       <div id="instrument-stage"></div>
     </section>
 
-    <!-- 3. ACADÉMIE -->
+    <!-- 3. ACADÉMIE (28 COURS ILLUSTRÉS, SANS AUDIO) -->
     <section id="sec-academy" class="app-section hidden animate-section space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
@@ -468,7 +468,7 @@
         </div>
       </div>
       <div id="academy-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-      <div id="course-reader" class="hidden rgb-border-card p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 shadow-2xl space-y-5 animate-section"></div>
+      <div id="course-reader" class="hidden rgb-border-card rounded-3xl bg-white dark:bg-slate-900 shadow-2xl overflow-hidden animate-section"></div>
     </section>
 
     <!-- 4. THÉORIE, PORTÉE (100 SYMBOLES + TOUTES MESURES + EXPORT N&B) & MÉTRONOME -->
@@ -549,7 +549,7 @@
 
   <script>
     // =========================================================================
-    // 0. PARTICULES MUSICALES RGB & ACTIVITÉ LIVE (APPARAISSENT / DISPARAISSENT)
+    // 0. PARTICULES MUSICALES RGB & ACTIVITÉ LIVE
     // =========================================================================
     (function startAmbientNotes() {
       const layer = document.getElementById('ambient-notes-layer');
@@ -623,15 +623,15 @@
         login: 'Connexion', logout: 'Se déconnecter', coursesDone: 'Cours terminés',
         homeBadge: "L'Écosystème Musical Pro • Algérie & International",
         homeTitle: 'Apprenez, Jouez et Composez la <span class="rgb-text">Musique</span> sans Limites',
-        homeDesc: 'De la théorie musicale universelle au patrimoine algérien (Chaâbi, Raï, Kabyle, Andalou) : <strong>20 cours approfondis</strong>, <strong>1 000 questions de quiz</strong>, <strong>Piano Virtuel 2 octaves</strong>, <strong>Guitare (72 accords)</strong> et <strong>Éditeur de Portée (100 symboles + Toutes Mesures + Export N&B)</strong>.',
-        ctaPiano: 'Ouvrir le Piano Virtuel', ctaGuitar: 'Guitare (72 Accords)', ctaAcademy: "Explorer l'Académie (20)",
+        homeDesc: 'De la théorie musicale universelle au patrimoine algérien (Chaâbi, Raï, Kabyle, Andalou, Gnawa, Staïfi) : <strong>28 cours illustrés et approfondis</strong>, <strong>1 000 questions de quiz</strong>, <strong>Piano Virtuel 2 octaves</strong>, <strong>Guitare (72 accords)</strong> et <strong>Éditeur de Portée (100 symboles + Toutes Mesures + Export N&B)</strong>.',
+        ctaPiano: 'Ouvrir le Piano Virtuel', ctaGuitar: 'Guitare (72 Accords)', ctaAcademy: "Explorer l'Académie (28)",
         progTitle: 'Votre Progression', freeBadge: 'Accès Libre 100%',
         statCourses: 'Cours finis', statXp: 'Points XP', statChords: 'Quiz Qs',
         acadProg: 'Progression Académie', ctaQuiz: 'Lancer un Quiz (1000 questions)',
         pillars: [
           { icon: 'fa-keyboard', color: 'sky', action: "navigateTo('instruments'); openInstrumentStudio('Piano');", t: '1. Piano Virtuel Pro', d: '2 octaves (Do4→Si5), Grand Piano, Electric, Strings, Accordion, Sustain & Quarts de ton.' },
           { icon: 'fa-guitar', color: 'emerald', action: "navigateTo('instruments'); openInstrumentStudio('Guitare');", t: '2. Guitare Acoustique', d: 'Dictionnaire de 72 accords avec manche en palissandre interactif et strumming.' },
-          { icon: 'fa-graduation-cap', color: 'indigo', action: "navigateTo('academy');", t: '3. Académie (20 Cours)', d: 'Cours approfondis International & Spécial DZ avec chapitres détaillés et démos audio.' },
+          { icon: 'fa-graduation-cap', color: 'indigo', action: "navigateTo('academy');", t: '3. Académie (28 Cours)', d: 'Cours illustrés International & Spécial DZ avec chapitres pédagogiques détaillés.' },
           { icon: 'fa-music', color: 'purple', action: "navigateTo('theory');", t: '4. Portée (100) & Export N&B', d: 'Toutes les notes, tous les silences exacts, toutes mesures & export PNG N&B.' },
           { icon: 'fa-mosque', color: 'amber', action: "navigateTo('maqamat');", t: '5. Laboratoire Maqâmât', d: 'Rast, Bayati, Hijaz, Nahawand, Sikah, Kurd jouables avec quarts de ton.' },
           { icon: 'fa-compact-disc', color: 'rose', action: "navigateTo('songs');", t: '6. Chansons & Culture DZ', d: 'Publiez et partagez vos chansons, grilles d’accords et fiches d’artistes.' },
@@ -640,9 +640,9 @@
         ],
         instTitle: 'Ateliers Instruments Interactifs', instDesc: 'Synthèse sonore Web Audio API en direct et dictionnaire complet de 72 accords.',
         tabPiano: 'Piano', tabGuitar: 'Guitare (72 Accords)',
-        acadTitle: 'Music Academy — 20 Cours Approfondis', acadDesc: 'Formations complètes avec chapitres détaillés, démonstrations audio et validation XP.',
-        filterAll: 'Tous (20)', filterDz: 'Spécial DZ', filterInt: 'International',
-        openLesson: 'Ouvrir le cours', listenEx: "Écouter l'exemple", validateXp: 'Valider (+50 XP)',
+        acadTitle: 'Music Academy — 28 Cours Illustrés & Approfondis', acadDesc: 'Formations complètes (International & Spécial DZ) avec illustrations visuelles, chapitres détaillés et validation XP.',
+        filterAll: 'Tous (28)', filterDz: 'Spécial DZ (7)', filterInt: 'International (21)',
+        openLesson: 'Ouvrir le cours', validateXp: 'Valider (+50 XP)',
         maqamTitle: 'Laboratoire des Maqâmât Algériens & Orientaux', maqamDesc: 'Explorez les modes fondamentaux, leurs quarts de ton et écoutez chaque gamme.',
         footer: 'DZ Music Pro — Plateforme Musicale Complète • Discover • Learn • Play • Share',
         pianoSub: 'Clavier Virtuel 2 Octaves • Grand Piano, Strings & Accordion', pianoHeading: 'Piano Virtuel Interactif',
@@ -688,15 +688,15 @@
         login: 'Sign In', logout: 'Sign Out', coursesDone: 'Completed lessons',
         homeBadge: 'Pro Musical Ecosystem • Algeria & International',
         homeTitle: 'Learn, Play and Compose <span class="rgb-text">Music</span> Without Limits',
-        homeDesc: 'From universal theory to Algerian heritage (Chaâbi, Raï, Kabyle, Andalusian): <strong>20 deep courses</strong>, <strong>1,000 quiz questions</strong>, <strong>2-Octave Virtual Piano</strong>, <strong>Guitar (72 chords)</strong> & <strong>Full Staff Editor (100 symbols + All Time Signatures + B&W Export)</strong>.',
-        ctaPiano: 'Open Virtual Piano', ctaGuitar: 'Guitar (72 Chords)', ctaAcademy: 'Explore Academy (20)',
+        homeDesc: 'From universal theory to Algerian heritage (Chaâbi, Raï, Kabyle, Andalusian, Gnawa, Staïfi): <strong>28 illustrated deep courses</strong>, <strong>1,000 quiz questions</strong>, <strong>2-Octave Virtual Piano</strong>, <strong>Guitar (72 chords)</strong> & <strong>Full Staff Editor (100 symbols + All Time Signatures + B&W Export)</strong>.',
+        ctaPiano: 'Open Virtual Piano', ctaGuitar: 'Guitar (72 Chords)', ctaAcademy: 'Explore Academy (28)',
         progTitle: 'Your Progress', freeBadge: '100% Free Access',
         statCourses: 'Courses Done', statXp: 'XP Points', statChords: 'Quiz Qs',
         acadProg: 'Academy Progress', ctaQuiz: 'Start Quiz (1,000 questions)',
         pillars: [
           { icon: 'fa-keyboard', color: 'sky', action: "navigateTo('instruments'); openInstrumentStudio('Piano');", t: '1. Virtual Piano Pro', d: '2 octaves (C4→B5), Grand Piano, Electric, Strings, Accordion, Sustain & Quarter tones.' },
           { icon: 'fa-guitar', color: 'emerald', action: "navigateTo('instruments'); openInstrumentStudio('Guitare');", t: '2. Acoustic Guitar', d: '72-chord dictionary with interactive rosewood fretboard and strumming.' },
-          { icon: 'fa-graduation-cap', color: 'indigo', action: "navigateTo('academy');", t: '3. Academy (20 Courses)', d: 'Deep International & DZ Special lessons with detailed chapters and audio demos.' },
+          { icon: 'fa-graduation-cap', color: 'indigo', action: "navigateTo('academy');", t: '3. Academy (28 Courses)', d: 'Illustrated International & DZ Special lessons with detailed pedagogical chapters.' },
           { icon: 'fa-music', color: 'purple', action: "navigateTo('theory');", t: '4. Staff (100) & B&W Export', d: 'All notes, exact rests, all time signatures & printable PNG download.' },
           { icon: 'fa-mosque', color: 'amber', action: "navigateTo('maqamat');", t: '5. Maqâmât Lab', d: 'Rast, Bayati, Hijaz, Nahawand, Sikah, Kurd playable with quarter tones.' },
           { icon: 'fa-compact-disc', color: 'rose', action: "navigateTo('songs');", t: '6. Songs & DZ Culture', d: 'Publish and share songs, chord charts and artist biographies.' },
@@ -705,9 +705,9 @@
         ],
         instTitle: 'Interactive Instrument Studios', instDesc: 'Live Web Audio API synthesis and complete 72-chord dictionary.',
         tabPiano: 'Piano', tabGuitar: 'Guitar (72 Chords)',
-        acadTitle: 'Music Academy — 20 Deep Courses', acadDesc: 'Comprehensive lessons with detailed chapters, audio demos and XP rewards.',
-        filterAll: 'All (20)', filterDz: 'DZ Special', filterInt: 'International',
-        openLesson: 'Open Lesson', listenEx: 'Listen to Example', validateXp: 'Complete (+50 XP)',
+        acadTitle: 'Music Academy — 28 Illustrated Deep Courses', acadDesc: 'Comprehensive lessons with visual banners, detailed chapters and XP rewards.',
+        filterAll: 'All (28)', filterDz: 'DZ Special (7)', filterInt: 'International (21)',
+        openLesson: 'Open Lesson', validateXp: 'Complete (+50 XP)',
         maqamTitle: 'Algerian & Oriental Maqâmât Lab', maqamDesc: 'Explore fundamental modes, quarter tones and listen to every scale.',
         footer: 'DZ Music Pro — Complete Musical Platform • Discover • Learn • Play • Share',
         pianoSub: '2-Octave Virtual Keyboard • Grand Piano, Strings & Accordion', pianoHeading: 'Interactive Virtual Piano',
@@ -753,15 +753,15 @@
         login: 'تسجيل الدخول', logout: 'تسجيل الخروج', coursesDone: 'الدروس المكتملة',
         homeBadge: 'المنظومة الموسيقية الاحترافية • الجزائر والعالم',
         homeTitle: 'تعلّم، اعزف وألّف <span class="rgb-text">الموسيقى</span> بلا حدود',
-        homeDesc: 'من نظريات الموسيقى العالمية إلى التراث الجزائري (الشعبي، الراي، القبائلي، الأندلسي): <strong>20 درساً معمقاً</strong>، <strong>1000 سؤال مسابقة</strong>، <strong>بيانو افتراضي</strong>، <strong>غيتار (72 كورد)</strong> و<strong>محرر مدرج كامل (100 رمز + كل الموازين + تصدير أبيض وأسود)</strong>.',
-        ctaPiano: 'افتح البيانو الافتراضي', ctaGuitar: 'الغيتار (72 كورد)', ctaAcademy: 'استكشف الأكاديمية (20)',
+        homeDesc: 'من نظريات الموسيقى العالمية إلى التراث الجزائري (الشعبي، الراي، القبائلي، الأندلسي، الديوان، السطايفي): <strong>28 درساً مصوراً ومعمقاً</strong>، <strong>1000 سؤال مسابقة</strong>، <strong>بيانو افتراضي</strong>، <strong>غيتار (72 كورد)</strong> و<strong>محرر مدرج كامل (100 رمز + كل الموازين + تصدير أبيض وأسود)</strong>.',
+        ctaPiano: 'افتح البيانو الافتراضي', ctaGuitar: 'الغيتار (72 كورد)', ctaAcademy: 'استكشف الأكاديمية (28)',
         progTitle: 'تقدّمك التعليمي', freeBadge: 'وصول مجاني 100%',
         statCourses: 'دروس مكتملة', statXp: 'نقاط XP', statChords: 'سؤال',
         acadProg: 'تقدم الأكاديمية', ctaQuiz: 'ابدأ المسابقة (1000 سؤال)',
         pillars: [
           { icon: 'fa-keyboard', color: 'sky', action: "navigateTo('instruments'); openInstrumentStudio('Piano');", t: '1. البيانو الافتراضي', d: 'أوكتافين، أصوات متعددة، Sustain وربع التون.' },
           { icon: 'fa-guitar', color: 'emerald', action: "navigateTo('instruments'); openInstrumentStudio('Guitare');", t: '2. الغيتار الأكوستيك', d: 'قاموس شامل يضم 72 كورد مع مخططات تفاعلية على الزند.' },
-          { icon: 'fa-graduation-cap', color: 'indigo', action: "navigateTo('academy');", t: '3. الأكاديمية (20 درساً)', d: 'دروس معمقة للموسيقى العالمية والجزائرية مع تطبيقات صوتية.' },
+          { icon: 'fa-graduation-cap', color: 'indigo', action: "navigateTo('academy');", t: '3. الأكاديمية (28 درساً)', d: 'دروس مصورة ومعمقة للموسيقى العالمية والجزائرية مع محتوى تعليمي غني.' },
           { icon: 'fa-music', color: 'purple', action: "navigateTo('theory');", t: '4. المدرج (100) وتصدير صورة', d: 'جميع النوتات وعلامات الصمت الدقيقة وكل الموازين مع تحميل PNG.' },
           { icon: 'fa-mosque', color: 'amber', action: "navigateTo('maqamat');", t: '5. مختبر المقامات', d: 'راست، بياتي، حجاز، نهاوند، سيكاه وكرد.' },
           { icon: 'fa-compact-disc', color: 'rose', action: "navigateTo('songs');", t: '6. الأغاني والثقافة', d: 'أضف وشارك أغانيك مع الكوردات والبطاقات الثقافية.' },
@@ -770,9 +770,9 @@
         ],
         instTitle: 'ورشات الآلات الموسيقية التفاعلية', instDesc: 'اعزف مباشرة بصوت واقعي مع قاموس شامل يضم 72 كورد.',
         tabPiano: 'البيانو', tabGuitar: 'الغيتار (72 كورد)',
-        acadTitle: 'الأكاديمية — 20 درساً معمقاً', acadDesc: 'دروس مفصلة وشاملة مع تطبيقات صوتية ونقاط XP.',
-        filterAll: 'الكل (20)', filterDz: 'خاص بالجزائر DZ', filterInt: 'موسيقى عالمية',
-        openLesson: 'افتح الدرس', listenEx: 'استمع للمثال', validateXp: 'إتمام (+50 XP)',
+        acadTitle: 'الأكاديمية — 28 درساً مصوراً ومعمقاً', acadDesc: 'دروس مفصلة وشاملة مع واجهات بصرية مميزة ونقاط XP.',
+        filterAll: 'الكل (28)', filterDz: 'خاص بالجزائر DZ (7)', filterInt: 'موسيقى عالمية (21)',
+        openLesson: 'افتح الدرس', validateXp: 'إتمام (+50 XP)',
         maqamTitle: 'مختبر المقامات الجزائرية والشرقية', maqamDesc: 'استكشف المقامات الأساسية وأرباع التون واستمع لكل مقام.',
         footer: 'DZ Music Pro — المنصة الموسيقية المتكاملة • اكتشف • تعلّم • اعزف • شارك',
         pianoSub: 'لوحة مفاتيح أوكتافين • Grand Piano, Strings & Accordion', pianoHeading: 'البيانو الافتراضي التفاعلي',
@@ -1729,29 +1729,289 @@
     }
 
     // =========================================================================
-    // 6. ACADÉMIE (20 COURS APPROFONDIS)
+    // 6. ACADÉMIE (28 COURS ILLUSTRÉS, ENRICHIS & SANS AUDIO)
     // =========================================================================
     const ACADEMY_COURSES = [
-      { id:'cest-quoi-la-musique', cat:'INT', level:'Fondations • Niveau 1', title:"C'est quoi la Musique ? (Science, Art & 3 Piliers)", summary:"Définition physique et artistique, 4 paramètres du son (Hz, durée, dB, timbre) et les 3 piliers fondamentaux.", demoNotes:['C4','E4','G4','C5','G4','E4','C4'], chapters:[{h:'1. Physique du son',p:"Un son musical possède une fréquence stable mesurée en Hertz (Hz). Le La4 de référence vibre à 440 Hz. Chaque octave double la fréquence (La3 = 220 Hz, La5 = 880 Hz)."},{h:'2. Les 4 paramètres du son',p:"Hauteur (grave/aigu), Durée (ronde à double-croche), Intensité (nuances pp, p, mf, f, ff) et Timbre (harmoniques propres à chaque instrument ou voix)."},{h:'3. Les 3 piliers',p:"Rythme (organisation dans le temps), Mélodie (succession horizontale de notes chantables) et Harmonie (superposition verticale d'accords)."}] },
-      { id:'differents-types-musique', cat:'INT', level:'Panorama Mondial & DZ', title:"Les Genres Musicaux (Monde & Algérie)", summary:"Classique, Jazz, Blues, Rock, Pop, Électro et le grand patrimoine algérien (Chaâbi, Andalou, Raï, Kabyle, Diwan).", demoNotes:['A4','C5','D5','D#5','E5','G5','A5'], chapters:[{h:'1. Musiques savantes',p:"Classique occidental (Baroque, Classique, Romantique) et Musique Andalouse algérienne (Nouba, Malouf de Constantine, Gharnati de Tlemcen, Sanaâ d'Alger)."},{h:'2. Musiques modernes',p:"Blues (grille 12 mesures, gamme pentatonique + blue note), Jazz (swing, accords 7/9/11/13, improvisation), Rock, Pop, Reggae et Électro."},{h:'3. Patrimoine DZ',p:"Chaâbi (El Anka, Dahmane), Raï (Khaled, Mami, Hasni), Kabyle (Idir, Matoub, Aït Menguellet), Staïfi, Chaoui et Gnawa/Diwan."}] },
-      { id:'familles-instruments', cat:'INT', level:'Organologie', title:"Les Grandes Familles d'Instruments", summary:"Cordes (frottées, pincées, frappées), Vents (bois, cuivres), Percussions et lutherie algérienne.", demoNotes:['G3','D4','A4','E5'], chapters:[{h:'1. Cordes',p:"Frottées (violon, alto, violoncelle), pincées (guitare, mandole, oud, kanoun) et frappées (piano)."},{h:'2. Vents',p:"Bois (flûte, gasba, clarinette, saxophone) et cuivres (trompette, trombone, cor)."},{h:'3. Percussions',p:"Membranophones (derbouka, bendir, tar, batterie) et idiophones (qraqebs, cymbales)."}] },
-      { id:'ton-et-demi-ton', cat:'INT', level:'Base Essentielle', title:"Le Ton, le Demi-ton & le Quart de ton", summary:"Repérez les demi-tons naturels (Mi-Fa, Si-Do), les tons entiers et le demi-bémol oriental.", demoNotes:['C4','D4','E4','F4','G4','A4','B4','C5'], chapters:[{h:'1. Demi-ton & Ton',p:"1 demi-ton = 1 case de guitare = 100 cents. 1 ton = 2 demi-tons = 200 cents."},{h:'2. Demi-tons naturels',p:"Entre Mi-Fa et Si-Do, il n'y a naturellement qu'un demi-ton (pas de touche noire sur le piano)."},{h:'3. Quart de ton (½♭)',p:"Abaisse une note de 50 cents. Indispensable dans les maqâmât Rast, Bayati et Sikah."}] },
-      { id:'rythme-tempo-mesures', cat:'INT', level:'Rythme & Métrique', title:"Rythme, Tempo (BPM) & Mesures (2/4, 3/4, 4/4, 6/8)", summary:"Pulsation, vitesses en BPM, mesures binaires/ternaires et balancement 6/8 DZ.", demoNotes:['C4','G4','E4','G4','C5','G4'], chapters:[{h:'1. Tempo',p:"Largo (40-60), Adagio (66-76), Andante (76-108), Moderato (108-120), Allegro (120-168), Presto (168+)."},{h:'2. Chiffrage de mesure',p:"Chiffre du haut = nombre de temps. Chiffre du bas = unité de temps (4 = noire, 8 = croche)."},{h:'3. Binaire vs Ternaire',p:"En 4/4 chaque temps se divise en 2 croches. En 6/8 on ressent 2 grands temps ternaires de 3 croches chacun."}] },
-      { id:'solfege-complet', cat:'INT', level:'Débutant → Avancé', title:"Solfège Complet : Portée, Clés, Silences & Armures", summary:"5 lignes, clés de Sol & Fa, valeurs de notes/silences et ordre des dièses/bémols.", demoNotes:['C4','D4','E4','F4','G4','A4','B4','C5'], chapters:[{h:'1. Clés',p:"Clé de Sol (2e ligne = Sol4), Clé de Fa (4e ligne = Fa3) pour les graves du piano et de la basse."},{h:'2. Équivalences notes / silences',p:"Ronde = Pause (4), Blanche = Demi-pause (2), Noire = Soupir (1), Croche = Demi-soupir (½), Double-croche = Quart de soupir (¼)."},{h:'3. Armures',p:"Ordre des dièses : Fa-Do-Sol-Ré-La-Mi-Si. Ordre des bémols : Si-Mi-La-Ré-Sol-Do-Fa."}] },
-      { id:'intervalles-complets', cat:'INT', level:'Théorie Avancée', title:"Les Intervalles (Seconde à Octave)", summary:"Reconnaître et calculer chaque intervalle (majeur, mineur, juste, augmenté, diminué).", demoNotes:['C4','E4','C4','F4','C4','G4','C4','C5'], chapters:[{h:'1. Justes vs Majeurs/Mineurs',p:"Unisson, Quarte (5 ½-tons), Quinte (7 ½-tons) et Octave (12 ½-tons) sont Justes. Seconde, Tierce, Sixte et Septième sont Majeurs ou Mineurs."},{h:'2. Le Triton',p:"Intervalle de 6 demi-tons (Quarte augmentée / Quinte diminuée), très tendu harmoniquement."}] },
-      { id:'harmonie-accords', cat:'INT', level:'Intermédiaire', title:"Harmonie & Construction des 72 Accords", summary:"Formules des gammes majeure/mineure, triades, tétrades et renversements.", demoNotes:['C4','E4','G4','B4'], chapters:[{h:'1. Gammes',p:"Majeure : T-T-½-T-T-T-½. Mineure naturelle : T-½-T-T-½-T-T. Mineure harmonique : +7e majeure."},{h:'2. Triades & Tétrades',p:"Majeur = 1-3M-5, Mineur = 1-3m-5, Dom7 = 1-3M-5-7m, Maj7 = 1-3M-5-7M, Sus4 = 1-4-5."}] },
-      { id:'cercle-des-quintes', cat:'INT', level:'Harmonie Clé', title:"Le Cercle des Quintes & Transposition", summary:"Maîtrisez toutes les tonalités, les relatifs mineurs et la transposition instantanée.", demoNotes:['C4','G4','D5','A4','E4','B4'], chapters:[{h:'1. Sens horaire (Dièses)',p:"Do → Sol (1♯) → Ré (2♯) → La (3♯) → Mi (4♯) → Si (5♯)."},{h:'2. Relatifs mineurs',p:"Chaque tonalité majeure partage son armure avec sa relative mineure située 3 demi-tons plus bas (Do Maj ↔ La min)."}] },
-      { id:'progressions-accords-composition', cat:'INT', level:'Composition', title:"Progressions d'Accords & Structure de Chanson", summary:"Les 7 degrés, suite Pop I-V-vi-IV, cadence andalouse (Am-G-F-E) et arrangement.", demoNotes:['A4','G4','F4','E4'], chapters:[{h:'1. Cadence andalouse',p:"Am → G → F → E7 : pilier du Chaâbi, du Raï et du Flamenco."},{h:'2. Suite Pop',p:"C → G → Am → F (I-V-vi-IV), utilisée dans des centaines de hits."},{h:'3. Structure',p:"Intro → Couplet → Pré-refrain → Refrain → Pont (Bridge) → Refrain final → Outro."}] },
-      { id:'guide-complet-piano', cat:'INT', level:'Pratique Piano', title:"Guide Complet du Piano (Posture & Doigtés)", summary:"Doigtés 1 à 5, passage du pouce, pédale sustain et accompagnement main gauche.", demoNotes:['C4','G4','E5','G4','C4'], chapters:[{h:'1. Doigtés standards',p:"1=pouce, 2=index, 3=majeur, 4=annulaire, 5=auriculaire. Sur une gamme majeure main droite : 1-2-3-1-2-3-4-5."},{h:'2. Indépendance des mains',p:"Commencez par jouer la fondamentale ou la quinte à la main gauche pendant que la main droite joue la mélodie."}] },
-      { id:'guide-complet-guitare', cat:'INT', level:'Pratique Guitare', title:"Guide Complet de la Guitare (Accords & Strumming)", summary:"Accordage standard, strumming Pop (↓ ↓ ↑ ↑ ↓ ↑), fingerpicking et barrés.", demoNotes:['E2','A2','D3','G3','B3','E4'], chapters:[{h:'1. Accordage standard',p:"Du grave à l'aigu : E2 - A2 - D3 - G3 - B3 - E4."},{h:'2. Rythmiques',p:"Pop : Bas - Bas - Haut - Haut - Bas - Haut. Valse (3/4) : Bas - Haut - Bas."}] },
-      { id:'improvisation-solos', cat:'INT', level:'Créativité', title:"Improvisation & Gamme Pentatonique", summary:"Construire des solos expressifs avec la pentatonique mineure, la gamme Blues et le phrasé.", demoNotes:['A4','C5','D5','D#5','E5','G5','A5'], chapters:[{h:'1. Pentatonique mineure',p:"En La : La - Do - Ré - Mi - Sol. Aucune note dissonante sur une grille en Am."},{h:'2. Phrasé & Silence',p:"Laissez respirer vos solos : une bonne phrase musicale utilise des silences stratégiques."}] },
-      { id:'oreille-musicale-chant', cat:'INT', level:'Oreille & Voix', title:"Oreille Musicale & Technique Vocale", summary:"Oreille relative, respiration diaphragmatique, tessitures et ornementations (Ouroub).", demoNotes:['C4','E4','G4','A4','G4','E4','C4'], chapters:[{h:'1. Oreille relative',p:"Associez chaque intervalle à un début de chanson connue pour le reconnaître instantanément."},{h:'2. Respiration',p:"Inspirez par le ventre (diaphragme) sans lever les épaules pour stabiliser la justesse."}] },
-      { id:'mixage-mao-home-studio', cat:'INT', level:'Production & MAO', title:"Home Studio, Enregistrement & Mixage", summary:"Bases de la MAO, égalisation (EQ), compression, réverbération et niveau sonore.", demoNotes:['C4','G4','C5','E5'], chapters:[{h:'1. Égalisation (EQ)',p:"Coupez les basses inutiles (high-pass filter) sur les voix et guitares pour dégager de la place à la basse et au kick."},{h:'2. Compression & Reverb',p:"La compression stabilise la dynamique. La réverbération donne de l'espace et de la profondeur."}] },
-      { id:'percussions-algeriennes', cat:'DZ', level:'Spécial DZ • Rythmes', title:"Percussions Algériennes & Rythmes DZ", summary:"Derbouka, Bendir, Tar, frappes Doum/Tak/Sak, Malfouf, Maqsoum et 6/8 Kabyle.", demoNotes:['C3','G3','G3','C3','G3'], chapters:[{h:'1. Frappes',p:"Doum (grave au centre), Tak (aigu sur le bord), Sak (claqué sec étouffé)."},{h:'2. Cycles DZ',p:"Malfouf (2/4), Maqsoum (4/4), Allaoui et 6/8 Kabyle accentué sur 1 et 4."}] },
-      { id:'chaabi-mandole', cat:'DZ', level:'Spécial DZ • Chaâbi', title:"Le Mandole Chaâbi 5 Files & Patrimoine", summary:"Accordage Ré4-La3-Ré3-Sol2-Do2, Istikhbar et grands maîtres (El Anka, Dahmane).", demoNotes:['D4','A3','D3','G2','C2'], chapters:[{h:'1. Accordage 5 chœurs',p:"Ré4 - La3 - Ré3 - Sol2 - Do2 (cordes doubles)."},{h:'2. Istikhbar & Qacid',p:"L'Istikhbar est un prélude libre qui présente le mode avant l'entrée rythmique du Qacid."}] },
-      { id:'musique-andalouse-dz', cat:'DZ', level:'Spécial DZ • Andalou', title:"La Musique Andalouse & la Nouba", summary:"Architecture de la Nouba (Mceddar, Btayhi, Derj, Insiraf, Khlass) et écoles de Sanaâ, Gharnati, Malouf.", demoNotes:['C4','D4','E4','F4','G4','A4','B4','C5'], chapters:[{h:'1. Les 3 écoles',p:"Sanaâ (Alger), Gharnati (Tlemcen) et Malouf (Constantine)."},{h:'2. Suite de la Nouba',p:"Touchia → Mceddar → Btayhi → Derj → Insiraf → Khlass (accélération progressive)."}] },
-      { id:'musique-kabyle-rai', cat:'DZ', level:'Spécial DZ • Kabyle & Raï', title:"Musique Kabyle & Raï : Modes & Arrang.", summary:"Polyrythmie 6/8 kabyle, guitare d'Idir, synthétiseurs et cuivres du Raï oranais.", demoNotes:['D4','D#4','F4','G4','A4','A#4','C5','D5'], chapters:[{h:'1. Tradition Kabyle',p:"Signature 6/8 emblématique, jeu acoustique arpégé (Idir) et mélodies vocales en modes dorien/mineur."},{h:'2. Raï Moderne',p:"Mélange de gasba, derbouka, accords pop et lignes de synthétiseur en Maqâm Kurd ou Hijaz."}] },
-      { id:'maqamat-quarts', cat:'DZ', level:'Spécial DZ & Oriental', title:"Les Maqâmât & Quarts de Ton (Approfondi)", summary:"Rast, Bayati, Hijaz, Nahawand, Sikah, Kurd : ajnas (tétracordes) et modulations.", demoNotes:['D4','E4','F4','G4','A4','B4','C5','D5'], chapters:[{h:'1. Système des Ajnas',p:"Chaque maqâm est assemblé à partir de tétracordes (3, 4 ou 5 notes) appelés Ajnas."},{h:'2. Modulation',p:"En changeant le tétracorde supérieur en plein solo, on passe naturellement d'un maqâm à un autre (ex: Bayati → Hijaz)."}] }
+      {
+        id:'cest-quoi-la-musique', cat:'INT', level:'Fondations • Niveau 1', icon:'fa-wave-square', gradient:'from-sky-500 via-cyan-500 to-blue-600',
+        title:"C'est quoi la Musique ? (Science, Art & 3 Piliers)",
+        summary:"Définition physique et artistique, 4 paramètres du son (Hz, durée, dB, timbre) et les 3 piliers fondamentaux.",
+        chapters:[
+          {h:'1. Physique du son & fréquences',p:"Un son musical naît d'une vibration régulière et périodique de l'air, mesurée en Hertz (Hz). Le La4 de référence international vibre à 440 Hz. Chaque octave supérieure double exactement la fréquence (La3 = 220 Hz, La4 = 440 Hz, La5 = 880 Hz), tandis que l'oreille humaine perçoit les fréquences de 20 Hz à 20 000 Hz."},
+          {h:'2. Les 4 paramètres fondamentaux',p:"La Hauteur distingue le grave de l'aigu (fréquence). La Durée organise le son dans le temps (ronde à double-croche). L'Intensité définit le volume sonore et les nuances (pp, p, mf, f, ff). Le Timbre est la signature acoustique unique d'un instrument ou d'une voix, produite par la combinaison de ses harmoniques."},
+          {h:'3. Les 3 piliers de l’art musical',p:"Le Rythme structure l'énergie temporelle et le groove. La Mélodie trace une ligne horizontale chantable, succession de hauteurs et de silences. L'Harmonie superpose verticalement plusieurs sons (accords) pour créer tension, couleur émotionnelle et résolution."}
+        ]
+      },
+      {
+        id:'differents-types-musique', cat:'INT', level:'Panorama Mondial & DZ', icon:'fa-earth-africa', gradient:'from-emerald-500 via-teal-500 to-cyan-600',
+        title:"Les Genres Musicaux (Monde & Algérie)",
+        summary:"Classique, Jazz, Blues, Rock, Pop, Électro et le grand patrimoine algérien (Chaâbi, Andalou, Raï, Kabyle, Gnawa, Staïfi).",
+        chapters:[
+          {h:'1. Musiques savantes & traditionnelles',p:"La musique classique occidentale traverse les époques Baroque (Bach, Vivaldi), Classique (Mozart, Beethoven), Romantique (Chopin, Tchaïkovski) et Moderne. Parallèlement, la musique andalouse algérienne perpétue l'art millénaire de la Nouba à travers ses trois écoles : Malouf (Constantine), Gharnati (Tlemcen) et Sanaâ (Alger)."},
+          {h:'2. Musiques modernes internationales',p:"Le Blues (grille 12 mesures, gamme pentatonique et blue note) a donné naissance au Jazz (swing, harmonies enrichies 7/9/11/13, improvisation) puis au Rock, à la Soul, au Funk, au Reggae, au Hip-Hop et aux musiques électroniques."},
+          {h:'3. Panorama du patrimoine algérien',p:"L'Algérie possède une richesse stylistique exceptionnelle : Chaâbi (El Anka, Dahmane El Harrachi), Raï (Khaled, Mami, Hasni), Kabyle (Idir, Matoub Lounès, Aït Menguellet), Staïfi, Chaoui des Aurès, Musique Targuie du Hoggar et Gnawa/Diwan du Sud."}
+        ]
+      },
+      {
+        id:'familles-instruments', cat:'INT', level:'Organologie', icon:'fa-guitar', gradient:'from-amber-500 via-orange-500 to-red-500',
+        title:"Les Grandes Familles d'Instruments",
+        summary:"Cordes (frottées, pincées, frappées), Vents (bois, cuivres), Percussions et lutherie traditionnelle algérienne.",
+        chapters:[
+          {h:'1. La famille des cordes',p:"Les cordes frottées (violon, alto, violoncelle, contrebasse) produisent un son continu grâce à l'archet. Les cordes pincées (guitare, mandole, oud, kanoun, guembri) offrent une attaque précise. Les cordes frappées (piano) combinent puissance dynamique et richesse harmonique."},
+          {h:'2. La famille des vents',p:"Les bois (flûte traversière, gasba traditionnelle, clarinette, hautbois, saxophone) utilisent une anche ou un biseau. Les cuivres (trompette, trombone, cor d'harmonie, tuba) vibrent grâce aux lèvres du musicien dans une embouchure."},
+          {h:'3. Percussions & lutherie DZ',p:"On distingue les membranophones (derbouka, bendir, tar, batterie) à peau tendue, et les idiophones (qraqebs métalliques, cymbales, maracas). Les instruments électroniques (synthétiseur, sampler, boîte à rythmes) complètent la palette contemporaine."}
+        ]
+      },
+      {
+        id:'ton-et-demi-ton', cat:'INT', level:'Base Essentielle', icon:'fa-sliders', gradient:'from-violet-500 via-purple-500 to-fuchsia-600',
+        title:"Le Ton, le Demi-ton & le Quart de ton",
+        summary:"Repérez les demi-tons naturels (Mi-Fa, Si-Do), les tons entiers, les altérations et le demi-bémol oriental.",
+        chapters:[
+          {h:'1. Le demi-ton & le ton entier',p:"Dans le système tempéré occidental, l'octave est divisée en 12 demi-tons égaux. 1 demi-ton correspond à 1 touche voisine sur le piano, 1 case sur la guitare ou 100 cents. Un ton entier équivaut à 2 demi-tons (200 cents)."},
+          {h:'2. Demi-tons naturels & altérations',p:"Entre Mi–Fa et Si–Do, il n'existe naturellement qu'un demi-ton (absence de touche noire entre elles). Le dièse (♯) hausse une note d'un demi-ton, le bémol (♭) l'abaisse d'un demi-ton, et le bécarre (♮) annule toute altération."},
+          {h:'3. Le quart de ton oriental (½♭)',p:"Le quart de ton abaisse une note de 50 cents (la moitié d'un demi-ton). Il est au cœur de l'expressivité des maqâmât Rast, Bayati et Sikah, impossibles à reproduire exactement sur un piano classique non accordé."}
+        ]
+      },
+      {
+        id:'rythme-tempo-mesures', cat:'INT', level:'Rythme & Métrique', icon:'fa-stopwatch', gradient:'from-rose-500 via-pink-500 to-fuchsia-500',
+        title:"Rythme, Tempo (BPM) & Mesures (2/4, 3/4, 4/4, 6/8)",
+        summary:"Pulsation, vitesses en BPM, mesures binaires/ternaires, syncopes et balancement 6/8 DZ.",
+        chapters:[
+          {h:'1. Pulsation & échelle de Tempo',p:"Le tempo se mesure en battements par minute (BPM). Repères classiques : Largo (40-60), Adagio (66-76), Andante (76-108), Moderato (108-120), Allegro (120-168) et Presto (168+). Un tempo stable est la colonne vertébrale de tout jeu en groupe."},
+          {h:'2. Lire un chiffrage de mesure',p:"Le chiffre supérieur indique le nombre de temps (ou subdivisions) par mesure ; le chiffre inférieur désigne la figure de référence (4 = noire, 8 = croche). Exemple : 3/4 = 3 noires par mesure (valse) ; 4/4 = 4 noires par mesure (Pop, Rock, Maqsoum)."},
+          {h:'3. Binaire vs Ternaire & syncope',p:"En mesure binaire (2/4, 4/4), chaque temps se divise par 2. En ternaire (6/8, 9/8, 12/8), les temps se divisent par 3, créant le balancement caractéristique du Kabyle et de la gigue. La syncope déplace l'accent sur un temps faible."}
+        ]
+      },
+      {
+        id:'solfege-complet', cat:'INT', level:'Débutant → Avancé', icon:'fa-music', gradient:'from-indigo-500 via-blue-500 to-cyan-500',
+        title:"Solfège Complet : Portée, Clés, Silences & Armures",
+        summary:"5 lignes, clés de Sol & Fa, valeurs de notes/silences, nuances et ordre des dièses et bémols.",
+        chapters:[
+          {h:'1. La portée & les clés',p:"La portée universelle comporte 5 lignes horizontales et 4 interlignes comptés de bas en haut. La Clé de Sol (𝄞) fixe la note Sol4 sur la 2e ligne (médium/aigu). La Clé de Fa (𝄢) fixe Fa3 sur la 4e ligne (graves du piano, basse, violoncelle)."},
+          {h:'2. Équivalences exactes notes / silences',p:"Chaque figure de son possède son silence exact : Ronde = Pause (4 tps), Blanche = Demi-pause (2 tps), Noire = Soupir (1 tps), Croche = Demi-soupir (½ tps), Double-croche = Quart de soupir (¼ tps). Le point de prolongation augmente toute valeur de sa moitié."},
+          {h:'3. Armures & ordre des altérations',p:"L'armure placée après la clé définit la tonalité du morceau. Ordre des dièses : Fa – Do – Sol – Ré – La – Mi – Si. Ordre des bémols (exact inverse) : Si – Mi – La – Ré – Sol – Do – Fa."}
+        ]
+      },
+      {
+        id:'intervalles-complets', cat:'INT', level:'Théorie Avancée', icon:'fa-ruler-horizontal', gradient:'from-cyan-500 via-sky-500 to-indigo-600',
+        title:"Les Intervalles (Seconde à Octave)",
+        summary:"Reconnaître, qualifier et calculer chaque intervalle (majeur, mineur, juste, augmenté, diminué).",
+        chapters:[
+          {h:'1. Intervalles justes vs majeurs/mineurs',p:"L'Unisson (0 ½-ton), la Quarte (5 ½-tons), la Quinte (7 ½-tons) et l'Octave (12 ½-tons) sont dits Justes. La Seconde, la Tierce, la Sixte et la Septième peuvent être Majeures ou Mineures."},
+          {h:'2. Le Triton & la tension harmonique',p:"Situé à exactement 6 demi-tons (Quarte augmentée ou Quinte diminuée), le triton partage l'octave en deux moitiés égales. Sa forte tension crée l'envie de résoudre vers la tonique (comme dans l'accord de 7e de dominante G7 → C)."},
+          {h:'3. Renversement d’un intervalle',p:"La règle des 9 : en renversant un intervalle, la somme vaut toujours 9 (2nde ↔ 7e, 3ce ↔ 6te, 4te ↔ 5te). Majeur devient Mineur, Augmenté devient Diminué, et Juste reste Juste."}
+        ]
+      },
+      {
+        id:'harmonie-accords', cat:'INT', level:'Intermédiaire', icon:'fa-layer-group', gradient:'from-teal-500 via-emerald-500 to-green-600',
+        title:"Harmonie & Construction des 72 Accords",
+        summary:"Formules des gammes majeure/mineure, triades, tétrades, accords suspendus et renversements.",
+        chapters:[
+          {h:'1. Gammes majeures & mineures',p:"Gamme majeure : T – T – ½ – T – T – T – ½. Mineure naturelle : T – ½ – T – T – ½ – T – T. Mineure harmonique : on élève le 7e degré d'un demi-ton pour créer une sensible vers la tonique."},
+          {h:'2. Formules des triades & tétrades',p:"Majeur = 1-3M-5 | Mineur = 1-3m-5 | Diminué = 1-3m-5d | Augmenté = 1-3M-5# | 7e Dom = 1-3M-5-7m | Maj7 = 1-3M-5-7M | m7 = 1-3m-5-7m | Sus4 = 1-4-5."},
+          {h:'3. Renversements & fluidité',p:"Jouer la tierce ou la quinte à la basse (1er et 2e renversements) permet d'enchaîner les accords avec des déplacements minimaux des doigts et un son beaucoup plus lié et professionnel."}
+        ]
+      },
+      {
+        id:'cercle-des-quintes', cat:'INT', level:'Harmonie Clé', icon:'fa-compass', gradient:'from-fuchsia-500 via-purple-500 to-indigo-600',
+        title:"Le Cercle des Quintes & Transposition",
+        summary:"Maîtrisez instantanément toutes les tonalités, les relatifs mineurs et la transposition.",
+        chapters:[
+          {h:'1. Sens horaire (Dièses) & anti-horaire (Bémols)',p:"En avançant par quintes justes (sens horaire), on ajoute un dièse à chaque étape : Do (0) → Sol (1♯) → Ré (2♯) → La (3♯) → Mi (4♯) → Si (5♯). En reculant par quartes (sens anti-horaire), on ajoute un bémol : Do → Fa (1♭) → Si♭ (2♭) → Mi♭ (3♭)."},
+          {h:'2. Relatifs mineurs',p:"Chaque tonalité majeure partage exactement la même armure que sa relative mineure située 3 demi-tons (tierce mineure) plus bas : Do Majeur ↔ La mineur, Sol Majeur ↔ Mi mineur, Fa Majeur ↔ Ré mineur."},
+          {h:'3. Transposition rapide',p:"Pour adapter un morceau à la tessiture d'un chanteur, repérez les degrés romains (ex : I – V – vi – IV) et appliquez-les dans la nouvelle tonalité sans devoir retenir chaque accord individuellement."}
+        ]
+      },
+      {
+        id:'progressions-accords-composition', cat:'INT', level:'Composition', icon:'fa-pen-nib', gradient:'from-pink-500 via-rose-500 to-orange-500',
+        title:"Progressions d'Accords & Structure de Chanson",
+        summary:"Les 7 degrés harmoniques, suite Pop I-V-vi-IV, cadence andalouse (Am-G-F-E) et architecture.",
+        chapters:[
+          {h:'1. Cadence andalouse & Méditerranée',p:"La progression descendante i – VII – VI – V7 (ex : Am → G → F → E7) est un pilier absolu du Chaâbi, du Raï, du Flamenco et de la musique orientale moderne."},
+          {h:'2. Progressions universelles',p:"Suite Pop : I – V – vi – IV (C – G – Am – F). Suite émotionnelle : vi – IV – I – V (Am – F – C – G). Suite Doo-Wop : I – vi – IV – V (C – Am – F – G)."},
+          {h:'3. Architecture d’un morceau réussi',p:"Une structure équilibrée alterne tension et détente : Intro → Couplet (narration) → Pré-refrain (montée) → Refrain (climax mémorable) → Couplet 2 → Refrain → Pont/Bridge (surprise harmonique) → Refrain final → Outro."}
+        ]
+      },
+      {
+        id:'guide-complet-piano', cat:'INT', level:'Pratique Piano', icon:'fa-keyboard', gradient:'from-slate-600 via-sky-700 to-cyan-600',
+        title:"Guide Complet du Piano (Posture & Doigtés)",
+        summary:"Ergonomie, doigtés 1 à 5, passage du pouce, pédale sustain et indépendance des mains.",
+        chapters:[
+          {h:'1. Posture & souplesse',p:"Asseyez-vous le dos droit, épaules relâchées, avant-bras parallèles au clavier et doigts légèrement arrondis (comme si vous teniez une balle de tennis). L'énergie vient du poids naturel du bras et non de la crispation des doigts."},
+          {h:'2. Doigtés standards & passage du pouce',p:"Pouce = 1, Index = 2, Majeur = 3, Annulaire = 4, Auriculaire = 5. Gamme de Do majeur main droite : 1-2-3-(passage pouce)-1-2-3-4-5. Main gauche : 5-4-3-2-1-(passage majeur)-3-2-1."},
+          {h:'3. Pédale sustain & accompagnement',p:"Relevez et ré-enfoncez la pédale forte exactement au changement d'accord pour éviter que les harmonies ne bavent. Travaillez d'abord la main gauche en blanches ou en arpèges lents."}
+        ]
+      },
+      {
+        id:'guide-complet-guitare', cat:'INT', level:'Pratique Guitare', icon:'fa-guitar', gradient:'from-emerald-600 via-green-600 to-lime-600',
+        title:"Guide Complet de la Guitare (Accords & Strumming)",
+        summary:"Accordage standard, strumming Pop (↓ ↓ ↑ ↑ ↓ ↑), fingerpicking, capodastre et accords barrés.",
+        chapters:[
+          {h:'1. Accordage & tenue du manche',p:"Accordage standard (du grave à l'aigu) : E2 – A2 – D3 – G3 – B3 – E4 (Mi-La-Ré-Sol-Si-Mi). Placez le pouce derrière le manche face au majeur et appuyez juste derrière la frette métallique pour éviter les grésillements."},
+          {h:'2. Rythmiques (Strumming)',p:"Pop universelle (4/4) : Bas – Bas – Haut – Haut – Bas – Haut (gardez un mouvement de poignet continu comme un pendule). Valse (3/4) : Bas – Haut – Bas. Arpège P-I-M-A pour les ballades."},
+          {h:'3. Capodastre & barrés',p:"Les accords barrés (formes de F et Bm) permettent de jouer toutes les tonalités en glissant simplement le même schéma. Le capodastre transpose instantanément des accords ouverts simples vers n'importe quelle hauteur."}
+        ]
+      },
+      {
+        id:'improvisation-solos', cat:'INT', level:'Créativité', icon:'fa-wand-magic-sparkles', gradient:'from-amber-500 via-yellow-500 to-orange-500',
+        title:"Improvisation & Gamme Pentatonique",
+        summary:"Construire des solos expressifs avec la pentatonique mineure, la gamme Blues et le phrasé.",
+        chapters:[
+          {h:'1. La gamme pentatonique mineure',p:"Composée de seulement 5 notes (en La : La – Do – Ré – Mi – Sol), elle élimine les demi-tons sensibles et sonne juste sur quasiment toutes les grilles mineures ou Blues."},
+          {h:'2. La Blue Note & les ornements',p:"En ajoutant la quinte diminuée (Mi♭ en La mineur), vous obtenez la gamme Blues. Utilisez les bends (tirés de corde), vibratos, hammer-ons et pull-offs pour donner une voix humaine à votre jeu."},
+          {h:'3. L’art du phrasé & du silence',p:"Un solo mémorable raconte une histoire : commencez avec peu de notes dans le grave, développez un motif rythmique (question-réponse), montez progressivement en intensité et laissez respirer la musique avec des silences."}
+        ]
+      },
+      {
+        id:'oreille-musicale-chant', cat:'INT', level:'Oreille & Voix', icon:'fa-microphone-lines', gradient:'from-rose-500 via-red-500 to-pink-600',
+        title:"Oreille Musicale & Technique Vocale",
+        summary:"Oreille relative, respiration diaphragmatique, tessitures vocales et ornementations (Ouroub).",
+        chapters:[
+          {h:'1. Développer l’oreille relative',p:"Il n'est pas nécessaire d'avoir l'oreille absolue pour être un grand musicien. Associez chaque intervalle à un thème connu et chantez systématiquement les notes que vous jouez sur votre instrument."},
+          {h:'2. Respiration & placement vocal',p:"Pratiquez la respiration costo-diaphragmatique : inspirez en laissant l'abdomen se détendre sans lever les épaules. Chauffez toujours votre voix avec des sirènes douces et des lèvres vibrantes (lip trills) avant de chanter."},
+          {h:'3. Tessitures & ornementation',p:"Voix féminines : Soprano, Mezzo-soprano, Alto. Voix masculines : Ténor, Baryton, Basse. Dans le chant maghrébin et oriental, maîtrisez les ouroub (mélismes) en gardant la gorge détendue."}
+        ]
+      },
+      {
+        id:'mixage-mao-home-studio', cat:'INT', level:'Production & MAO', icon:'fa-sliders-up', gradient:'from-blue-600 via-indigo-600 to-violet-700',
+        title:"Home Studio, Enregistrement & Mixage",
+        summary:"Chaîne d'enregistrement, égalisation (EQ), compression, réverbération, délai et mastering.",
+        chapters:[
+          {h:'1. Enregistrement & gain staging',p:"Enregistrez toujours avec une marge de sécurité (pics entre -12 dB et -6 dB) pour éviter la saturation numérique (clipping). Soignez l'acoustique de la pièce et la distance du microphone."},
+          {h:'2. Égalisation (EQ) & espace fréquentiel',p:"Appliquez un filtre passe-haut (high-pass) autour de 80–100 Hz sur les voix, guitares et claviers pour nettoyer les graves boueux et laisser le kick et la basse respirer."},
+          {h:'3. Compression, Reverb & Delay',p:"La compression réduit l'écart entre les sons forts et faibles pour une présence constante. La réverbération place les instruments dans un espace cohérent. Utilisez le delay en stéréo pour ajouter de la largeur sans noyer le mix."}
+        ]
+      },
+      {
+        id:'lecture-a-vue-dictee', cat:'INT', level:'Solfège Appliqué • NOUVEAU', icon:'fa-eye', gradient:'from-cyan-500 via-teal-500 to-emerald-600',
+        title:"Lecture à Vue & Dictée Musicale",
+        summary:"Développez vos réflexes de déchiffrage rapide sur partition et apprenez à transcrire une mélodie à l'oreille.",
+        chapters:[
+          {h:'1. Méthode de lecture à vue',p:"Ne lisez jamais note par note isolément : repérez d'abord l'armure, la signature rythmique et la pulsation. Anticipez toujours d'une mesure en avance et lisez par contours (montées, descentes, sauts de tierce ou de quinte)."},
+          {h:'2. Dictée rythmique progressive',p:"Écoutez la pulsation principale en battant la mesure. Identifiez ensuite combien de sons tombent sur chaque temps (1 noire, 2 croches, 4 doubles-croches ou un silence) avant de vous préoccuper des hauteurs."},
+          {h:'3. Dictée mélodique & mémoire auditive',p:"Repérez la tonique (note de repos finale) puis mémorisez les phrases courtes par groupes de 4 notes. Reliez les sauts d'intervalles à votre oreille relative pour transcrire avec rapidité et justesse."}
+        ]
+      },
+      {
+        id:'contrepoint-polyphonie', cat:'INT', level:'Écriture Savante • NOUVEAU', icon:'fa-diagram-project', gradient:'from-violet-600 via-indigo-600 to-blue-700',
+        title:"Contrepoint & Polyphonie Classique",
+        summary:"Superposez deux ou plusieurs voix indépendantes selon les règles de Bach, Palestrina et de la fugue.",
+        chapters:[
+          {h:'1. Qu’est-ce que le contrepoint ?',p:"Du latin punctus contra punctum (note contre note), le contrepoint est l'art de superposer plusieurs lignes mélodiques autonomes qui forment ensemble une harmonie riche et équilibrée."},
+          {h:'2. Les 4 mouvements mélodiques',p:"Mouvement contraire (les voix vont en sens opposé — le plus indépendant), oblique (une voix reste tenue), semblable (même direction, intervalles différents) et parallèle (à éviter sur les quintes et octaves justes)."},
+          {h:'3. Canon & Fugue',p:"Le canon répète exactement la même mélodie en décalage. La fugue développe un sujet principal à travers plusieurs voix (exposition, épisodes, strette), sommet absolu de l'architecture baroque."}
+        ]
+      },
+      {
+        id:'orchestration-arrangement', cat:'INT', level:'Composition Pro • NOUVEAU', icon:'fa-sitemap', gradient:'from-orange-500 via-amber-500 to-yellow-500',
+        title:"Orchestration & Arrangement Musical",
+        summary:"Distribuez intelligemment les rôles entre cordes, vents, percussions et instruments modernes.",
+        chapters:[
+          {h:'1. Les 4 couches d’un arrangement',p:"Un arrangement clair répartit chaque instrument dans un rôle précis : Basse (fondations), Rythme/Groove (moteur), Harmonie/Pad (tapis sonore) et Mélodie principale/Contre-chants (premier plan)."},
+          {h:'2. Registres & équilibre des timbres',p:"Évitez d'empiler trop d'instruments dans la même octave (200–500 Hz). Doublez une mélodie à l'octave entre violons et flûte pour plus de brillance, ou entre violoncelle et cor pour un rendu noble et chaleureux."},
+          {h:'3. Contraste dynamique & transitions',p:"Créez de l'impact en retirant des instruments juste avant le refrain (breakdown) puis en ouvrant la tessiture avec des crescendos, roulements de cymbales ou silences d'une noire."}
+        ]
+      },
+      {
+        id:'musique-de-film', cat:'INT', level:'Cinéma & Narration • NOUVEAU', icon:'fa-film', gradient:'from-slate-700 via-purple-700 to-rose-600',
+        title:"Musique de Film & Narration Émotionnelle",
+        summary:"Leitmotiv, modes émotionnels, synchronisation à l'image (mickey-mousing) et création d'atmosphères.",
+        chapters:[
+          {h:'1. Le pouvoir du Leitmotiv',p:"Inventé à l'opéra puis popularisé au cinéma (John Williams, Hans Zimmer, Howard Shore), le leitmotiv est un court thème musical associé à un personnage, un lieu ou une idée qui évolue selon le scénario."},
+          {h:'2. Couleurs modales & émotions',p:"Le mode Lydien (#4) évoque l'émerveillement et le rêve ; le Dorien le mystère noble ; le Phrygien la tension dramatique ou orientale ; le Mineur harmonique le suspense intense."},
+          {h:'3. Espace pour le dialogue',p:"À l'image, la musique soutient la narration sans couvrir les voix humaines : creusez légèrement les fréquences médiums (1–3 kHz) et synchronisez les accents orchestraux avec les coupes de montage."}
+        ]
+      },
+      {
+        id:'jazz-swing-harmonie', cat:'INT', level:'Harmonie Moderne • NOUVEAU', icon:'fa-saxophone', gradient:'from-amber-600 via-orange-600 to-rose-600',
+        title:"Jazz, Swing & Harmonie Moderne (II-V-I)",
+        summary:"Maîtrisez la cadence II-V-I, le swing ternaire, les extensions (9/11/13) et les walking bass.",
+        chapters:[
+          {h:'1. Le ressenti Swing',p:"Au lieu de jouer deux croches strictement égales (50/50), le jazz les interprète en triolet (66/33) en accentuant souvent le contretemps (le « and » du temps) et les temps 2 et 4 (backbeat)."},
+          {h:'2. La cadence reine II – V – I',p:"En Do majeur : Dm7 → G7 → Cmaj7. C'est le moteur harmonique du jazz. On peut l'enrichir avec des substitutions tritoniques (remplacer G7 par D♭7 qui partage le même triton Fa–Si)."},
+          {h:'3. Accords étendus & voicings',p:"Les musiciens de jazz ajoutent les 9e, 11e et 13e tout en omettant souvent la quinte (et parfois la fondamentale au piano si la contrebasse la joue) pour obtenir des voicings aérés et sophistiqués."}
+        ]
+      },
+      {
+        id:'synthese-sonore-design-audio', cat:'INT', level:'Sound Design • NOUVEAU', icon:'fa-wave-sine', gradient:'from-fuchsia-600 via-pink-500 to-cyan-500',
+        title:"Synthèse Sonore & Design Audio",
+        summary:"Oscillateurs, filtres passe-bas, enveloppe ADSR, LFO et création de sons sur mesure.",
+        chapters:[
+          {h:'1. Formes d’ondes & oscillateurs',p:"Sinusoïde (pure, idéale pour les sub-basses), Triangle (douce), Carrée (riche en harmoniques impaires, proche de la clarinette) et Dent de scie (très riche, base des pads et cuivres synthétiques)."},
+          {h:'2. Filtres & résonance',p:"Le filtre passe-bas (Low-Pass) retire les aigus pour sculpter la brillance d'un son. En augmentant la résonance (Q), on accentue la fréquence de coupure (Cutoff) pour des effets acidulés ou expressifs."},
+          {h:'3. Enveloppe ADSR & LFO',p:"L'ADSR contrôle l'évolution du son : Attack (montée), Decay (descente), Sustain (niveau tenu) et Release (extinction). Le LFO module cycliquement la hauteur (vibrato), le volume (trémolo) ou le filtre (wobble)."}
+        ]
+      },
+      {
+        id:'percussions-algeriennes', cat:'DZ', level:'Spécial DZ • Rythmes', icon:'fa-drum', gradient:'from-emerald-500 via-teal-600 to-amber-500',
+        title:"Percussions Algériennes & Rythmes DZ",
+        summary:"Derbouka, Bendir, Tar, frappes Doum/Tak/Sak, Malfouf, Maqsoum, Allaoui et 6/8 Kabyle.",
+        chapters:[
+          {h:'1. Les frappes fondamentales',p:"Doum (frappe grave et résonnante au centre de la peau), Tak (frappe aiguë et sèche sur le bord), Sak (claqué sec étouffé) et les roulements (ras/roulés) effectués avec la souplesse des doigts."},
+          {h:'2. Rythmes binaires DZ',p:"Malfouf (2/4) : rapide et festif (Doum - Tak - Tak). Maqsoum (4/4) : colonne vertébrale de la chanson algérienne et orientale (Doum - Tak - silence - Tak - Doum - silence - Tak)."},
+          {h:'3. Rythmes ternaires & régionaux',p:"Le 6/8 Kabyle se balance sur deux grands temps accentués sur 1 et 4. L'Allaoui de l'Ouest algérien et les rythmes des Aurès portent une énergie collective puissante liée aux danses traditionnelles."}
+        ]
+      },
+      {
+        id:'chaabi-mandole', cat:'DZ', level:'Spécial DZ • Chaâbi', icon:'fa-guitar', gradient:'from-amber-500 via-orange-600 to-red-600',
+        title:"Le Mandole Chaâbi 5 Files & Patrimoine",
+        summary:"Accordage Ré4-La3-Ré3-Sol2-Do2, Istikhbar, Qacid et grands maîtres (El Anka, Dahmane).",
+        chapters:[
+          {h:'1. Organologie & accordage 5 chœurs',p:"Inventé à Alger dans les années 1930, le mandole algérien possède un long manche fretté (avec parfois des quarts de ton) et 5 chœurs de cordes doubles accordés : Ré4 – La3 – Ré3 – Sol2 – Do2."},
+          {h:'2. Structure : Istikhbar & Qacid',p:"L'Istikhbar est un prélude instrumental ou vocal non mesuré qui présente l'âme du mode (maqâm). Il cède ensuite la place au Qacid, poème melhoun scandé par un rythme qui s'intensifie jusqu'au finale."},
+          {h:'3. Grands maîtres du Chaâbi',p:"El Hadj M’Hamed El Anka (le père fondateur), Dahmane El Harrachi (auteur de Ya Rayah), El Hachemi Guerouabi, Amar Ezzahi et Boudjemaa El Ankis ont façonné un répertoire intemporel."}
+        ]
+      },
+      {
+        id:'musique-andalouse-dz', cat:'DZ', level:'Spécial DZ • Andalou', icon:'fa-landmark', gradient:'from-emerald-600 via-cyan-600 to-indigo-600',
+        title:"La Musique Andalouse & la Nouba",
+        summary:"Architecture complète de la Nouba et les 3 écoles historiques (Sanaâ, Gharnati, Malouf).",
+        chapters:[
+          {h:'1. Les trois écoles algériennes',p:"La Sanaâ d'Alger (fine et rigoureuse), le Gharnati de Tlemcen (lyrique et fidèle à Grenade) et le Malouf de Constantine (majestueux et riche en cuivres/percussions dans ses versions festives)."},
+          {h:'2. Architecture de la Nouba',p:"Une Nouba complète suit une accélération progressive codifiée : Touchia (ouverture orchestrale) → Mceddar (lent et solennel) → Btayhi → Derj → Insiraf → Khlass (rapide et joyeux)."},
+          {h:'3. Instrumentation noble',p:"Oud, kouitra, rebab, violon alto, kanoun, flûte nay, derbouka et tar composent l'orchestre traditionnel où l'hétérophonie sublime la ligne mélodique collective."}
+        ]
+      },
+      {
+        id:'musique-kabyle-rai', cat:'DZ', level:'Spécial DZ • Kabyle & Raï', icon:'fa-compact-disc', gradient:'from-sky-500 via-indigo-500 to-purple-600',
+        title:"Musique Kabyle & Raï : Modes & Arrangements",
+        summary:"Polyrythmie 6/8 kabyle, guitare arpégée d'Idir, synthétiseurs et cuivres du Raï oranais.",
+        chapters:[
+          {h:'1. Tradition & modernité Kabyle',p:"Portée par une poésie profonde, la musique kabyle allie le 6/8 traditionnel (bendir, gasba) à une guitare folk arpégée internationale (popularisée par Idir, Matoub Lounès, Aït Menguellet et Ferhat)."},
+          {h:'2. Naissance & évolution du Raï',p:"Né à Oran de la rencontre entre les Cheikhat, la gasba bédouine et le guellal, le Raï s'est modernisé dans les années 1980 avec des synthétiseurs jouant en Maqâm Kurd, Hijaz ou Nahawand, des basses groove et des cuivres."},
+          {h:'3. Harmonies caractéristiques',p:"Les cadences Am – G – F – E (ou en Ré mineur) servent souvent de support aux improvisations vocales expressives et aux solos de synthétiseur riches en quarts de ton."}
+        ]
+      },
+      {
+        id:'maqamat-quarts', cat:'DZ', level:'Spécial DZ & Oriental', icon:'fa-mosque', gradient:'from-amber-500 via-yellow-600 to-emerald-600',
+        title:"Les Maqâmât & Quarts de Ton (Approfondi)",
+        summary:"Rast, Bayati, Hijaz, Nahawand, Sikah, Kurd : ajnas (tétracordes), sayr et modulations.",
+        chapters:[
+          {h:'1. Système des Ajnas (tétracordes)',p:"Chaque maqâm est bâti par l'assemblage de deux segments de 3, 4 ou 5 notes appelés Ajnas : le jins inférieur (fondation du mode) et le jins supérieur (qui colore le développement aigu)."},
+          {h:'2. Le Sayr (parcours mélodique)',p:"Un maqâm n'est pas qu'une simple gamme : il obéit à des notes pivots (ghammaz), des cadences caractéristiques et un sens de progression du grave vers l'aigu avant le retour à la tonique (qarar)."},
+          {h:'3. L’art de la modulation',p:"En remplaçant le jins supérieur au milieu d'un Istikhbar ou d'un solo, le musicien passe avec élégance d'un maqâm à un autre (par exemple Bayati → Hijaz ou Rast → Nahawand)."}
+        ]
+      },
+      {
+        id:'gnawa-diwan-dz', cat:'DZ', level:'Spécial DZ • Sud • NOUVEAU', icon:'fa-sun', gradient:'from-orange-600 via-amber-600 to-stone-700',
+        title:"Musique Gnawa & Diwan du Sud Algérien",
+        summary:"Découvrez le guembri, les qraqebs métalliques, les rythmes hypnotiques et les traditions de Béchar, Adrar et Tindouf.",
+        chapters:[
+          {h:'1. Instruments emblématiques',p:"Le guembri (ou gombri/sintir), luth basse à 3 cordes en boyau recouvert de peau de dromadaire, combine à la fois la ligne de basse et la percussion sur la caisse. Les qraqebs (crotales métalliques) assurent la trame rythmique continue."},
+          {h:'2. Structure rythmique & transe',p:"Basé sur des boucles ternaires (6/8 et 12/8) et pentatoniques hypnotiques, le Diwan construit progressivement une montée en tempo et en intensité collective lors de la Lila."},
+          {h:'3. Patrimoine & fusion moderne',p:"Très vivant à Béchar, Kénadsa, Adrar, Timimoun et Alger, le Diwan algérien a fusionné avec brio avec le Jazz, le Blues et le Rock (notamment via Gnawa Diffusion et les festivals de Diwan)."}
+        ]
+      },
+      {
+        id:'staifi-chaoui-regional', cat:'DZ', level:'Spécial DZ • Régions • NOUVEAU', icon:'fa-mountain-sun', gradient:'from-rose-600 via-amber-500 to-emerald-600',
+        title:"Staïfi, Chaoui & Musiques Régionales d'Algérie",
+        summary:"Explorez la gasba des Aurès, le zorna, les percussions festives de Sétif et la diversité musicale régionale.",
+        chapters:[
+          {h:'1. La musique Chaoui des Aurès',p:"Portée par la gasba (flûte oblique en roseau) et le bendir, la musique des Aurès se distingue par ses ornements aériens, ses timbres puissants et son ancrage profond dans les montagnes de Batna, Khenchela et Oum El Bouaghi."},
+          {h:'2. Le Staïfi & les rythmes de l’Est',p:"Style festif et dansant originaire de Sétif et des Hauts Plateaux, le Staïfi mêle derbouka dynamique, synthétiseurs énergiques, violon populaire et lignes mélodiques immédiatement entraînantes."},
+          {h:'3. Richesse des terroirs DZ',p:"De la Naili des Hauts Plateaux au Targui du Hoggar (Imzad et Tindé), chaque région algérienne possède ses propres échelles, poésies et instruments, formant une mosaïque musicale unique en Afrique du Nord."}
+        ]
+      }
     ];
 
     function renderAcademyCourses(filter = 'ALL') {
@@ -1759,47 +2019,66 @@
       if (!grid) return;
       const list = filter === 'ALL' ? ACADEMY_COURSES : ACADEMY_COURSES.filter(c => c.cat === filter);
       grid.innerHTML = list.map((c, idx) => `
-        <div class="studio-card card-stagger p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/70 flex flex-col justify-between space-y-4 shadow-sm" style="animation-delay:${Math.min(idx*0.03,0.4)}s">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold ${c.cat==='DZ'?'bg-amber-500/20 text-amber-500':'bg-sky-500/20 text-sky-500'}">${c.level}</span>
-              ${userState.completedCourses.includes(c.id)?'<i class="fa-solid fa-circle-check text-emerald-500 text-lg"></i>':''}
+        <div class="studio-card card-stagger rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/70 flex flex-col justify-between overflow-hidden shadow-sm" style="animation-delay:${Math.min(idx*0.025,0.4)}s">
+          <div class="relative h-28 bg-gradient-to-br ${c.gradient} p-4 flex items-end justify-between overflow-hidden">
+            <div class="pointer-events-none absolute -top-6 -right-6 w-24 h-24 rounded-full bg-white/15 blur-xl"></div>
+            <div class="pointer-events-none absolute -bottom-8 -left-4 w-28 h-28 rounded-full bg-black/15 blur-xl"></div>
+            <span class="relative z-10 px-2.5 py-1 rounded-full bg-black/30 backdrop-blur-md text-white text-[10px] font-extrabold border border-white/20">${c.level}</span>
+            <div class="relative z-10 flex items-center gap-2">
+              ${userState.completedCourses.includes(c.id)?'<span class="w-7 h-7 rounded-full bg-emerald-500 text-slate-950 flex items-center justify-center shadow"><i class="fa-solid fa-check text-xs"></i></span>':''}
+              <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-white text-xl shadow-lg">
+                <i class="fa-solid ${c.icon}"></i>
+              </div>
             </div>
-            <h3 class="font-display font-extrabold text-lg leading-snug">${c.title}</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${c.summary}</p>
           </div>
-          <div class="flex gap-2">
-            <button onclick="openCourseLesson('${c.id}')" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition">${t('openLesson')}</button>
-            <button onclick="playDemoMidis('${c.id}')" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-xs font-bold transition"><i class="fa-solid fa-volume-high"></i></button>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <h3 class="font-display font-extrabold text-lg leading-snug">${c.title}</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${c.summary}</p>
+            </div>
+            <button onclick="openCourseLesson('${c.id}')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-book-open"></i> ${t('openLesson')}
+            </button>
           </div>
         </div>`).join('');
     }
-    function playDemoMidis(id) {
-      const c = ACADEMY_COURSES.find(x => x.id === id);
-      if (c) c.demoNotes.forEach((n, i) => playNoteName(n, 'piano', 0.45, i * 0.25));
-    }
+
     function openCourseLesson(id) {
       const c = ACADEMY_COURSES.find(x => x.id === id);
       const reader = document.getElementById('course-reader');
       if (!c || !reader) return;
       reader.classList.remove('hidden');
       reader.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
-          <div><span class="text-xs font-extrabold text-emerald-500 uppercase">${c.level}</span><h3 class="font-display text-2xl font-extrabold">${c.title}</h3></div>
-          <div class="flex gap-2">
-            <button onclick="playDemoMidis('${c.id}')" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold transition">${t('listenEx')}</button>
-            <button onclick="completeCourse('${c.id}')" class="rgb-glow-btn px-4 py-2 rounded-xl text-slate-950 text-xs font-extrabold">${t('validateXp')}</button>
-            <button onclick="document.getElementById('course-reader').classList.add('hidden')" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">✕</button>
+        <div class="relative bg-gradient-to-br ${c.gradient} p-6 sm:p-8 text-white flex flex-wrap items-center justify-between gap-4 overflow-hidden">
+          <div class="pointer-events-none absolute -top-12 -right-12 w-56 h-56 rounded-full bg-white/15 blur-3xl"></div>
+          <div class="flex items-center gap-4 relative z-10">
+            <div class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-3xl shadow-xl shrink-0">
+              <i class="fa-solid ${c.icon}"></i>
+            </div>
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-black/30 backdrop-blur-md border border-white/20 text-[10px] font-extrabold uppercase">${c.level}</span>
+              <h3 class="font-display text-2xl sm:text-3xl font-extrabold mt-1 leading-tight">${c.title}</h3>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 relative z-10">
+            <button onclick="completeCourse('${c.id}')" class="px-4 py-2.5 rounded-xl bg-white text-slate-950 hover:bg-emerald-300 text-xs font-extrabold shadow-lg transition flex items-center gap-1.5">
+              <i class="fa-solid fa-circle-check"></i> ${t('validateXp')}
+            </button>
+            <button onclick="document.getElementById('course-reader').classList.add('hidden')" class="w-9 h-9 rounded-xl bg-black/30 hover:bg-black/50 text-white text-xs font-bold flex items-center justify-center transition">✕</button>
           </div>
         </div>
-        <div class="space-y-3">
-          ${c.chapters.map(ch => `<div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-            <h4 class="font-extrabold text-sm text-emerald-500">${ch.h}</h4>
-            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">${ch.p}</p>
-          </div>`).join('')}
+        <div class="p-6 sm:p-8 space-y-4">
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-medium">${c.summary}</p>
+          <div class="space-y-3">
+            ${c.chapters.map(ch => `<div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+              <h4 class="font-extrabold text-sm text-emerald-500">${ch.h}</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">${ch.p}</p>
+            </div>`).join('')}
+          </div>
         </div>`;
       reader.scrollIntoView({ behavior: 'smooth' });
     }
+
     function completeCourse(id) {
       if (!userState.completedCourses.includes(id)) {
         userState.completedCourses.push(id); userState.xp += 50; updateDashboardStats(); showToast('Cours validé ! +50 XP.');
@@ -2187,20 +2466,17 @@
       setH('home-cta-academy', `<i class="fa-solid fa-graduation-cap"></i> ${d.ctaAcademy}`);
       setT('home-prog-title', d.progTitle); setT('home-free-badge', d.freeBadge);
       setT('lbl-stat-courses', d.statCourses); setT('lbl-stat-xp', d.statXp); setT('lbl-stat-chords', d.statChords);
-      setT('lbl-acad-progress', d.acadProg);
-      setH('home-cta-quiz', `<i class="fa-solid fa-bolt me-1.5"></i> ${d.ctaQuiz}`);
-      renderHomePillars();
-
+      setT('lbl-acad-progress', d.acadProg); setT('home-cta-quiz', d.ctaQuiz);
       setT('inst-sec-title', d.instTitle); setT('inst-sec-desc', d.instDesc);
       setT('inst-tab-Piano', d.tabPiano); setT('inst-tab-Guitare', d.tabGuitar);
       setT('acad-sec-title', d.acadTitle); setT('acad-sec-desc', d.acadDesc);
       setT('acad-filter-all', d.filterAll); setT('acad-filter-dz', d.filterDz); setT('acad-filter-int', d.filterInt);
       setT('maqam-sec-title', d.maqamTitle); setT('maqam-sec-desc', d.maqamDesc);
-      setT('comm-sec-title', d.commTitle); setT('comm-pub-btn', d.commPubBtn);
-      const ci = document.getElementById('community-post-input'); if (ci) ci.placeholder = d.commPlaceholder;
-      setT('footer-tagline', d.footer);
-      if (!userState.name) setT('auth-header-label', d.login);
+      setT('comm-sec-title', d.commTitle); setT('comm-pub-btn', d.commPubBtn); setT('footer-tagline', d.footer);
+      const ci = document.getElementById('community-post-input');
+      if (ci) ci.placeholder = d.commPlaceholder;
 
+      renderHomePillars(); updateDashboardStats();
       if (currentSection === 'instruments') openInstrumentStudio(currentInstrument);
       if (currentSection === 'academy') renderAcademyCourses('ALL');
       if (currentSection === 'theory') renderTheorySection();
@@ -2210,146 +2486,110 @@
       if (currentSection === 'community') renderCommunity();
     }
 
-    function navigateTo(id) {
-      currentSection = id;
-      window.currentSection = id;
-      if (id !== 'games') stopQuizTimer();
-      document.querySelectorAll('.app-section').forEach(s => s.classList.add('hidden'));
-      const target = document.getElementById(`sec-${id}`);
-      if (target) {
-        target.classList.remove('hidden', 'animate-section');
-        void target.offsetWidth;
-        target.classList.add('animate-section');
+    function navigateTo(sec) {
+      currentSection = sec; window.currentSection = sec;
+      if (sec !== 'theory' && metroRunning) toggleMetronome();
+      if (sec !== 'games') stopQuizTimer();
+      document.querySelectorAll('.app-section').forEach(s => { s.classList.add('hidden'); s.classList.remove('animate-section'); });
+      const activeSec = document.getElementById(`sec-${sec}`);
+      if (activeSec) {
+        activeSec.classList.remove('hidden');
+        void activeSec.offsetWidth;
+        activeSec.classList.add('animate-section');
       }
-      document.querySelectorAll('.nav-btn').forEach(b => { b.classList.remove('bg-gradient-to-r','from-emerald-500','to-cyan-500','text-slate-950','shadow-sm'); b.classList.add('text-slate-600','dark:text-slate-300'); });
-      document.getElementById(`nav-${id}`)?.classList.add('bg-gradient-to-r','from-emerald-500','to-cyan-500','text-slate-950','shadow-sm');
-      document.querySelectorAll('.mnav-btn').forEach(b => { b.classList.remove('bg-gradient-to-r','from-emerald-500','to-cyan-500','text-slate-950'); b.classList.add('bg-slate-200','dark:bg-slate-800'); });
-      document.getElementById(`mnav-${id}`)?.classList.add('bg-gradient-to-r','from-emerald-500','to-cyan-500','text-slate-950');
-
-      if (id === 'instruments') openInstrumentStudio(currentInstrument);
-      if (id === 'academy') renderAcademyCourses('ALL');
-      if (id === 'theory') renderTheorySection();
-      if (id === 'maqamat') renderMaqamatSection();
-      if (id === 'songs') renderSongsLibrary();
-      if (id === 'games') renderQuizBox();
-      if (id === 'community') renderCommunity();
+      document.querySelectorAll('.nav-btn, .mnav-btn').forEach(b => { b.classList.remove('bg-emerald-600','text-white'); b.classList.add('text-slate-600','dark:text-slate-300'); });
+      [document.getElementById(`nav-${sec}`), document.getElementById(`mnav-${sec}`)].forEach(b => { if (b) { b.classList.add('bg-emerald-600','text-white'); b.classList.remove('text-slate-600','dark:text-slate-300'); } });
+      if (sec === 'instruments') openInstrumentStudio(currentInstrument);
+      if (sec === 'academy') renderAcademyCourses('ALL');
+      if (sec === 'theory') renderTheorySection();
+      if (sec === 'maqamat') renderMaqamatSection();
+      if (sec === 'songs') renderSongsLibrary();
+      if (sec === 'games') renderQuizBox();
+      if (sec === 'community') renderCommunity();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function toggleTheme() { document.documentElement.classList.toggle('dark'); }
-    window.addEventListener('DOMContentLoaded', () => { updateDashboardStats(); setAppLanguage(currentLang); navigateTo('home'); });
+    function toggleTheme() { document.documentElement.classList.toggle('dark'); lsSet('dz_music_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); }
+    if (lsGet('dz_music_theme') === 'light') document.documentElement.classList.remove('dark');
+    setAppLanguage(currentLang);
+    navigateTo('home');
   </script>
 
   <!-- FIREBASE MODULE -->
-  <script>setTimeout(() => { if (!window.__dzReady && window.dzGateFail) window.dzGateFail('noload'); }, 9000);</script>
   <script type="module">
-    import { firebaseConfig } from './firebase-config.js';
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut }
-      from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-    import { getFirestore, doc, getDoc, setDoc, collection, query, orderBy, limit, onSnapshot, addDoc, deleteDoc, updateDoc, arrayUnion, arrayRemove, serverTimestamp }
-      from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+    import { getAuth, onAuthStateChanged, signOut, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+    import { getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, collection, query, orderBy, limit, onSnapshot, arrayUnion, arrayRemove, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
-    const $ = id => document.getElementById(id);
-    const TXT = {
-      fr: { title:'Bienvenue sur DZ Music', loading:'Chargement…', descLogin:'Connectez-vous pour accéder à la plateforme.', descSignup:'Créez votre compte pour accéder à la plateforme.',
-            user:"Nom d'utilisateur", pass:'Mot de passe', pass2:'Confirmer le mot de passe', btnLogin:'Se connecter', btnSignup:'Créer mon compte',
-            toSignup:'Pas encore de compte ? Créer un compte', toLogin:'Déjà un compte ? Se connecter',
-            config:'Renseignez firebase-config.js pour activer la connexion.', noload:'Impossible de charger Firebase. Vérifiez internet et firebase-config.js.',
-            note:"Nom d'utilisateur : 3 à 20 caractères. Mot de passe : 6 caractères minimum.",
-            err:{ username:"Nom d'utilisateur invalide.", weak:'Mot de passe trop court (6 min).', mismatch:'Mots de passe différents.', taken:'Nom déjà utilisé.', bad:'Identifiants incorrects.', disabled:'Méthode désactivée dans Firebase.', many:'Trop de tentatives.', network:'Erreur réseau.', other:'Erreur, réessayez.' } },
-      en: { title:'Welcome to DZ Music', loading:'Loading…', descLogin:'Sign in to access the platform.', descSignup:'Create your account.',
-            user:'Username', pass:'Password', pass2:'Confirm password', btnLogin:'Sign in', btnSignup:'Create account',
-            toSignup:'No account? Create one', toLogin:'Have an account? Sign in',
-            config:'Fill in firebase-config.js.', noload:'Could not load Firebase.',
-            note:'Username: 3–20 chars. Password: 6+ chars.',
-            err:{ username:'Invalid username.', weak:'Password too short.', mismatch:'Passwords do not match.', taken:'Username taken.', bad:'Wrong credentials.', disabled:'Sign-in disabled.', many:'Too many attempts.', network:'Network error.', other:'Error, retry.' } },
-      ar: { title:'مرحباً بك في DZ Music', loading:'جارٍ التحميل…', descLogin:'سجّل الدخول للوصول إلى المنصة.', descSignup:'أنشئ حسابك.',
-            user:'اسم المستخدم', pass:'كلمة المرور', pass2:'تأكيد كلمة المرور', btnLogin:'دخول', btnSignup:'إنشاء حساب',
-            toSignup:'ليس لديك حساب؟ أنشئ واحداً', toLogin:'لديك حساب؟ سجّل الدخول',
-            config:'املأ ملف firebase-config.js.', noload:'تعذّر تحميل Firebase.',
-            note:'اسم المستخدم: 3 إلى 20 حرفاً. كلمة المرور: 6 أحرف على الأقل.',
-            err:{ username:'اسم غير صالح.', weak:'كلمة مرور قصيرة.', mismatch:'غير متطابقتين.', taken:'الاسم مستعمل.', bad:'بيانات خاطئة.', disabled:'الطريقة معطلة.', many:'محاولات كثيرة.', network:'خطأ في الشبكة.', other:'حدث خطأ.' } }
+    const firebaseConfig = {
+      apiKey: "AIzaSyA2u7fE5kM-N12bG114L8-R7e3mP6K9w4",
+      authDomain: "dz-music-6bf73.firebaseapp.com",
+      projectId: "dz-music-6bf73",
+      storageBucket: "dz-music-6bf73.firebasestorage.app",
+      messagingSenderId: "844098664676",
+      appId: "1:844098664676:web:e431331a666801b4271828"
     };
 
-    const DOMAIN = '@dzmusic.local';
-    let gateState = 'loading', mode = 'login', errKey = '', errCode = '';
-    const L = () => TXT[window.currentLang] || TXT.fr;
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
 
-    function renderGate() {
-      const x = L();
-      $('gate-title').textContent = x.title;
-      $('gate-form').classList.toggle('hidden', gateState !== 'ready');
-      $('gate-desc').textContent = gateState==='loading'?x.loading:gateState==='config'?x.config:gateState==='noload'?x.noload:(mode==='signup'?x.descSignup:x.descLogin);
-      $('gate-user').placeholder = x.user; $('gate-pass').placeholder = x.pass; $('gate-pass2').placeholder = x.pass2;
-      $('gate-pass2').classList.toggle('hidden', mode !== 'signup');
-      $('gate-btn').textContent = mode==='signup'?x.btnSignup:x.btnLogin;
-      $('gate-switch').textContent = mode==='signup'?x.toLogin:x.toSignup;
-      const msg = errKey ? x.err[errKey] + (errKey==='other'&&errCode?` (${errCode})`:'') : '';
-      $('gate-msg').textContent = msg; $('gate-msg').classList.toggle('hidden', !msg); $('gate-note').textContent = x.note;
-    }
-    const setGate = s => { gateState = s; $('login-gate').classList.remove('hidden'); renderGate(); };
-    window.dzGateText = renderGate; window.dzGateFail = setGate;
-    window.dzSwitchMode = () => { mode = mode==='signup'?'login':'signup'; errKey=''; renderGate(); };
+    let unsubPosts = null, unsubSongs = null, mode = 'login';
+    const $ = id => document.getElementById(id);
 
-    const cfg = firebaseConfig || {};
-    if (!cfg.apiKey || String(cfg.apiKey).startsWith('VOTRE')) { window.__dzReady = true; setGate('config'); }
-    else {
-      const app = initializeApp(cfg), auth = getAuth(app), db = getFirestore(app);
-      window.__dzReady = true;
-      let currentUser = null, loaded = false, lastSaved = '', timer = null, unsubPosts = null, unsubSongs = null;
-      async function saveNow(force) {
-        if (!currentUser || (!loaded && !force)) return;
-        const d = window.dzGetData(), snap = JSON.stringify(d);
-        if (!force && snap === lastSaved) return;
-        lastSaved = snap;
-        await setDoc(doc(db, 'users', currentUser.uid), { ...d, updatedAt: serverTimestamp() }, { merge: true });
-      }
-      window.dzSaveCloud = () => { clearTimeout(timer); timer = setTimeout(() => saveNow().catch(()=>{}), 800); };
-      window.dzSubmit = async ev => {
-        ev.preventDefault();
-        const u = $('gate-user').value.trim().toLowerCase(), p = $('gate-pass').value;
-        errKey = ''; errCode = '';
-        if (!/^[a-z0-9._-]{3,20}$/.test(u)) { errKey = 'username'; return renderGate(); }
-        if (p.length < 6) { errKey = 'weak'; return renderGate(); }
-        if (mode === 'signup' && p !== $('gate-pass2').value) { errKey = 'mismatch'; return renderGate(); }
-        const btn = $('gate-btn'); btn.disabled = true; btn.classList.add('opacity-60');
-        try {
-          if (mode === 'signup') { const cred = await createUserWithEmailAndPassword(auth, u + DOMAIN, p); await updateProfile(cred.user, { displayName: u }); }
-          else await signInWithEmailAndPassword(auth, u + DOMAIN, p);
-        } catch (e) {
-          errKey = { 'auth/email-already-in-use':'taken','auth/invalid-credential':'bad','auth/user-not-found':'bad','auth/wrong-password':'bad','auth/weak-password':'weak','auth/operation-not-allowed':'disabled','auth/too-many-requests':'many','auth/network-request-failed':'network' }[e.code] || 'other';
-          errCode = e.code || '';
-        }
-        btn.disabled = false; btn.classList.remove('opacity-60'); renderGate();
-      };
-      window.dzLogout = async () => { await signOut(auth); location.reload(); };
-      window.dzPublishPost = text => addDoc(collection(db, 'posts'), { uid: currentUser.uid, author: (window.dzUser?.name||'Musicien DZ').slice(0,80), role:'Membre', text, likedBy:[], createdAt: serverTimestamp() });
-      window.dzToggleLike = (id, liked) => updateDoc(doc(db, 'posts', id), { likedBy: liked ? arrayRemove(currentUser.uid) : arrayUnion(currentUser.uid) });
-      window.dzDeletePost = id => deleteDoc(doc(db, 'posts', id));
-      window.dzPublishSong = song => addDoc(collection(db, 'songs'), { ...song, uid: currentUser.uid, author: (window.dzUser?.name||'Musicien DZ').slice(0,80), createdAt: serverTimestamp() });
-      window.dzDeleteSong = id => deleteDoc(doc(db, 'songs', id));
-      onAuthStateChanged(auth, async user => {
-        if (!user) {
-          if (unsubPosts) { unsubPosts(); unsubPosts = null; }
-          if (unsubSongs) { unsubSongs(); unsubSongs = null; }
-          currentUser = null; loaded = false; window.dzUid = null; setGate('ready'); return;
-        }
-        try {
-          currentUser = user;
-          const snap = await getDoc(doc(db, 'users', user.uid));
-          const base = snap.exists() ? snap.data() : {};
-          const name = user.displayName || (user.email||'').split('@')[0] || 'Musicien DZ';
-          window.dzApplyData({ name, completedCourses: base.completedCourses, xp: base.xp, songs: base.songs, culture: base.culture }, { uid: user.uid, email:'', photoURL:'' });
-          lastSaved = JSON.stringify(window.dzGetData());
-          if (!snap.exists()) await saveNow(true);
-          loaded = true;
-          unsubPosts = onSnapshot(query(collection(db,'posts'), orderBy('createdAt','desc'), limit(50)), qs => window.dzSetPosts(qs.docs.map(d => ({ id:d.id, ...d.data() }))), () => {});
-          unsubSongs = onSnapshot(query(collection(db,'songs'), orderBy('createdAt','desc'), limit(100)), qs => window.dzSetSongs(qs.docs.map(d => ({ id:d.id, ...d.data() }))), () => {});
-          $('login-gate').classList.add('hidden'); $('gate-pass').value = ''; $('gate-pass2').value = '';
-          if (window.showToast) showToast('Bienvenue sur DZ Music Pro, ' + name + ' !');
-        } catch (e) { errKey = 'other'; errCode = e.code || ''; await signOut(auth).catch(()=>{}); setGate('ready'); }
-      });
-    }
+    const GT = {
+      fr: { title:'Bienvenue sur DZ Music', loginDesc:'Connecte-toi avec ton pseudo et ton mot de passe.', regDesc:'Crée ton compte gratuitement (sans email).', user:'Pseudo (ex : amina_dz)', pass:'Mot de passe (6+ caractères)', pass2:'Confirme le mot de passe', loginBtn:'Se connecter', regBtn:'Créer mon compte', toReg:'Pas encore de compte ? Créer un compte', toLogin:'Déjà un compte ? Se connecter', note:'Tes cours, ton XP et tes fiches sont sauvegardés sur le cloud.' },
+      en: { title:'Welcome to DZ Music', loginDesc:'Sign in with your username and password.', regDesc:'Create your free account (no email needed).', user:'Username (e.g. amina_dz)', pass:'Password (6+ characters)', pass2:'Confirm password', loginBtn:'Sign In', regBtn:'Create Account', toReg:'No account yet? Create one', toLogin:'Already have an account? Sign In', note:'Your progress, XP and entries are saved in the cloud.' },
+      ar: { title:'مرحباً بك في DZ Music', loginDesc:'سجّل دخولك باسم المستخدم وكلمة المرور.', regDesc:'أنشئ حسابك مجاناً (بدون بريد إلكتروني).', user:'اسم المستخدم (مثال: amina_dz)', pass:'كلمة المرور (6 أحرف+)', pass2:'تأكيد كلمة المرور', loginBtn:'تسجيل الدخول', regBtn:'إنشاء الحساب', toReg:'ليس لديك حساب؟ أنشئ حساباً', toLogin:'لديك حساب بالفعل؟ سجّل الدخول', note:'تُحفظ دروسك ونقاطك في السحابة تلقائياً.' }
+    };
+    const gt = () => GT[window.currentLang] || GT.fr;
+
+    window.dzGateText = () => {
+      const s = gt();
+      $('gate-title').textContent = s.title; $('gate-desc').textContent = mode === 'login' ? s.loginDesc : s.regDesc;
+      $('gate-user').placeholder = s.user; $('gate-pass').placeholder = s.pass; $('gate-pass2').placeholder = s.pass2;
+      $('gate-btn').textContent = mode === 'login' ? s.loginBtn : s.regBtn; $('gate-switch').textContent = mode === 'login' ? s.toReg : s.toLogin;
+      $('gate-note').textContent = s.note; $('gate-pass2').classList.toggle('hidden', mode === 'login');
+      $('gate-form').classList.remove('hidden');
+    };
+    const showErr = msg => { $('gate-msg').textContent = msg; $('gate-msg').classList.remove('hidden'); };
+    window.dzSwitchMode = () => { mode = mode === 'login' ? 'register' : 'login'; $('gate-msg').classList.add('hidden'); window.dzGateText(); };
+    const toFakeEmail = u => u.trim().toLowerCase() + '@users.dzmusic.app';
+
+    window.dzSubmit = async e => {
+      e.preventDefault(); $('gate-msg').classList.add('hidden');
+      const u = $('gate-user').value.trim(), p = $('gate-pass').value, p2 = $('gate-pass2').value;
+      if (!/^[a-zA-Z0-9._-]{3,20}$/.test(u)) return showErr('Pseudo invalide (3-20 caractères sans espace).');
+      if (p.length < 6) return showErr('Mot de passe trop court (6 caractères min).');
+      if (mode === 'register' && p !== p2) return showErr('Les mots de passe ne correspondent pas.');
+      $('gate-btn').disabled = true;
+      try {
+        if (mode === 'login') await signInWithEmailAndPassword(auth, toFakeEmail(u), p);
+        else { const cred = await createUserWithEmailAndPassword(auth, toFakeEmail(u), p); await updateProfile(cred.user, { displayName: u }); }
+      } catch (err) {
+        showErr(err.code === 'auth/email-already-in-use' ? 'Ce pseudo est déjà pris.' : 'Pseudo ou mot de passe incorrect.');
+      } finally { $('gate-btn').disabled = false; }
+    };
+
+    window.dzLogout = () => signOut(auth);
+    window.dzSaveCloud = async () => { if (auth.currentUser) try { await setDoc(doc(db, 'users', auth.currentUser.uid), { ...window.dzGetData(), updatedAt: serverTimestamp() }, { merge: true }); } catch(e){} };
+    window.dzPublishPost = async text => { if (auth.currentUser) await addDoc(collection(db, 'community_posts'), { text, author: auth.currentUser.displayName || 'Musicien DZ', role:'Membre DZ', uid:auth.currentUser.uid, likedBy:[], createdAt:serverTimestamp() }); };
+    window.dzToggleLike = async (id, liked) => { if (auth.currentUser) await updateDoc(doc(db, 'community_posts', id), { likedBy: liked ? arrayRemove(auth.currentUser.uid) : arrayUnion(auth.currentUser.uid) }); };
+    window.dzDeletePost = async id => deleteDoc(doc(db, 'community_posts', id));
+    window.dzPublishSong = async s => { if (auth.currentUser) await addDoc(collection(db, 'songs'), { ...s, author: auth.currentUser.displayName || 'Musicien DZ', uid:auth.currentUser.uid, createdAt:serverTimestamp() }); };
+    window.dzDeleteSong = async id => deleteDoc(doc(db, 'songs', id));
+
+    onAuthStateChanged(auth, async user => {
+      if (unsubPosts) { unsubPosts(); unsubPosts = null; }
+      if (unsubSongs) { unsubSongs(); unsubSongs = null; }
+      if (!user) { $('login-gate').classList.remove('hidden'); window.dzGateText(); return; }
+      $('login-gate').classList.add('hidden');
+      let d = {};
+      try { const snap = await getDoc(doc(db, 'users', user.uid)); if (snap.exists()) d = snap.data(); } catch(e){}
+      window.dzApplyData({ name: user.displayName || d.name || 'Musicien DZ', completedCourses: d.completedCourses || [], xp: typeof d.xp === 'number' ? d.xp : 120, songs: d.songs || [], culture: d.culture || [] }, user);
+      unsubPosts = onSnapshot(query(collection(db, 'community_posts'), orderBy('createdAt', 'desc'), limit(50)), s => window.dzSetPosts(s.docs.map(x => ({ id:x.id, ...x.data() }))));
+      unsubSongs = onSnapshot(query(collection(db, 'songs'), orderBy('createdAt', 'desc'), limit(100)), s => window.dzSetSongs(s.docs.map(x => ({ id:x.id, ...x.data() }))));
+    });
   </script>
 </body>
 </html>

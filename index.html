@@ -884,7 +884,7 @@
       setAppLanguage(currentLang);
     };
     window.dzSetPosts = list => { communityPosts = list; if (currentSection === 'community') renderCommunity(); };
-    window.dzSetSongs = list => { userSongsList = list.concat(legacySongs.filter(o => !list.some(n => n.title === o.title && n.chords === o.chords))); if (currentSection === 'songs') renderSongsLibrary(); };
+    window.dzSetSongs = list => { userSongsList = list.concat(legacySongs.filter(o => !list.some(n => n.title === o.title && n.chords === o.chords))); if (currentSection === 'songs') refreshSongsResults(); };
 
     // =========================================================================
     // 3. MOTEUR AUDIO WEB AUDIO API + 72 ACCORDS
@@ -2865,16 +2865,153 @@
     // =========================================================================
     // 8. CHANSONS & CULTURE
     // =========================================================================
-    let songsSearchQuery = '';
-    function filterUserSongs(val) { songsSearchQuery = val; renderSongsLibrary(); const inp = document.querySelector('#sec-songs input[oninput^="filterUserSongs"]'); if (inp) { inp.focus(); inp.setSelectionRange(val.length, val.length); } }
+    // ---- Recherche globale (titre, artiste, auteur, genre, paroles, accords) sans accents, multi-mots ----
+    let songsSearchQuery = '', songsGenreFilter = '', songsSort = 'recent', songsMineOnly = false;
+    const SRCH_MARKS = /[\u0300-\u036f\u064B-\u065F\u0670]/g;
+    const srchNorm = str => String(str || '').normalize('NFD').replace(SRCH_MARKS, '').toLowerCase();
+    const srchTerms = q => srchNorm(q).split(/\s+/).filter(Boolean);
+    function srchMap(text) {
+      const src = String(text || ''); let norm = ''; const map = [];
+      for (let i = 0; i < src.length; i++) {
+        const ch = src[i].normalize('NFD').replace(SRCH_MARKS, '').toLowerCase();
+        for (let k = 0; k < ch.length; k++) { norm += ch[k]; map.push(i); }
+      }
+      return { norm, map };
+    }
+    function srchHL(text, terms) {
+      const src = String(text == null ? '' : text);
+      if (!terms.length) return escHtml(src);
+      const { norm, map } = srchMap(src), ranges = [];
+      terms.forEach(tm => { let p = 0; while ((p = norm.indexOf(tm, p)) !== -1) { ranges.push([map[p], map[p + tm.length - 1] + 1]); p += tm.length; } });
+      if (!ranges.length) return escHtml(src);
+      ranges.sort((a, b) => a[0] - b[0]);
+      const merged = [];
+      ranges.forEach(r => { const l = merged[merged.length - 1]; if (l && r[0] <= l[1]) l[1] = Math.max(l[1], r[1]); else merged.push(r.slice()); });
+      let out = '', pos = 0;
+      merged.forEach(([a, b]) => { out += escHtml(src.slice(pos, a)) + '<mark class="bg-yellow-300/70 dark:bg-yellow-400/40 text-inherit rounded px-0.5">' + escHtml(src.slice(a, b)) + '</mark>'; pos = b; });
+      return out + escHtml(src.slice(pos));
+    }
+    function srchMatch(fields, terms, weights) {
+      if (!terms.length) return { ok: true, score: 0, hit: [] };
+      const norms = {}; Object.keys(fields).forEach(k => norms[k] = srchNorm(fields[k]));
+      let score = 0; const hit = new Set();
+      for (const tm of terms) {
+        let found = false;
+        for (const k in norms) if (norms[k].includes(tm)) { found = true; hit.add(k); score += weights[k] || 1; }
+        if (!found) return { ok: false };
+      }
+      return { ok: true, score, hit: [...hit] };
+    }
+    const SRCH_LBL = {
+      title: { fr:'Titre', en:'Title', ar:'العنوان' }, artist: { fr:'Artiste', en:'Artist', ar:'الفنان' }, author: { fr:'Auteur', en:'Author', ar:'الناشر' },
+      genre: { fr:'Genre', en:'Genre', ar:'النوع' }, lyrics: { fr:'Paroles', en:'Lyrics', ar:'الكلمات' }, chords: { fr:'Accords', en:'Chords', ar:'الكوردات' },
+      name: { fr:'Nom', en:'Name', ar:'الاسم' }, region: { fr:'Région / École', en:'Region / School', ar:'المنطقة / المدرسة' }, info: { fr:'Biographie', en:'Biography', ar:'السيرة' }
+    };
+    const SRCH_TXT = {
+      ph: { fr:'Rechercher dans tout : titre, artiste, auteur, paroles, accords, culture…', en:'Search everything: title, artist, author, lyrics, chords, culture…', ar:'ابحث في كل شيء: العنوان، الفنان، الناشر، الكلمات، الكوردات، الثقافة…' },
+      all: { fr:'Tous', en:'All', ar:'الكل' }, mine: { fr:'Mes chansons', en:'My songs', ar:'أغانيي' },
+      sortRecent: { fr:'Plus récentes', en:'Most recent', ar:'الأحدث' }, sortTitle: { fr:'Titre A→Z', en:'Title A→Z', ar:'العنوان أ→ي' }, sortArtist: { fr:'Artiste A→Z', en:'Artist A→Z', ar:'الفنان أ→ي' },
+      found: { fr:'Trouvé dans', en:'Found in', ar:'وُجد في' }, none: { fr:'Aucun résultat pour', en:'No result for', ar:'لا نتيجة لـ' },
+      noneHint: { fr:'Essaie un seul mot, un autre mot de la chanson ou retire les filtres.', en:'Try a single word, another word from the song or clear the filters.', ar:'جرّب كلمة واحدة أو كلمة أخرى من الأغنية أو ألغِ المرشحات.' },
+      songs: { fr:'chansons', en:'songs', ar:'أغنية' }, sheets: { fr:'fiches culture', en:'culture sheets', ar:'بطاقات ثقافية' }, lines: { fr:'lignes', en:'lines', ar:'أسطر' }
+    };
+    function onSongsSearch(val) { songsSearchQuery = val; const x = document.getElementById('songs-search-clear'); if (x) x.classList.toggle('hidden', !val); refreshSongsResults(); }
+    function clearSongsSearch() { songsSearchQuery = ''; const i = document.getElementById('songs-search-in'); if (i) { i.value = ''; i.focus(); } onSongsSearch(''); }
+    function setSongsGenre(g) { songsGenreFilter = songsGenreFilter === g ? '' : g; refreshSongsResults(); }
+    function setSongsSort(v) { songsSort = v; refreshSongsResults(); }
+    function toggleSongsMine() { songsMineOnly = !songsMineOnly; refreshSongsResults(); }
+    function refreshSongsResults() {
+      if (!document.getElementById('songs-results')) { if (currentSection === 'songs') renderSongsLibrary(); return; }
+      renderSongsFilters(); renderSongsResults(); renderCultureResults(); renderSearchSummary();
+    }
+    let lastSongsShown = 0, lastCultureShown = 0;
+    function renderSearchSummary() {
+      const el = document.getElementById('songs-summary'); if (!el) return;
+      el.textContent = `${lastSongsShown} ${GT(SRCH_TXT.songs)} • ${lastCultureShown} ${GT(SRCH_TXT.sheets)}`;
+    }
+    function renderSongsFilters() {
+      const box = document.getElementById('songs-filters'); if (!box) return;
+      const counts = {};
+      userSongsList.forEach(s => { const g = (s.genre || s.style || '').trim(); if (g) { const k = srchNorm(g); counts[k] = counts[k] || { label: g, n: 0 }; counts[k].n++; } });
+      const chips = Object.entries(counts).sort((a, b) => b[1].n - a[1].n).slice(0, 12);
+      box.innerHTML = chips.map(([k, o]) => `<button onclick="setSongsGenre('${k.replace(/'/g, '')}')" class="px-3 py-1 rounded-full text-[11px] font-bold transition ${songsGenreFilter === k ? 'bg-emerald-500 text-slate-950' : 'bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/20'}">${escHtml(o.label)} <span class="opacity-60">${o.n}</span></button>`).join('');
+      const mine = document.getElementById('songs-mine-btn');
+      if (mine) mine.className = `px-3 py-1.5 rounded-xl text-[11px] font-extrabold transition ${songsMineOnly ? 'bg-cyan-500 text-slate-950' : 'bg-slate-100 dark:bg-slate-800'}`;
+    }
+    function renderSongsResults() {
+      const box = document.getElementById('songs-results'); if (!box) return;
+      const terms = srchTerms(songsSearchQuery), W = { title: 5, artist: 4, author: 3, genre: 2, lyrics: 1, chords: 1 };
+      let items = userSongsList.map((s, i) => ({ s, _idx: i })).filter(({ s }) => {
+        if (songsMineOnly && s.uid && s.uid !== window.dzUid) return false;
+        if (songsGenreFilter && srchNorm(s.genre || s.style || '') !== songsGenreFilter) return false;
+        return true;
+      }).map(o => {
+        const s = o.s, m = srchMatch({ title: s.title, artist: s.artist, author: s.author, genre: s.genre || s.style, lyrics: s.desc || s.lyrics, chords: s.chords }, terms, W);
+        return { ...o, m };
+      }).filter(o => o.m.ok);
+      if (terms.length && songsSort === 'recent') items.sort((a, b) => b.m.score - a.m.score);
+      else if (songsSort === 'title') items.sort((a, b) => srchNorm(a.s.title).localeCompare(srchNorm(b.s.title)));
+      else if (songsSort === 'artist') items.sort((a, b) => srchNorm(a.s.artist).localeCompare(srchNorm(b.s.artist)));
+      lastSongsShown = items.length;
+      const filtered = terms.length || songsGenreFilter || songsMineOnly;
+      const head = `<h3 class="font-display text-xl font-extrabold">${t('songsListTitle')} (${items.length}${filtered ? ' / ' + userSongsList.length : ''})</h3>`;
+      if (!items.length) {
+        box.innerHTML = head + (userSongsList.length && filtered
+          ? `<div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-1"><p class="text-sm font-bold">${GT(SRCH_TXT.none)} « ${escHtml(songsSearchQuery)} »</p><p class="text-xs text-slate-400">${GT(SRCH_TXT.noneHint)}</p></div>`
+          : `<div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center text-xs text-slate-400">${t('songsEmpty')}</div>`);
+        return;
+      }
+      box.innerHTML = head + `<div class="space-y-3">${items.map(({ s, _idx, m }) => {
+        const lyr = s.desc || s.lyrics || '', lyrHit = terms.length && m.hit.includes('lyrics');
+        const firstLine = (lyr.split('\n').find(l => l.trim()) || '').slice(0, 70);
+        const nLines = lyr.split('\n').filter(l => l.trim()).length;
+        const hitBadges = terms.length ? `<div class="flex flex-wrap items-center gap-1.5 text-[10px]"><span class="text-slate-400">${GT(SRCH_TXT.found)} :</span>${m.hit.map(k => `<span class="px-2 py-0.5 rounded-full bg-yellow-400/20 text-yellow-600 dark:text-yellow-300 font-bold">${GT(SRCH_LBL[k])}</span>`).join('')}</div>` : '';
+        return `
+        <div class="rgb-border-card p-4 rounded-2xl bg-white dark:bg-slate-900 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0"><span class="text-[10px] font-extrabold text-cyan-500 uppercase">${srchHL(s.genre || s.style || 'DZ', terms)}</span><h4 class="font-display font-extrabold text-base">${srchHL(s.title, terms)}</h4><p class="text-[11px] text-slate-400">${srchHL(s.artist || '', terms)}${s.author ? ' • @' + srchHL(s.author, terms) : ''}</p></div>
+            <div class="flex gap-2 shrink-0">
+              ${(!s.uid || s.uid === window.dzUid) ? `<button onclick="deleteUserSong(${_idx})" class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 text-rose-500 text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}
+              <button onclick="playChordProgressionText('${escHtml(s.chords).replace(/'/g, '')}')" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-500 text-[11px] font-extrabold hover:bg-emerald-500 hover:text-slate-950 transition"><i class="fa-solid fa-play me-1"></i> ${t('listenChordsBtn')}</button>
+            </div>
+          </div>
+          ${hitBadges}
+          <div class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-950 font-mono text-xs text-cyan-500" dir="ltr">${srchHL(s.chords || '', terms)}</div>
+          ${lyr ? `<details ${lyrHit ? 'open' : ''} class="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+            <summary class="cursor-pointer px-3 py-2 text-[11px] font-extrabold flex items-center gap-2"><i class="fa-solid fa-align-left text-slate-400"></i>${GT(SRCH_LBL.lyrics)} (${nLines} ${GT(SRCH_TXT.lines)})<span class="truncate font-normal text-slate-400">${escHtml(firstLine)}</span></summary>
+            <pre class="px-3 pb-3 text-xs whitespace-pre-wrap font-mono">${srchHL(lyr, terms)}</pre></details>` : ''}
+        </div>`;
+      }).join('')}</div>`;
+    }
+    function renderCultureResults() {
+      const box = document.getElementById('culture-results'); if (!box) return;
+      const terms = srchTerms(songsSearchQuery), W = { name: 5, region: 3, info: 1 };
+      const items = userCultureList.map((c, i) => ({ c, _idx: i, m: srchMatch({ name: c.name, region: c.region || c.genre, info: c.info || c.bio }, terms, W) })).filter(o => o.m.ok);
+      if (terms.length) items.sort((a, b) => b.m.score - a.m.score);
+      lastCultureShown = items.length;
+      const head = `<h3 class="font-display text-lg font-extrabold">${t('cultureListTitle')} (${items.length}${terms.length ? ' / ' + userCultureList.length : ''})</h3>`;
+      if (!items.length) {
+        box.innerHTML = head + (userCultureList.length && terms.length
+          ? `<div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center text-xs text-slate-400">${GT(SRCH_TXT.none)} « ${escHtml(songsSearchQuery)} »</div>`
+          : `<div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center text-xs text-slate-400">${t('cultureEmpty')}</div>`);
+        return;
+      }
+      box.innerHTML = head + `<div class="grid sm:grid-cols-2 gap-3">${items.map(({ c, _idx, m }) => `
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
+          <div class="flex items-start justify-between gap-2"><span class="text-[10px] font-extrabold text-amber-500 uppercase">${srchHL(c.region || c.genre || '', terms)}</span><button onclick="deleteUserCulture(${_idx})" class="px-2 py-1 rounded-lg bg-rose-500/15 text-rose-500 text-[10px]"><i class="fa-solid fa-trash"></i></button></div>
+          <h4 class="font-bold text-sm">${srchHL(c.name, terms)}</h4>
+          <p class="text-xs text-slate-500">${srchHL(c.info || c.bio || '', terms)}</p>
+          ${terms.length ? `<div class="flex flex-wrap gap-1.5 pt-1">${m.hit.map(k => `<span class="px-2 py-0.5 rounded-full bg-yellow-400/20 text-yellow-600 dark:text-yellow-300 text-[10px] font-bold">${GT(SRCH_LBL[k])}</span>`).join('')}</div>` : ''}
+        </div>`).join('')}</div>`;
+    }
     async function deleteUserSong(idx) {
       const sg = userSongsList[idx]; if (!sg) return;
       try {
         if (sg.id && window.dzDeleteSong) { await window.dzDeleteSong(sg.id); showToast('Chanson supprimée.'); }
-        else { legacySongs = legacySongs.filter(x => !(x.title === sg.title && x.chords === sg.chords)); userSongsList.splice(idx, 1); saveUserState(); renderSongsLibrary(); showToast('Chanson supprimée.'); }
+        else { legacySongs = legacySongs.filter(x => !(x.title === sg.title && x.chords === sg.chords)); userSongsList.splice(idx, 1); saveUserState(); refreshSongsResults(); showToast('Chanson supprimée.'); }
       } catch (e) { showToast('Suppression impossible.'); }
     }
-    function deleteUserCulture(idx) { userCultureList.splice(idx, 1); saveUserState(); renderSongsLibrary(); }
+    function deleteUserCulture(idx) { userCultureList.splice(idx, 1); saveUserState(); refreshSongsResults(); }
     function normalizeChordToken(tok) {
       const c = String(tok || '').trim();
       const map = [['Sol#','G#'],['Do#','C#'],['Ré#','D#'],['Re#','D#'],['Fa#','F#'],['La#','A#'],['Sol','G'],['Do','C'],['Ré','D'],['Re','D'],['Mi','E'],['Fa','F'],['La','A'],['Si','B']];
@@ -2899,7 +3036,8 @@
       if (!title) return showToast('Entrez le titre de la chanson.');
       const entry = { title, artist, genre, chords, desc, author: userState.name || 'Musicien DZ' };
       if (window.dzAddSong) window.dzAddSong(entry);
-      else { userSongsList.unshift(entry); renderSongsLibrary(); }
+      else { userSongsList.unshift(entry); refreshSongsResults(); }
+      ['song-title-in','song-artist-in','song-genre-in','song-chords-in','song-desc-in'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
       userState.xp += 30; updateDashboardStats(); showToast('Chanson publiée ! +30 XP');
     }
     function submitUserCulture() {
@@ -2908,15 +3046,32 @@
       const info = document.getElementById('cult-info-in')?.value.trim() || '';
       if (!name) return showToast('Entrez le nom de l’artiste ou du patrimoine.');
       userCultureList.unshift({ name, region, info, date: new Date().toLocaleDateString() });
-      userState.xp += 25; updateDashboardStats(); saveUserState(); renderSongsLibrary(); showToast('Fiche culturelle ajoutée ! +25 XP');
+      userState.xp += 25; updateDashboardStats(); saveUserState(); ['cult-name-in','cult-region-in','cult-info-in'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; }); refreshSongsResults(); showToast('Fiche culturelle ajoutée ! +25 XP');
     }
     function renderSongsLibrary() {
       const sec = document.getElementById('sec-songs');
       if (!sec) return;
-      const q = songsSearchQuery.trim().toLowerCase();
-      const list = userSongsList.map((s, i) => ({ ...s, _idx: i })).filter(s => !q || (s.title || '').toLowerCase().includes(q) || (s.artist || '').toLowerCase().includes(q));
       sec.innerHTML = `
-        <div class="grid lg:grid-cols-12 gap-6">
+        <div class="rgb-border-card p-4 sm:p-5 rounded-3xl bg-white dark:bg-slate-900 space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="relative flex-1 min-w-[220px]">
+              <i class="fa-solid fa-magnifying-glass absolute start-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+              <input id="songs-search-in" type="text" value="${escHtml(songsSearchQuery)}" oninput="onSongsSearch(this.value)" placeholder="${escHtml(GT(SRCH_TXT.ph))}" autocomplete="off" class="w-full ps-9 pe-9 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500"/>
+              <button id="songs-search-clear" onclick="clearSongsSearch()" class="${songsSearchQuery ? '' : 'hidden'} absolute end-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-rose-500"><i class="fa-solid fa-circle-xmark"></i></button>
+            </div>
+            <select onchange="setSongsSort(this.value)" class="px-3 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold focus:outline-none">
+              <option value="recent" ${songsSort === 'recent' ? 'selected' : ''}>${GT(SRCH_TXT.sortRecent)}</option>
+              <option value="title" ${songsSort === 'title' ? 'selected' : ''}>${GT(SRCH_TXT.sortTitle)}</option>
+              <option value="artist" ${songsSort === 'artist' ? 'selected' : ''}>${GT(SRCH_TXT.sortArtist)}</option>
+            </select>
+            <button id="songs-mine-btn" onclick="toggleSongsMine()" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-slate-100 dark:bg-slate-800">${GT(SRCH_TXT.mine)}</button>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="songs-filters" class="flex flex-wrap gap-1.5"></div>
+            <span id="songs-summary" class="text-[11px] font-bold text-slate-400"></span>
+          </div>
+        </div>
+        <div class="grid lg:grid-cols-12 gap-6 pt-6">
           <div class="lg:col-span-5 rgb-border-card p-6 rounded-3xl bg-white dark:bg-slate-900 space-y-3 h-fit">
             <span class="text-xs font-extrabold text-emerald-500 uppercase">${t('songsAddBadge')}</span>
             <h3 class="font-display text-xl font-extrabold">${t('songsAddTitle')}</h3>
@@ -2926,30 +3081,12 @@
               <input id="song-genre-in" type="text" placeholder="Genre (Chaâbi, Raï...)" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs focus:outline-none"/>
             </div>
             <input id="song-chords-in" type="text" dir="ltr" placeholder="Accords (ex: Am - G - F - E7)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-mono focus:outline-none"/>
-            <textarea id="song-desc-in" rows="2" placeholder="Notes / paroles / rythme..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs focus:outline-none"></textarea>
+            <textarea id="song-desc-in" rows="3" placeholder="Paroles / notes / rythme..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs focus:outline-none"></textarea>
             <button onclick="submitUserSong()" class="rgb-glow-btn w-full py-2.5 rounded-xl text-slate-950 text-xs font-extrabold">${t('songsPubBtn')}</button>
           </div>
-          <div class="lg:col-span-7 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="font-display text-xl font-extrabold">${t('songsListTitle')} (${list.length})</h3>
-              <input type="text" value="${escHtml(songsSearchQuery)}" oninput="filterUserSongs(this.value)" placeholder="${t('searchSongPh')}" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs focus:outline-none"/>
-            </div>
-            ${!list.length ? `<div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center text-xs text-slate-400">${t('songsEmpty')}</div>`
-              : `<div class="space-y-3">${list.map(s => `
-                <div class="rgb-border-card p-4 rounded-2xl bg-white dark:bg-slate-900 space-y-2">
-                  <div class="flex items-start justify-between gap-2">
-                    <div><span class="text-[10px] font-extrabold text-cyan-500 uppercase">${escHtml(s.genre || 'DZ')}</span><h4 class="font-display font-extrabold text-base">${escHtml(s.title)}</h4><p class="text-[11px] text-slate-400">${escHtml(s.artist || '')}${s.author ? ' • @' + escHtml(s.author) : ''}</p></div>
-                    <div class="flex gap-2">
-                    ${(!s.uid || s.uid === window.dzUid) ? `<button onclick="deleteUserSong(${s._idx})" class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 text-rose-500 text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}
-                    <button onclick="playChordProgressionText('${escHtml(s.chords).replace(/'/g,'')}')" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-500 text-[11px] font-extrabold hover:bg-emerald-500 hover:text-slate-950 transition"><i class="fa-solid fa-play me-1"></i> ${t('listenChordsBtn')}</button>
-                    </div>
-                  </div>
-                  <div class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-950 font-mono text-xs text-cyan-500" dir="ltr">${escHtml(s.chords)}</div>
-                  ${s.desc ? `<pre class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 text-xs whitespace-pre-wrap font-mono">${escHtml(s.desc)}</pre>` : ''}
-                </div>`).join('')}</div>`}
-          </div>
+          <div id="songs-results" class="lg:col-span-7 space-y-4"></div>
         </div>
-        <div class="grid lg:grid-cols-12 gap-6 pt-4 border-t border-slate-200 dark:border-slate-800">
+        <div class="grid lg:grid-cols-12 gap-6 pt-6 mt-6 border-t border-slate-200 dark:border-slate-800">
           <div class="lg:col-span-5 rgb-border-card p-6 rounded-3xl bg-white dark:bg-slate-900 space-y-3 h-fit">
             <h3 class="font-display text-lg font-extrabold">${t('cultureAddTitle')}</h3>
             <input id="cult-name-in" type="text" placeholder="Nom (ex: El Hadj M'Hamed El Anka)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs"/>
@@ -2957,12 +3094,9 @@
             <textarea id="cult-info-in" rows="2" placeholder="Biographie, histoire, instruments..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs"></textarea>
             <button onclick="submitUserCulture()" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">${t('culturePubBtn')}</button>
           </div>
-          <div class="lg:col-span-7 space-y-3">
-            <h3 class="font-display text-lg font-extrabold">${t('cultureListTitle')} (${userCultureList.length})</h3>
-            ${!userCultureList.length ? `<div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center text-xs text-slate-400">${t('cultureEmpty')}</div>`
-              : `<div class="grid sm:grid-cols-2 gap-3">${userCultureList.map((c, i) => `<div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1"><div class="flex items-start justify-between gap-2"><span class="text-[10px] font-extrabold text-amber-500 uppercase">${escHtml(c.region || c.genre || '')}</span><button onclick="deleteUserCulture(${i})" class="px-2 py-1 rounded-lg bg-rose-500/15 text-rose-500 text-[10px]"><i class="fa-solid fa-trash"></i></button></div><h4 class="font-bold text-sm">${escHtml(c.name)}</h4><p class="text-xs text-slate-500">${escHtml(c.info || c.bio || '')}</p></div>`).join('')}</div>`}
-          </div>
+          <div id="culture-results" class="lg:col-span-7 space-y-3"></div>
         </div>`;
+      refreshSongsResults();
     }
 
     // =========================================================================

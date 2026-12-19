@@ -1927,10 +1927,6 @@
     // =========================================================================
     // 6. ACADÉMIE (28 COURS, 28 PHOTOS UNIQUES, 3 LANGUES, ZÉRO AUDIO)
     // =========================================================================
-    const COURSE_DEMO_NOTES = {'cest-quoi-la-musique':['C4','E4','G4','C5','G4','E4','C4'],'differents-types-musique':['A4','C5','D5','D#5','E5','G5','A5'],'familles-instruments':['G3','D4','A4','E5'],'ton-et-demi-ton':['C4','D4','E4','F4','G4','A4','B4','C5'],'rythme-tempo-mesures':['C4','G4','E4','G4','C5','G4'],'solfege-complet':['C4','D4','E4','F4','G4','A4','B4','C5'],'intervalles-complets':['C4','E4','C4','F4','C4','G4','C4','C5'],'harmonie-accords':['C4','E4','G4','B4'],'cercle-des-quintes':['C4','G4','D5','A4','E4','B4'],'progressions-accords-composition':['A4','G4','F4','E4'],'guide-complet-piano':['C4','G4','E5','G4','C4'],'guide-complet-guitare':['E2','A2','D3','G3','B3','E4'],'improvisation-solos':['A4','C5','D5','D#5','E5','G5','A5'],'oreille-musicale-chant':['C4','E4','G4','A4','G4','E4','C4'],'mixage-mao-home-studio':['C4','G4','C5','E5'],'percussions-algeriennes':['C3','G3','G3','C3','G3'],'chaabi-mandole':['D4','A3','D3','G2','C2'],'musique-andalouse-dz':['C4','D4','E4','F4','G4','A4','B4','C5'],'musique-kabyle-rai':['D4','D#4','F4','G4','A4','A#4','C5','D5'],'maqamat-quarts':['D4','E4','F4','G4','A4','B4','C5','D5']};
-    function playDemoMidis(id) {
-      (COURSE_DEMO_NOTES[id] || ['C4','E4','G4','C5','G4','E4','C4']).forEach((n, i) => playNoteName(n, 'piano', 0.45, i * 0.25));
-    }
     const ACADEMY_COURSES = [
       {
         id:'cest-quoi-la-musique', cat:'INT', level:{fr:'Fondations • Niveau 1',en:'Foundations • Level 1',ar:'الأساسيات • المستوى 1'}, icon:'fa-wave-square',
@@ -2759,12 +2755,9 @@
                 <h3 class="font-display font-extrabold text-lg leading-snug">${title}</h3>
                 <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${summary}</p>
               </div>
-              <div class="flex gap-2">
-                <button onclick="openCourseLesson('${c.id}')" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition flex items-center justify-center gap-2">
-                  <i class="fa-solid fa-book-open"></i> ${t('openLesson')}
-                </button>
-                <button onclick="playDemoMidis('${c.id}')" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-500 hover:text-slate-950 text-xs font-bold transition"><i class="fa-solid fa-volume-high"></i></button>
-              </div>
+              <button onclick="openCourseLesson('${c.id}')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-book-open"></i> ${t('openLesson')}
+              </button>
             </div>
           </div>`;
       }).join('');
@@ -2787,7 +2780,6 @@
           <img src="${c.photo}" alt="${title}" class="w-full h-full object-cover" onerror="this.style.display='none'" />
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/55 to-black/25"></div>
           <div class="absolute top-4 end-4 z-20 flex items-center gap-2">
-            <button onclick="playDemoMidis('${c.id}')" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold shadow-lg transition flex items-center gap-2"><i class="fa-solid fa-volume-high"></i> ${({fr:"Écouter l'exemple",en:'Listen to Example',ar:'استمع للمثال'})[currentLang] || "Écouter l'exemple"}</button>
             <button onclick="completeCourse('${c.id}')" class="px-4 py-2 rounded-xl ${done ? 'bg-emerald-500 text-slate-950' : 'bg-white text-slate-950 hover:bg-emerald-300'} text-xs font-extrabold shadow-lg transition flex items-center gap-1.5">
               <i class="fa-solid fa-circle-check"></i> ${done ? t('validatedBadge') : t('validateXp')}
             </button>

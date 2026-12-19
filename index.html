@@ -2914,8 +2914,95 @@
           { t:"Amal Hayati (أمل حياتي)", a:"Oum Kalthoum", y:1965 } ] }
     ];
     const NOUBAS_DZ = [
-      { n:"Dhîl" }, { n:"M’djenba" }, { n:"H’sine" }, { n:"Raml el-Maya" }, { n:"Raml" }, { n:"Ghrib" },
-      { n:"Zidân" }, { n:"Rasd" }, { n:"Mazmûm" }, { n:"Rasd ed-Dhîl" }, { n:"Maya" }, { n:"Sika", maq:"sikah" }
+      {
+        n: "Dhîl", ar: "الذيل", family: "Moual", west: "Mode de Do / Ré (ouvert)",
+        mood: "Majestueux, solennel et équilibré",
+        desc: "Nouba d’ouverture par excellence, historiquement associée à la quiétude et à la maîtrise modale. Elle dérive du mode fondamental Moual.",
+        schools: "Sanaâ • Gharnati • Malouf"
+      },
+      {
+        n: "M’djenba", ar: "المجنبة", family: "Zidân", west: "Proche du mode mineur / phrygien",
+        mood: "Intime, profond et délicat",
+        desc: "Son nom vient du vocabulaire du luth (mujannab, la corde voisine/décalée). Dérivée du mode Zidân, elle est réputée pour la finesse de ses ornements vocaux.",
+        schools: "Sanaâ • Gharnati • Malouf"
+      },
+      {
+        n: "H’sine", ar: "الحسين", family: "‘Irâq", west: "Mode de Ré / Mi (proche Dorien)",
+        mood: "Chaleureux, élégant et émouvant",
+        desc: "Construite sur le tab‘ H’sine (dérivé de ‘Irâq Matlûq), elle figure parmi les noubas les plus riches en pièces vocales et instrumentales, notamment dans le Gharnati.",
+        schools: "Sanaâ • Gharnati • Malouf"
+      },
+      {
+        n: "Raml el-Maya", ar: "رمل الماية", family: "Fondamental", west: "Éolien / Dorien",
+        mood: "Lumineux, noble et très populaire",
+        desc: "Considérée comme la nouba la plus jouée et la plus appréciée du répertoire algérien. Elle possède son propre istikhbār et a inspiré de nombreux enregistrements sur 78 tours.",
+        schools: "Sanaâ • Gharnati • Malouf"
+      },
+      {
+        n: "Raml", ar: "رمل العشية", family: "Zidân", west: "Proche phrygien dominant",
+        mood: "Nostalgique, rêveur et du soir",
+        desc: "Souvent appelée Raml el-‘Achiyya (le sable du soir), elle dérive du mode Zidân et évoque traditionnellement la lumière déclinante de la fin d’après-midi.",
+        schools: "Sanaâ • Gharnati • Malouf"
+      },
+      {
+        n: "Ghrib", ar: "الغريب", family: "‘Irâq", west: "Dorien",
+        mood: "Mélancolique, étrange et contemplatif",
+        desc: "Son nom signifie « l’étranger ». Dérivée de ‘Irâq, elle conserve une touche particulière : c’est l’une des rares noubas à avoir préservé sa tūšiyyet al-inṣirāfāt et sa tūšiyyet al-kamāl.",
+        schools: "Sanaâ • Gharnati • Malouf"
+      },
+      {
+        n: "Zidân", ar: "زيدان", family: "Fondamental", west: "Phrygien dominant (type Hijaz)",
+        mood: "Intense, dramatique et passionné",
+        desc: "Mode fondamental très expressif grâce à sa seconde augmentée. Il partage une grande parenté avec le maqâm Hijaz et nourrit largement le chaâbi et le hawzi.",
+        maq: "hijaz",
+        schools: "Sanaâ • Gharnati • Malouf"
+      },
+      {
+        n: "Rasd", ar: "الرصد", family: "Raml el-Maya", west: "Proche majeur / Rast",
+        mood: "Stable, ample et souverain",
+        desc: "Dérivée de Raml el-Maya, cette nouba est appréciée pour sa clarté mélodique et ses cadences amples.",
+        maq: "rast",
+        schools: "Sanaâ • Gharnati • Malouf"
+      },
+      {
+        n: "Mazmûm", ar: "المزموم", family: "Fondamental", west: "Ionien (Gamme majeure)",
+        mood: "Clair, joyeux et serein",
+        desc: "Mode fondamental équivalent à la gamme majeure occidentale. Il dégage une atmosphère lumineuse, franche et festive, idéale pour les pièces enlevées.",
+        maq: "ajam",
+        schools: "Sanaâ • Gharnati • Malouf"
+      },
+      {
+        n: "Rasd ed-Dhîl", ar: "رصد الذيل", family: "Moual", west: "Proche majeur / mixolydien",
+        mood: "Majestueux, profond et apaisé",
+        desc: "Mode dérivé du Moual, véritable pont mélodique entre Rasd et Dhîl. Très présent dans le patrimoine classique de la Sanaâ et du Malouf.",
+        schools: "Sanaâ • Gharnati • Malouf"
+      },
+      {
+        n: "Maya", ar: "الماية", family: "Moual", west: "Proche majeur / mixte",
+        mood: "Raffiné, fluide et très chantant",
+        desc: "L’une des quatre noubas les plus jouées après Raml el-Maya. Son équilibre mélodique se prête aussi bien aux lents solennels qu’aux khlâs dansants.",
+        schools: "Sanaâ • Gharnati • Malouf"
+      },
+      {
+        n: "Sika", ar: "السيكاه", family: "Fondamental", west: "Phrygien (tonique au quart de ton)",
+        mood: "Flottant, aérien et subtil",
+        desc: "Mode fondamental reposant sur Mi½♭ (quart de ton). Très présent dans la musique andalouse algérienne et dans le répertoire oriental.",
+        maq: "sikah",
+        schools: "Sanaâ • Gharnati • Malouf"
+      }
+    ];
+    const NOUBA_SCHOOLS = [
+      { name: "Sanaâ (الصنعة)", city: "Alger", ref: "Tradition de Cordoue", color: "emerald", desc: "Signifie « métier » ou « maîtrise musicale ». Style raffiné, équilibré et très structuré, qui a fortement nourri le Chaâbi algérois." },
+      { name: "Gharnati (الغرناطي)", city: "Tlemcen", ref: "Tradition de Grenade", color: "amber", desc: "Répertoire réputé pour sa richesse rythmique et mélodique, avec de nombreux préludes (mšālyā, kūrsi) et un lien étroit avec le Hawzi." },
+      { name: "Malouf (المالوف)", city: "Constantine", ref: "Tradition de Séville", color: "cyan", desc: "Signifie « fidèle à la tradition ». Caractérisé par un ordre propre des mouvements (le darj y suit souvent le m’cedder) et une grande expressivité vocale." }
+    ];
+    const NOUBA_MOVEMENTS = [
+      { step: "Préludes", name: "Dāyrā / Mšālyā / Tūšiyya", tempo: "Libre → Modéré", desc: "Ouvertures vocales et instrumentales pour exposer le tab‘ (mode) et accorder l’orchestre." },
+      { step: "1", name: "M’çaddar (المصدر)", tempo: "Très lent (16/4 ou 16/8)", desc: "« Installation » : pièce maîtresse, lente, solennelle et majestueuse de la nouba." },
+      { step: "2", name: "Btayhi (البطايحي)", tempo: "Lent (4/4 ou 6/8)", desc: "« Allongé » : deuxième mouvement vocal et instrumental, ample et expressif." },
+      { step: "3", name: "Derj (الدرج)", tempo: "Modéré (3/4 ou 6/8)", desc: "« Étape » : rythme plus allant qui prépare l’accélération de la seconde partie." },
+      { step: "4", name: "Insirâf (الانصراف)", tempo: "Rapide (6/8)", desc: "« Sortie » : mouvement vif et entraînant, souvent précédé d’un interlude instrumental." },
+      { step: "5", name: "Khlâs (الخلاص)", tempo: "Très rapide (6/8)", desc: "« Final » : clôture alerte, brillante et dansante de la nouba, parfois suivie d’une Qadriyya." }
     ];
     const MAQ_T = {
       search: { fr:"Rechercher : maqâm, chanson, artiste, mode, caractère…", en:"Search: maqam, song, artist, mode, mood…", ar:"ابحث: مقام، أغنية، فنان، طابع…" },
@@ -3080,12 +3167,70 @@
           <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3"><h4 class="font-display font-extrabold text-sm"><i class="fa-solid fa-headphones text-emerald-500 me-1.5"></i>${GT(MAQ_T.ear)}</h4><div id="maq-ear" class="space-y-3"></div></div>
         </div>
         <div id="maq-grid" class="grid md:grid-cols-2 gap-5"></div>
-        <div class="p-6 rounded-3xl bg-gradient-to-br from-emerald-500/10 to-amber-500/10 border border-emerald-500/20 space-y-3">
-          <h4 class="font-display font-extrabold text-lg"><i class="fa-solid fa-mosque text-emerald-500 me-2"></i>${GT(MAQ_T.nouba)}</h4>
-          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${GT(MAQ_T.noubaTxt)}</p>
-          <div class="flex flex-wrap gap-2">${NOUBAS_DZ.map(n => n.maq
-            ? `<button onclick="selectedMaqamId='${n.maq}';renderMaqamatGrid();document.getElementById('maq-grid').scrollIntoView({behavior:'smooth'})" class="px-3 py-1.5 rounded-full bg-emerald-500 text-slate-950 text-[11px] font-extrabold">${n.n} → Maqâm</button>`
-            : `<span class="px-3 py-1.5 rounded-full bg-white/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-bold">${n.n}</span>`).join("")}</div>
+        <div class="rgb-border-card p-6 rounded-3xl bg-gradient-to-br from-emerald-500/10 via-slate-900/5 to-amber-500/10 border border-emerald-500/25 space-y-6">
+          <div class="space-y-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-500 text-[10px] font-extrabold uppercase tracking-wider">
+              <i class="fa-solid fa-landmark"></i> Patrimoine Savant • Al-Andalus → Algérie
+            </span>
+            <h4 class="font-display font-extrabold text-2xl"><i class="fa-solid fa-mosque text-emerald-500 me-2"></i>${GT(MAQ_T.nouba)}</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed max-w-4xl">
+              Héritées des 24 noubas attribuées à <strong>Ziryab</strong>, l’Algérie en préserve <strong>12 complètes</strong> (plus 4 incomplètes : <em>‘Irâq, Ghribat el-H’sine, Moual et Jarka</em>).
+              Chaque nouba est une suite vocale et instrumentale bâtie sur un mode appelé <strong>« tab‘ »</strong> (طبع) et chantée en <em>muwashshah</em> (arabe classique) ou <em>zadjal</em> (arabe dialectal).
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-3">
+            ${NOUBA_SCHOOLS.map(sc => `
+              <div class="p-4 rounded-2xl bg-white/80 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-display font-extrabold text-sm text-${sc.color}-500">${sc.name}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-${sc.color}-500/15 text-${sc.color}-500 text-[10px] font-bold">${sc.city}</span>
+                </div>
+                <div class="text-[10px] font-bold text-slate-400 uppercase">${sc.ref}</div>
+                <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">${sc.desc}</p>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="space-y-2.5">
+            <h5 class="text-xs font-extrabold uppercase tracking-wider text-amber-500"><i class="fa-solid fa-layer-group me-1.5"></i>Architecture d’une Nouba (du plus lent au plus rapide)</h5>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              ${NOUBA_MOVEMENTS.map(mv => `
+                <div class="p-3 rounded-2xl bg-white/70 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 flex gap-3 items-start">
+                  <span class="shrink-0 w-7 h-7 rounded-xl bg-amber-500/20 text-amber-500 text-[11px] font-extrabold flex items-center justify-center">${mv.step === "Préludes" ? "𝄞" : mv.step}</span>
+                  <div class="min-w-0">
+                    <div class="font-bold text-xs">${mv.name}</div>
+                    <div class="text-[10px] font-mono text-emerald-500 font-bold">${mv.tempo}</div>
+                    <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">${mv.desc}</p>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <h5 class="text-xs font-extrabold uppercase tracking-wider text-emerald-500"><i class="fa-solid fa-music me-1.5"></i>Catalogue détaillé des 12 Noubas complètes</h5>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${NOUBAS_DZ.map((n, idx) => `
+                <div class="p-4 rounded-2xl bg-white/85 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 transition flex flex-col justify-between gap-2.5">
+                  <div class="space-y-1.5">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <span class="text-[10px] font-mono font-bold text-slate-400">#${idx + 1} • Famille ${n.family}</span>
+                        <h6 class="font-display font-extrabold text-sm">${n.n} <span class="text-amber-500 font-normal ms-1">${n.ar}</span></h6>
+                      </div>
+                      ${n.maq ? `<button onclick="selectedMaqamId='${n.maq}';renderMaqamatGrid();document.getElementById('maq-grid').scrollIntoView({behavior:'smooth'})" class="shrink-0 px-2 py-1 rounded-lg bg-emerald-500 text-slate-950 text-[10px] font-extrabold hover:bg-emerald-400 transition">Maqâm →</button>` : ""}
+                    </div>
+                    <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">${n.desc}</p>
+                  </div>
+                  <div class="pt-2 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center justify-between gap-1 text-[10px]">
+                    <span class="font-bold text-cyan-500"><i class="fa-solid fa-sparkles me-1"></i>${n.mood}</span>
+                    <span class="text-slate-400 font-mono">${n.west}</span>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
         </div>`;
       renderEarBox(); renderMaqamatGrid();
     }

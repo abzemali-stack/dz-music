@@ -2913,8 +2913,58 @@
       sortRecent: { fr:'Plus récentes', en:'Most recent', ar:'الأحدث' }, sortTitle: { fr:'Titre A→Z', en:'Title A→Z', ar:'العنوان أ→ي' }, sortArtist: { fr:'Artiste A→Z', en:'Artist A→Z', ar:'الفنان أ→ي' },
       found: { fr:'Trouvé dans', en:'Found in', ar:'وُجد في' }, none: { fr:'Aucun résultat pour', en:'No result for', ar:'لا نتيجة لـ' },
       noneHint: { fr:'Essaie un seul mot, un autre mot de la chanson ou retire les filtres.', en:'Try a single word, another word from the song or clear the filters.', ar:'جرّب كلمة واحدة أو كلمة أخرى من الأغنية أو ألغِ المرشحات.' },
-      songs: { fr:'chansons', en:'songs', ar:'أغنية' }, sheets: { fr:'fiches culture', en:'culture sheets', ar:'بطاقات ثقافية' }, lines: { fr:'lignes', en:'lines', ar:'أسطر' }
+      songs: { fr:'chansons', en:'songs', ar:'أغنية' }, sheets: { fr:'fiches culture', en:'culture sheets', ar:'بطاقات ثقافية' }, lines: { fr:'lignes', en:'lines', ar:'أسطر' },
+      catalog: { fr:'Catalogue DZ Music', en:'DZ Music catalog', ar:'كتالوج DZ Music' }, notes: { fr:'Notes & repères', en:'Notes & tips', ar:'ملاحظات وإرشادات' },
+      noChords: { fr:'Accords à transcrire à l’oreille', en:'Chords to transcribe by ear', ar:'الكوردات تُستخرج بالأذن' }
     };
+    // ---- Catalogue DZ Music : chansons connues & fiches culture (intégrés au site) ----
+    // Les paroles ne sont pas reproduites (droits d'auteur) ; les accords sont des grilles simplifiées pour apprendre.
+    const FEATURED_SONGS = [
+      { title:'Let It Be', artist:'The Beatles', genre:'Pop / Rock', chords:'C - G - Am - F', desc:'Grille de base en Do majeur (couplets et refrains).\nTrès bon premier morceau pour enchaîner Do, Sol, La mineur et Fa.\nRythme : 4/4, grattage lent.' },
+      { title:'Stand By Me', artist:'Ben E. King', genre:'Soul', chords:'G - Em - C - D', desc:'Progression I–vi–IV–V qui tourne sur tout le morceau.\nExcellent pour travailler le passage Mi mineur → Do.' },
+      { title:'No Woman, No Cry', artist:'Bob Marley & The Wailers', genre:'Reggae', chords:'C - G - Am - F', desc:'Reggae lent : accords courts joués sur les contretemps (temps 2 et 4).' },
+      { title:"Knockin' on Heaven's Door", artist:'Bob Dylan', genre:'Folk Rock', chords:'G - D - Am - G - D - C', desc:'Trois accords par ligne : parfait pour s’exercer au changement Sol → Ré.' },
+      { title:'Hotel California', artist:'Eagles', genre:'Rock', chords:'Bm - F#7 - A - E - G - D - Em - F#7', desc:'Grille de l’intro et des couplets, tempo médium en arpèges.\nSi mineur et Fa# 7 demandent un barré (voir Guitare → forme de La / forme de Mi).' },
+      { title:'Hallelujah', artist:'Leonard Cohen', genre:'Folk', chords:'C - Am - C - Am - F - G - C - G', desc:'Mesure à 6/8 (balancement 3 + 3), arpèges lents.' },
+      { title:'Wonderwall', artist:'Oasis', genre:'Britpop', chords:'Em7 - G - Dsus4 - Asus4', desc:'Version simplifiée. L’enregistrement original se joue avec un capodastre en case 2.\nGrattage continu, régulier.' },
+      { title:'Imagine', artist:'John Lennon', genre:'Pop', chords:'C - Cmaj7 - F - C - Cmaj7 - F', desc:'Ballade lente au piano ou à la guitare : grille d’étude du couplet.' },
+      { title:'Hit the Road Jack', artist:'Ray Charles', genre:'Soul / R&B', chords:'Am - G - F - E7', desc:'Cadence andalouse (la – sol – fa – mi) : la même descente qu’on retrouve dans beaucoup de musiques méditerranéennes et de raï.' },
+      { title:'Sweet Home Alabama', artist:'Lynyrd Skynyrd', genre:'Rock sudiste', chords:'D - C - G', desc:'Trois accords en boucle, rythme régulier : idéal pour débuter.' },
+      { title:'Despacito', artist:'Luis Fonsi ft. Daddy Yankee', genre:'Pop latine', chords:'Bm - G - D - A', desc:'Progression vi–IV–I–V sur un rythme reggaeton (dembow).' },
+      { title:'Someone Like You', artist:'Adele', genre:'Pop', chords:'A - E - F#m - D', desc:'Ballade au piano : progression I–V–vi–IV très utilisée.' },
+      { title:'Zombie', artist:'The Cranberries', genre:'Rock', chords:'Em - C - G - D', desc:'Quatre accords en boucle, son saturé et frappe puissante.' },
+      { title:'Bella Ciao', artist:'Chant traditionnel italien', genre:'Chant populaire', chords:'Am - E7 - Am - E7 - Am', desc:'Chant de lutte italien repris dans le monde entier. Grille simple en La mineur avec dominante Mi 7.' },
+      { title:'Ya Rayah', artist:'Dahmane El Harrachi', genre:'Chaâbi', chords:'', desc:'Chaâbi. Chanson sur l’exil et le départ, écrite et chantée par Dahmane El Harrachi ; reprise mondialement par Rachid Taha (album Diwân).\nAccords à transcrire à l’oreille : le chaâbi se joue sur des modes avec mandole et banjo.' },
+      { title:'Didi', artist:'Khaled', genre:'Raï', chords:'', desc:'Raï. Grand succès international de Khaled en 1992.\nAccords à transcrire à l’oreille.' },
+      { title:'Aïcha', artist:'Khaled', genre:'Raï pop', chords:'', desc:'Titre de Khaled sorti en 1996 (album Sahra), écrit par Jean-Jacques Goldman.\nAccords à transcrire à l’oreille.' },
+      { title:'Abdel Kader', artist:'Khaled, Rachid Taha & Faudel', genre:'Raï', chords:'', desc:'Reprise en trio lors du concert « 1, 2, 3 Soleils » (1998).\nAccords à transcrire à l’oreille.' },
+      { title:'A Vava Inouva', artist:'Idir', genre:'Kabyle', chords:'', desc:'Chanson kabyle de 1973, devenue un classique mondial de la musique amazighe.\nAccords à transcrire à l’oreille.' },
+      { title:'El Beida Mon Amour', artist:'Cheb Hasni', genre:'Raï sentimental', chords:'', desc:'Titre emblématique de Cheb Hasni (1968–1994), figure du raï sentimental.\nAccords à transcrire à l’oreille.' },
+      { title:'Desert Rose', artist:'Sting feat. Cheb Mami', genre:'Fusion pop / raï', chords:'', desc:'Collaboration de 1999 entre Sting et Cheb Mami, mêlant pop et sonorités orientales.\nAccords à transcrire à l’oreille.' }
+    ].map(s => ({ ...s, author: 'DZ Music', featured: true }));
+    const FEATURED_CULTURE = [
+      { name:'El Hadj M’Hamed El Anka', region:'Chaâbi • Alger (Casbah)', info:'Maître et père du chaâbi (1907–1978). Il a donné sa forme moderne à ce genre populaire algérois, inspiré du medh et de la musique andalouse, et a enseigné au conservatoire d’Alger.' },
+      { name:'Dahmane El Harrachi', region:'Chaâbi • El Harrach, Alger', info:'Chanteur, auteur et compositeur (1926–1980), célèbre pour « Ya Rayah », chanson sur l’exil reprise dans le monde entier.' },
+      { name:'Khaled', region:'Raï • Oran', info:'Surnommé « le Roi du raï ». Né en 1960, il a porté le raï sur la scène mondiale avec des titres comme « Didi » (1992) et « Aïcha » (1996).' },
+      { name:'Cheikha Rimitti', region:'Raï • Ouest algérien', info:'Considérée comme la « mère du raï » (1923–2006). Voix libre et puissante, elle a ouvert la voie aux générations de chanteurs de raï.' },
+      { name:'Idir', region:'Chanson kabyle • Kabylie', info:'Chanteur et compositeur kabyle (1949–2020). « A Vava Inouva » (1973) l’a fait connaître dans le monde entier.' },
+      { name:'Matoub Lounès', region:'Chanson kabyle • Kabylie', info:'Chanteur, poète et mandoliniste kabyle engagé (1956–1998), figure majeure de la chanson amazighe.' },
+      { name:'Slimane Azem', region:'Chanson kabyle • Kabylie', info:'Poète et chanteur kabyle (1918–1983), longtemps exilé en France ; ses chansons parlent d’exil, de nostalgie et de sagesse populaire.' },
+      { name:'Warda El Djazairia', region:'Chanson arabe • Algérie', info:'Grande voix de la chanson arabe (1939–2012), d’un père algérien et d’une mère libanaise, applaudie dans tout le monde arabe.' },
+      { name:'Rachid Taha', region:'Raï / Rock • Algérie', info:'Chanteur (1958–2018) qui a mêlé raï, rock et sons électroniques. Sa reprise de « Ya Rayah » est devenue un classique.' },
+      { name:'Cheb Hasni', region:'Raï sentimental • Oran', info:'Voix du raï sentimental (1968–1994), très aimé du public et resté une référence après sa disparition.' },
+      { name:'Musique andalouse algérienne', region:'Patrimoine • Alger, Tlemcen, Constantine', info:'Héritée d’Al-Andalus, elle compte trois grandes écoles : la Sanaa (Alger), le Gharnati (Tlemcen) et le Malouf (Constantine). Elle s’organise en noubas.' },
+      { name:'Chaâbi', region:'Patrimoine • Alger', info:'Musique populaire née dans la Casbah d’Alger, avec la mandole, le banjo, le luth et la derbouka ; ses textes mêlent poésie, vie quotidienne et sagesse.' },
+      { name:'Raï', region:'Patrimoine • Oranie', info:'Musique née dans l’ouest algérien (Oran, Sidi Bel Abbès…) avec la gasba et le bendir, puis modernisée avec synthétiseurs et guitares.' },
+      { name:'Gnawa et Diwan de Béchar', region:'Patrimoine • Sud-Ouest algérien', info:'Musique spirituelle d’origine subsaharienne : guembri, qraqeb (cymbales en fer) et chants de transe lors de cérémonies.' },
+      { name:'Musique touarègue', region:'Patrimoine • Sahara (Hoggar, Tassili)', info:'Avec l’imzad (vièle à une corde jouée par les femmes), le tindé et des chants poétiques du désert.' },
+      { name:'Instruments traditionnels', region:'Organologie • Algérie', info:'Mandole, luth (oud), qanun, derbouka, bendir, gasba (flûte en roseau) et karkabou : le cœur sonore des musiques algériennes.' }
+    ].map(c => ({ ...c, author: 'DZ Music', featured: true }));
+    const allSongsList = () => {
+      const mine = userSongsList.map((s, i) => ({ s, _idx: i })), seen = new Set(userSongsList.map(s => srchNorm((s.title || '') + '|' + (s.artist || ''))));
+      return mine.concat(FEATURED_SONGS.filter(f => !seen.has(srchNorm(f.title + '|' + f.artist))).map(s => ({ s, _idx: -1 })));
+    };
+    const allCultureList = () => userCultureList.map((c, i) => ({ c, _idx: i })).concat(FEATURED_CULTURE.map(c => ({ c, _idx: -1 })));
     function onSongsSearch(val) { songsSearchQuery = val; const x = document.getElementById('songs-search-clear'); if (x) x.classList.toggle('hidden', !val); refreshSongsResults(); }
     function clearSongsSearch() { songsSearchQuery = ''; const i = document.getElementById('songs-search-in'); if (i) { i.value = ''; i.focus(); } onSongsSearch(''); }
     function setSongsGenre(g) { songsGenreFilter = songsGenreFilter === g ? '' : g; refreshSongsResults(); }
@@ -2932,7 +2982,7 @@
     function renderSongsFilters() {
       const box = document.getElementById('songs-filters'); if (!box) return;
       const counts = {};
-      userSongsList.forEach(s => { const g = (s.genre || s.style || '').trim(); if (g) { const k = srchNorm(g); counts[k] = counts[k] || { label: g, n: 0 }; counts[k].n++; } });
+      allSongsList().forEach(({ s }) => { const g = (s.genre || s.style || '').trim(); if (g) { const k = srchNorm(g); counts[k] = counts[k] || { label: g, n: 0 }; counts[k].n++; } });
       const chips = Object.entries(counts).sort((a, b) => b[1].n - a[1].n).slice(0, 12);
       box.innerHTML = chips.map(([k, o]) => `<button onclick="setSongsGenre('${k.replace(/'/g, '')}')" class="px-3 py-1 rounded-full text-[11px] font-bold transition ${songsGenreFilter === k ? 'bg-emerald-500 text-slate-950' : 'bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/20'}">${escHtml(o.label)} <span class="opacity-60">${o.n}</span></button>`).join('');
       const mine = document.getElementById('songs-mine-btn');
@@ -2941,8 +2991,8 @@
     function renderSongsResults() {
       const box = document.getElementById('songs-results'); if (!box) return;
       const terms = srchTerms(songsSearchQuery), W = { title: 5, artist: 4, author: 3, genre: 2, lyrics: 1, chords: 1 };
-      let items = userSongsList.map((s, i) => ({ s, _idx: i })).filter(({ s }) => {
-        if (songsMineOnly && s.uid && s.uid !== window.dzUid) return false;
+      let items = allSongsList().filter(({ s }) => {
+        if (songsMineOnly && (s.featured || (s.uid && s.uid !== window.dzUid))) return false;
         if (songsGenreFilter && srchNorm(s.genre || s.style || '') !== songsGenreFilter) return false;
         return true;
       }).map(o => {
@@ -2954,9 +3004,9 @@
       else if (songsSort === 'artist') items.sort((a, b) => srchNorm(a.s.artist).localeCompare(srchNorm(b.s.artist)));
       lastSongsShown = items.length;
       const filtered = terms.length || songsGenreFilter || songsMineOnly;
-      const head = `<h3 class="font-display text-xl font-extrabold">${t('songsListTitle')} (${items.length}${filtered ? ' / ' + userSongsList.length : ''})</h3>`;
+      const head = `<h3 class="font-display text-xl font-extrabold">${t('songsListTitle')} (${items.length}${filtered ? ' / ' + allSongsList().length : ''})</h3>`;
       if (!items.length) {
-        box.innerHTML = head + (userSongsList.length && filtered
+        box.innerHTML = head + (allSongsList().length && filtered
           ? `<div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-1"><p class="text-sm font-bold">${GT(SRCH_TXT.none)} « ${escHtml(songsSearchQuery)} »</p><p class="text-xs text-slate-400">${GT(SRCH_TXT.noneHint)}</p></div>`
           : `<div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center text-xs text-slate-400">${t('songsEmpty')}</div>`);
         return;
@@ -2969,16 +3019,16 @@
         return `
         <div class="rgb-border-card p-4 rounded-2xl bg-white dark:bg-slate-900 space-y-2">
           <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0"><span class="text-[10px] font-extrabold text-cyan-500 uppercase">${srchHL(s.genre || s.style || 'DZ', terms)}</span><h4 class="font-display font-extrabold text-base">${srchHL(s.title, terms)}</h4><p class="text-[11px] text-slate-400">${srchHL(s.artist || '', terms)}${s.author ? ' • @' + srchHL(s.author, terms) : ''}</p></div>
+            <div class="min-w-0"><span class="text-[10px] font-extrabold text-cyan-500 uppercase">${srchHL(s.genre || s.style || 'DZ', terms)}</span>${s.featured ? `<span class="ms-2 px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-600 dark:text-amber-300 text-[9px] font-extrabold"><i class="fa-solid fa-star me-1"></i>${GT(SRCH_TXT.catalog)}</span>` : ''}<h4 class="font-display font-extrabold text-base">${srchHL(s.title, terms)}</h4><p class="text-[11px] text-slate-400">${srchHL(s.artist || '', terms)}${s.author ? ' • @' + srchHL(s.author, terms) : ''}</p></div>
             <div class="flex gap-2 shrink-0">
-              ${(!s.uid || s.uid === window.dzUid) ? `<button onclick="deleteUserSong(${_idx})" class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 text-rose-500 text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}
-              <button onclick="playChordProgressionText('${escHtml(s.chords).replace(/'/g, '')}')" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-500 text-[11px] font-extrabold hover:bg-emerald-500 hover:text-slate-950 transition"><i class="fa-solid fa-play me-1"></i> ${t('listenChordsBtn')}</button>
+              ${(!s.featured && (!s.uid || s.uid === window.dzUid)) ? `<button onclick="deleteUserSong(${_idx})" class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 text-rose-500 text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}
+              ${s.chords ? `<button onclick="playChordProgressionText('${escHtml(s.chords).replace(/'/g, '')}')" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-500 text-[11px] font-extrabold hover:bg-emerald-500 hover:text-slate-950 transition"><i class="fa-solid fa-play me-1"></i> ${t('listenChordsBtn')}</button>` : ''}
             </div>
           </div>
           ${hitBadges}
-          <div class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-950 font-mono text-xs text-cyan-500" dir="ltr">${srchHL(s.chords || '', terms)}</div>
+          ${s.chords ? `<div class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-950 font-mono text-xs text-cyan-500" dir="ltr">${srchHL(s.chords, terms)}</div>` : `<div class="px-3 py-1.5 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-[11px] text-slate-400">${GT(SRCH_TXT.noChords)}</div>`}
           ${lyr ? `<details ${lyrHit ? 'open' : ''} class="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-            <summary class="cursor-pointer px-3 py-2 text-[11px] font-extrabold flex items-center gap-2"><i class="fa-solid fa-align-left text-slate-400"></i>${GT(SRCH_LBL.lyrics)} (${nLines} ${GT(SRCH_TXT.lines)})<span class="truncate font-normal text-slate-400">${escHtml(firstLine)}</span></summary>
+            <summary class="cursor-pointer px-3 py-2 text-[11px] font-extrabold flex items-center gap-2"><i class="fa-solid fa-align-left text-slate-400"></i>${GT(s.featured ? SRCH_TXT.notes : SRCH_LBL.lyrics)} (${nLines} ${GT(SRCH_TXT.lines)})<span class="truncate font-normal text-slate-400">${escHtml(firstLine)}</span></summary>
             <pre class="px-3 pb-3 text-xs whitespace-pre-wrap font-mono">${srchHL(lyr, terms)}</pre></details>` : ''}
         </div>`;
       }).join('')}</div>`;
@@ -2986,19 +3036,19 @@
     function renderCultureResults() {
       const box = document.getElementById('culture-results'); if (!box) return;
       const terms = srchTerms(songsSearchQuery), W = { name: 5, region: 3, info: 1 };
-      const items = userCultureList.map((c, i) => ({ c, _idx: i, m: srchMatch({ name: c.name, region: c.region || c.genre, info: c.info || c.bio }, terms, W) })).filter(o => o.m.ok);
+      const items = allCultureList().map(o => ({ ...o, m: srchMatch({ name: o.c.name, region: o.c.region || o.c.genre, info: o.c.info || o.c.bio }, terms, W) })).filter(o => o.m.ok);
       if (terms.length) items.sort((a, b) => b.m.score - a.m.score);
       lastCultureShown = items.length;
-      const head = `<h3 class="font-display text-lg font-extrabold">${t('cultureListTitle')} (${items.length}${terms.length ? ' / ' + userCultureList.length : ''})</h3>`;
+      const head = `<h3 class="font-display text-lg font-extrabold">${t('cultureListTitle')} (${items.length}${terms.length ? ' / ' + allCultureList().length : ''})</h3>`;
       if (!items.length) {
-        box.innerHTML = head + (userCultureList.length && terms.length
+        box.innerHTML = head + (allCultureList().length && terms.length
           ? `<div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center text-xs text-slate-400">${GT(SRCH_TXT.none)} « ${escHtml(songsSearchQuery)} »</div>`
           : `<div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center text-xs text-slate-400">${t('cultureEmpty')}</div>`);
         return;
       }
       box.innerHTML = head + `<div class="grid sm:grid-cols-2 gap-3">${items.map(({ c, _idx, m }) => `
         <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
-          <div class="flex items-start justify-between gap-2"><span class="text-[10px] font-extrabold text-amber-500 uppercase">${srchHL(c.region || c.genre || '', terms)}</span><button onclick="deleteUserCulture(${_idx})" class="px-2 py-1 rounded-lg bg-rose-500/15 text-rose-500 text-[10px]"><i class="fa-solid fa-trash"></i></button></div>
+          <div class="flex items-start justify-between gap-2"><span class="text-[10px] font-extrabold text-amber-500 uppercase">${srchHL(c.region || c.genre || '', terms)}</span>${c.featured ? `<span class="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-600 dark:text-amber-300 text-[9px] font-extrabold"><i class="fa-solid fa-star me-1"></i>${GT(SRCH_TXT.catalog)}</span>` : `<button onclick="deleteUserCulture(${_idx})" class="px-2 py-1 rounded-lg bg-rose-500/15 text-rose-500 text-[10px]"><i class="fa-solid fa-trash"></i></button>`}</div>
           <h4 class="font-bold text-sm">${srchHL(c.name, terms)}</h4>
           <p class="text-xs text-slate-500">${srchHL(c.info || c.bio || '', terms)}</p>
           ${terms.length ? `<div class="flex flex-wrap gap-1.5 pt-1">${m.hit.map(k => `<span class="px-2 py-0.5 rounded-full bg-yellow-400/20 text-yellow-600 dark:text-yellow-300 text-[10px] font-bold">${GT(SRCH_LBL[k])}</span>`).join('')}</div>` : ''}

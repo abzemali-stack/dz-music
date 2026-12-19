@@ -3017,13 +3017,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, runTransaction, collection, addDoc, onSnapshot, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-    const cfg = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      appId: "YOUR_APP_ID"
-    };
+    import { firebaseConfig as cfg } from "./firebase-config.js";
 
     const $ = id => document.getElementById(id);
     const L = {
@@ -3031,7 +3025,7 @@
       en:{tLogin:'Welcome to DZ Music',tSign:'Create an account',dLogin:'Sign in with your username.',dSign:'Pick a unique username and password.',bLogin:'Sign in',bSign:'Create account',toSign:'No account yet? Create one',toLogin:'Already have an account? Sign in',phUser:'Username (letters, numbers, _)',phPass:'Password (min. 6 chars)',phPass2:'Confirm password',note:'A unique username is required for every account.'},
       ar:{tLogin:'مرحباً بك في DZ Music',tSign:'إنشاء حساب جديد',dLogin:'سجّل الدخول باسم المستخدم الخاص بك.',dSign:'اختر اسم مستخدم فريداً وكلمة مرور.',bLogin:'تسجيل الدخول',bSign:'إنشاء الحساب',toSign:'ليس لديك حساب؟ أنشئ حساباً',toLogin:'لديك حساب؟ سجّل الدخول',phUser:'اسم المستخدم (حروف إنجليزية، أرقام، _)',phPass:'كلمة المرور (6 أحرف على الأقل)',phPass2:'تأكيد كلمة المرور',note:'يلزم اسم مستخدم فريد لكل حساب.'}
     };
-    const isCfg = !cfg.apiKey.startsWith('YOUR_');
+    const isCfg = Boolean(cfg && cfg.apiKey && !cfg.apiKey.startsWith('YOUR_'));
     let mode = 'login', busy = false, app, auth, db, unsubPosts, unsubSongs;
 
     function gateText() {

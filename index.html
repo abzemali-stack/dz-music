@@ -909,7 +909,7 @@
       }, ms);
     }
 
-    function playFreq(freq, type = 'piano', duration = 0.85, delay = 0) {
+    function playFreq(freq, type = 'piano', duration = 0.85, delay = 0, vel = 1) {
       try {
         const ctx = getAudioCtx();
         if (!ctx) return;
@@ -939,7 +939,7 @@
         osc2Gain.gain.setValueAtTime(type === 'piano' || type === 'epiano' ? 0.14 : 0.32, now);
         const attack = type === 'strings' ? 0.08 : 0.015;
         gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(0.22, now + attack);
+        gain.gain.linearRampToValueAtTime(0.22 * vel, now + attack);
         gain.gain.exponentialRampToValueAtTime(0.0008, now + Math.max(0.12, duration));
 
         osc.connect(filter); osc2.connect(osc2Gain); osc2Gain.connect(filter);
@@ -1015,7 +1015,7 @@
       const activeObj = ALL_72_CHORDS[selectedChordName] || ALL_72_CHORDS['Am'];
       const accent = inst === 'piano' ? 'sky' : 'emerald';
       const studioName = inst === 'piano' ? 'Piano' : 'Guitare';
-      const playAction = inst === 'piano' ? `playChordByName('${selectedChordName}','piano',false)` : `playGuitarChordVoicingWithVisual('${selectedChordName}',0.055)`;
+      const playAction = inst === 'piano' ? `playChordByName('${selectedChordName}','piano',false)` : `playGuitarChordVoicingWithVisual('${selectedChordName}',0.03)`;
       const arpAction = inst === 'piano' ? `playChordByName('${selectedChordName}','piano',true)` : `playGuitarChordVoicingWithVisual('${selectedChordName}',0.16)`;
       const qLow = dictSearchQuery.trim().toLowerCase();
       const filtered = Object.values(ALL_72_CHORDS).filter(ch => {
@@ -1084,13 +1084,143 @@
       'A':[-1,0,2,2,2,0],'Am':[-1,0,2,2,1,0],'A7':[-1,0,2,0,2,0],'Amaj7':[-1,0,2,1,2,0],'Am7':[-1,0,2,0,1,0],'Asus4':[-1,0,2,2,3,0],
       'B':[-1,2,4,4,4,2],'Bm':[-1,2,4,4,3,2],'B7':[-1,2,1,2,0,2],'Bmaj7':[-1,2,4,3,4,2],'Bm7':[-1,2,4,2,3,2],'Bsus4':[-1,2,4,4,5,2]
     };
+    // ---- GUITARE PRO : voicings réels (position ouverte + barrés forme Mi / forme La), doigtés, SVG ----
+    const GUITAR_OPEN_FREQS = [82.41, 110, 146.83, 196, 246.94, 329.63];
+    const GUITAR_MIDI = [40, 45, 50, 55, 59, 64];
+    const GUITAR_LABELS = ['E','A','D','G','B','e'];
+    const ROOT_SEMI = { 'C':0,'C#':1,'D':2,'D#':3,'E':4,'F':5,'F#':6,'G':7,'G#':8,'A':9,'A#':10,'B':11 };
+    const INTERVAL_NAMES = ['1','♭2','2','♭3','3','4','♭5','5','♯5','6','♭7','7'];
+    const GT = o => o[currentLang] || o.fr;
+    const GUITAR_FORMS = {
+      E: { open: 4, from: 0, name: { fr:'Forme de Mi', en:'E-shape', ar:'شكل Mi' }, shapes: {
+        '':     { f:[0,2,2,1,0,0],   g:[1,3,4,2,1,1] },
+        'm':    { f:[0,2,2,0,0,0],   g:[1,3,4,1,1,1] },
+        '7':    { f:[0,2,0,1,0,0],   g:[1,3,1,2,1,1] },
+        'maj7': { f:[0,2,1,1,0,0],   g:[1,4,2,3,1,1] },
+        'm7':   { f:[0,2,0,0,0,0],   g:[1,3,1,1,1,1] },
+        'sus4': { f:[0,2,2,2,0,0],   g:[1,2,3,4,1,1] } } },
+      A: { open: 9, from: 1, name: { fr:'Forme de La', en:'A-shape', ar:'شكل La' }, shapes: {
+        '':     { f:[-1,0,2,2,2,0], g:[0,1,2,3,4,1] },
+        'm':    { f:[-1,0,2,2,1,0], g:[0,1,3,4,2,1] },
+        '7':    { f:[-1,0,2,0,2,0], g:[0,1,3,1,4,1] },
+        'maj7': { f:[-1,0,2,1,2,0], g:[0,1,3,2,4,1] },
+        'm7':   { f:[-1,0,2,0,1,0], g:[0,1,3,1,2,1] },
+        'sus4': { f:[-1,0,2,2,3,0], g:[0,1,2,3,4,1] } } },
+      D: { open: 2, from: -1, name: { fr:'Forme de Ré', en:'D-shape', ar:'شكل Re' }, shapes: {
+        '':     { f:[-1,-1,0,2,3,2], g:[0,0,1,3,4,2] },
+        'm':    { f:[-1,-1,0,2,3,1], g:[0,0,1,3,4,2] },
+        '7':    { f:[-1,-1,0,2,1,2], g:[0,0,1,3,2,4] },
+        'maj7': { f:[-1,-1,0,2,2,2], g:[0,0,1,2,3,4] },
+        'm7':   { f:[-1,-1,0,2,1,1], g:[0,0,1,3,2,2] },
+        'sus4': { f:[-1,-1,0,2,3,3], g:[0,0,1,2,3,4] } } }
+    };
+    let guitarVoicingIdx = 0, guitarVoicingFor = '', guitarCapo = 0;
+
+    function autoFingering(frets) {
+      const fingers = frets.map(() => 0);
+      const fretted = frets.map((f, i) => ({ f, i })).filter(x => x.f > 0);
+      if (!fretted.length) return { fingers, barre: null };
+      const minF = Math.min(...fretted.map(x => x.f));
+      const S = fretted.filter(x => x.f === minF).map(x => x.i);
+      const sounding = frets.map((f, i) => f >= 0 ? i : -1).filter(i => i >= 0);
+      const last = sounding[sounding.length - 1];
+      let barre = null;
+      if (S.length >= 2) {
+        const from = Math.min(...S), to = Math.max(...S);
+        let ok = to === last;
+        for (let i = from; i <= to && ok; i++) if (frets[i] < minF) ok = false;
+        if (ok) barre = { fret: minF, from, to };
+      }
+      let next = 1;
+      if (barre) { S.forEach(i => fingers[i] = 1); next = 2; }
+      fretted.filter(x => !(barre && x.f === minF && x.i >= barre.from && x.i <= barre.to))
+        .sort((a, b) => a.f - b.f || a.i - b.i)
+        .forEach(x => { fingers[x.i] = Math.min(next++, 4); });
+      return { fingers, barre };
+    }
+    function makeVoicing(frets, fingers, barre, label) {
+      const pos = frets.filter(f => f > 0), maxF = Math.max(...frets);
+      const base = maxF <= 4 ? 1 : Math.min(...pos);
+      return { frets, fingers, barre, base, label };
+    }
+    function getGuitarVoicings(chordName) {
+      const m = String(chordName).match(/^([A-G]#?)(.*)$/);
+      const out = [];
+      if (m) {
+        const rs = ROOT_SEMI[m[1]], suf = m[2];
+        const baseShape = GUITAR_BASE_SHAPES[chordName];
+        if (baseShape) {
+          const af = autoFingering(baseShape);
+          out.push(makeVoicing(baseShape, af.fingers, af.barre, af.barre
+            ? { fr:'Barré case ' + af.barre.fret, en:'Barre, fret ' + af.barre.fret, ar:'باريه الفريت ' + af.barre.fret }
+            : { fr:'Position ouverte', en:'Open position', ar:'الوضع المفتوح' }));
+        }
+        ['E', 'A', 'D'].forEach(k => {
+          const form = GUITAR_FORMS[k], sh = form.shapes[suf];
+          if (!sh) return;
+          const b = (rs - form.open + 12) % 12;
+          if (b === 0) return;
+          const frets = sh.f.map(x => x < 0 ? -1 : x + b);
+          if (Math.max(...frets) > 12) return;
+          const barre = form.from >= 0 ? { fret: b, from: form.from, to: 5 } : null;
+          out.push(makeVoicing(frets, sh.g.slice(), barre,
+            { fr: form.name.fr + ' • case ' + b, en: form.name.en + ' • fret ' + b, ar: form.name.ar + ' • فريت ' + b }));
+        });
+      }
+      if (!out.length) out.push(makeVoicing([-1,0,2,2,1,0], [0,0,2,3,1,0], null, { fr:'Position ouverte', en:'Open position', ar:'الوضع المفتوح' }));
+      const seen = new Set();
+      const uniq = out.filter(v => { const k = v.frets.join(','); if (seen.has(k)) return false; seen.add(k); return true; });
+      return uniq.sort((a, b) => Math.min(...a.frets.filter(f => f > 0).concat([0])) - Math.min(...b.frets.filter(f => f > 0).concat([0])) || a.base - b.base);
+    }
+    function getCurrentGuitarVoicing() {
+      const list = getGuitarVoicings(selectedChordName);
+      if (guitarVoicingFor !== selectedChordName) { guitarVoicingFor = selectedChordName; guitarVoicingIdx = 0; }
+      if (guitarVoicingIdx >= list.length) guitarVoicingIdx = 0;
+      return { list, v: list[guitarVoicingIdx] };
+    }
     function getGuitarFretsForChord(chordName) {
-      if (GUITAR_BASE_SHAPES[chordName]) return GUITAR_BASE_SHAPES[chordName];
-      const m = chordName.match(/^([A-G]#?)(.*)$/);
-      if (!m) return [-1,0,2,2,1,0];
-      const prev = { 'C#':'C','D#':'D','F#':'F','G#':'G','A#':'A' }[m[1]];
-      if (prev && GUITAR_BASE_SHAPES[prev + m[2]]) return GUITAR_BASE_SHAPES[prev + m[2]].map(f => f < 0 ? -1 : f + 1);
-      return [-1,0,2,2,1,0];
+      if (chordName === selectedChordName) return getCurrentGuitarVoicing().v.frets;
+      return getGuitarVoicings(chordName)[0].frets;
+    }
+    function transposeChordName(name, semis) {
+      const m = String(name).match(/^([A-G]#?)(.*)$/);
+      return m ? CHROMATIC_ORDER[(ROOT_SEMI[m[1]] + semis) % 12] + m[2] : name;
+    }
+
+    function guitarChordSVG(v, rootPc, opts = {}) {
+      const sc = opts.scale || 1, showNotes = opts.notes !== false;
+      const W = 210, H = showNotes ? 270 : 232, x0 = 48, dx = 28, y0 = 48, dy = 34, rows = 5;
+      const sx = i => x0 + dx * i, ry = r => y0 + dy * r + dy / 2;
+      let s = '';
+      for (let r = 0; r <= rows; r++) s += `<line x1="${x0}" y1="${y0 + dy * r}" x2="${x0 + dx * 5}" y2="${y0 + dy * r}" stroke="currentColor" stroke-width="1.3" opacity=".55"/>`;
+      for (let i = 0; i < 6; i++) s += `<line x1="${sx(i)}" y1="${y0}" x2="${sx(i)}" y2="${y0 + dy * rows}" stroke="currentColor" stroke-width="${(2.4 - i * 0.3).toFixed(1)}" opacity=".8"/>`;
+      if (v.base === 1) s += `<rect x="${x0 - 1.5}" y="${y0 - 5}" width="${dx * 5 + 3}" height="6" rx="1.5" fill="currentColor"/>`;
+      else s += `<text x="${x0 - 12}" y="${ry(0) + 4}" text-anchor="end" font-size="13" font-weight="800" fill="currentColor">${v.base}fr</text>`;
+      v.frets.forEach((f, i) => {
+        if (f < 0) s += `<g stroke="#fb7185" stroke-width="2" stroke-linecap="round"><line x1="${sx(i) - 5}" y1="${y0 - 19}" x2="${sx(i) + 5}" y2="${y0 - 9}"/><line x1="${sx(i) + 5}" y1="${y0 - 19}" x2="${sx(i) - 5}" y2="${y0 - 9}"/></g>`;
+        else if (f === 0) s += `<circle cx="${sx(i)}" cy="${y0 - 14}" r="5.5" fill="none" stroke="#34d399" stroke-width="2"/>`;
+      });
+      if (v.barre) {
+        const r = v.barre.fret - v.base;
+        s += `<rect x="${sx(v.barre.from) - 11}" y="${ry(r) - 11}" width="${sx(v.barre.to) - sx(v.barre.from) + 22}" height="22" rx="11" fill="#34d399" opacity=".92"/>`;
+        s += `<text x="${sx(v.barre.from)}" y="${ry(r) + 4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="#052e16">1</text>`;
+      }
+      v.frets.forEach((f, i) => {
+        if (f <= 0) return;
+        if (v.barre && f === v.barre.fret && i >= v.barre.from && i <= v.barre.to) return;
+        const r = f - v.base, isRoot = (GUITAR_MIDI[i] + f) % 12 === rootPc;
+        s += `<circle cx="${sx(i)}" cy="${ry(r)}" r="11" fill="${isRoot ? '#f59e0b' : '#34d399'}"/>`;
+        if (v.fingers[i]) s += `<text x="${sx(i)}" y="${ry(r) + 4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="#052e16">${v.fingers[i]}</text>`;
+      });
+      if (showNotes) {
+        v.frets.forEach((f, i) => {
+          if (f < 0) return;
+          const pc = (GUITAR_MIDI[i] + f) % 12;
+          s += `<text x="${sx(i)}" y="${y0 + dy * rows + 22}" text-anchor="middle" font-size="12" font-weight="800" fill="${pc === rootPc ? '#f59e0b' : 'currentColor'}">${CHROMATIC_ORDER[pc]}</text>`;
+          s += `<text x="${sx(i)}" y="${y0 + dy * rows + 38}" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">${INTERVAL_NAMES[(pc - rootPc + 12) % 12]}</text>`;
+        });
+      }
+      return `<svg viewBox="0 0 ${W} ${H}" style="width:${Math.round(W * sc)}px;max-width:100%;height:auto" class="text-slate-200" role="img" aria-label="Chord diagram">${s}</svg>`;
     }
 
     const PIANO_2_OCTAVES = [
@@ -1144,23 +1274,27 @@
       el.classList.remove('string-vibrate'); void el.offsetWidth; el.classList.add('string-vibrate');
     }
     function pluckSingleGuitarString(i) {
-      const openF = [82.41, 110, 146.83, 196, 246.94, 329.63];
-      const frets = getGuitarFretsForChord(selectedChordName);
-      playFreq(openF[i] * Math.pow(2, (guitarPlayMode === 'chord' ? Math.max(0, frets[i]) : 0) / 12), 'guitar', 1.45);
+      const f = getGuitarFretsForChord(selectedChordName)[i];
+      const fret = guitarPlayMode === 'chord' ? f : 0;
+      if (fret < 0) return;
+      playFreq(GUITAR_OPEN_FREQS[i] * Math.pow(2, (fret + guitarCapo) / 12), 'guitar', 1.6);
       vibrateGuitarString(i);
     }
-    function playGuitarChordVoicingWithVisual(chordName, step = 0.06) {
-      const openF = [82.41, 110, 146.83, 196, 246.94, 329.63];
-      const frets = getGuitarFretsForChord(chordName);
+    // step < 0.1 : grattage (↓ graves→aigus, ↑ aigus→graves) • step ≥ 0.1 : arpège
+    function playGuitarChordVoicingWithVisual(chordName, step = 0.03, dir = 'down', capo = guitarCapo) {
+      const frets = getGuitarFretsForChord(chordName), arp = step >= 0.1;
+      const order = [0, 1, 2, 3, 4, 5].filter(i => frets[i] >= 0);
+      if (dir === 'up') order.reverse();
       let d = 0;
-      frets.forEach((f, i) => {
-        if (f >= 0) {
-          playFreq(openF[i] * Math.pow(2, f / 12), 'guitar', 1.5, d);
-          setTimeout(() => vibrateGuitarString(i), d * 1000);
-          d += step;
-        }
+      order.forEach((i, k) => {
+        const vel = arp ? 0.95 : (dir === 'down' ? 1.05 - k * 0.05 : 0.7 + k * 0.06) * (0.9 + Math.random() * 0.2);
+        playFreq(GUITAR_OPEN_FREQS[i] * Math.pow(2, (frets[i] + capo) / 12), 'guitar', arp ? 1.9 : 1.7, d + (arp ? 0 : Math.random() * 0.008), vel);
+        setTimeout(() => vibrateGuitarString(i), d * 1000);
+        d += arp ? step : (dir === 'up' ? step * 0.8 : step);
       });
     }
+    function setGuitarVoicing(k) { guitarVoicingIdx = k; openInstrumentStudio('Guitare'); playGuitarChordVoicingWithVisual(selectedChordName, 0.03); }
+    function setGuitarCapo(n) { guitarCapo = Math.max(0, Math.min(9, +n || 0)); openInstrumentStudio('Guitare'); }
 
     function openInstrumentStudio(inst = 'Piano') {
       currentInstrument = inst === 'Guitare' ? 'Guitare' : 'Piano';
@@ -1262,65 +1396,126 @@
           { name:'B3', root:'B', base:246.94, thick:'h-[1.6px]', color:'from-slate-100 via-white to-slate-200' },
           { name:'E4', root:'E', base:329.63, thick:'h-[1.2px]', color:'from-white via-slate-100 to-white' }
         ];
-        const frets = [12,11,10,9,8,7,6,5,4,3,2,1,0];
-        const chordFrets = getGuitarFretsForChord(selectedChordName);
+        const fretCols = [0,1,2,3,4,5,6,7,8,9,10,11,12];
         const inlays = [3,5,7,9,12];
+        const { list: voicings, v } = getCurrentGuitarVoicing();
+        const chordObj = ALL_72_CHORDS[selectedChordName] || ALL_72_CHORDS['Am'];
+        const rootPc = ROOT_SEMI[chordObj.root];
+        const quality = CHORD_QUALITIES.find(q => q.label === chordObj.quality) || CHORD_QUALITIES[0];
+        const chordFrets = v.frets;
+        const tabStr = chordFrets.map(f => f < 0 ? 'x' : f).join(' ');
+        const fingStr = chordFrets.map((f, i) => f > 0 ? (v.fingers[i] || '·') : '–').join(' ');
+        const soundsLike = guitarCapo ? transposeChordName(selectedChordName, guitarCapo) : '';
+        const lbl = {
+          fingering: { fr:'Doigté', en:'Fingering', ar:'التصبيع' }, tab: { fr:'Tablature (6→1)', en:'Tab (6→1)', ar:'التابلاتشر (6→1)' },
+          formula: { fr:'Formule', en:'Formula', ar:'التركيب' }, positions: { fr:'Positions de l’accord', en:'Chord positions', ar:'أوضاع الكورد' },
+          capo: { fr:'Capodastre', en:'Capo', ar:'كابو' }, none: { fr:'Aucun', en:'None', ar:'بدون' }, fret: { fr:'case', en:'fret', ar:'فريت' },
+          down: { fr:'Grattage ↓', en:'Down-strum ↓', ar:'عزف ↓' }, up: { fr:'Grattage ↑', en:'Up-strum ↑', ar:'عزف ↑' },
+          sounds: { fr:'Sonne comme', en:'Sounds like', ar:'يُسمع كـ' },
+          sub: { fr:'Sillet à gauche • Corde aiguë (e) en haut • Point orange = fondamentale', en:'Nut on the left • High string (e) on top • Orange dot = root', ar:'الأنف على اليسار • الوتر الرفيع (e) في الأعلى • النقطة البرتقالية = الأساس' },
+          legend: { fr:'Les numéros dans les ronds sont les doigts : 1 index • 2 majeur • 3 annulaire • 4 auriculaire. × = corde non jouée • ○ = corde à vide.', en:'Numbers in the dots are fingers: 1 index • 2 middle • 3 ring • 4 pinky. × = muted string • ○ = open string.', ar:'الأرقام داخل الدوائر هي الأصابع: 1 السبابة • 2 الوسطى • 3 البنصر • 4 الخنصر. × = وتر لا يُعزف • ○ = وتر مفتوح.' }
+        };
         stage.innerHTML = `
           <div class="grid lg:grid-cols-12 gap-5">
             <div class="lg:col-span-4 rgb-border-card p-5 rounded-3xl bg-white dark:bg-slate-900 shadow-lg space-y-3">
               <span class="text-[10px] font-extrabold text-emerald-500 uppercase">${t('dict72Title')}</span>
               ${renderChordDictionaryPanel('guitar')}
             </div>
-            <div class="lg:col-span-8 rgb-border-card rounded-3xl bg-gradient-to-br from-[#2a1408] via-[#1c0d05] to-[#120803] text-amber-100 shadow-2xl overflow-hidden">
-              <div class="p-5 bg-black/30 border-b border-amber-800/30 flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <span class="text-[11px] font-extrabold text-amber-300 uppercase">${t('fretboardSub')}</span>
-                  <h3 class="font-display text-xl font-extrabold">${t('fretboardTitle')} — <span class="text-emerald-400">${formatChordDual(selectedChordName)}</span></h3>
+            <div class="lg:col-span-8 space-y-5">
+              <div class="rgb-border-card rounded-3xl bg-gradient-to-br from-[#2a1408] via-[#1c0d05] to-[#120803] text-amber-100 shadow-2xl overflow-hidden">
+                <div class="p-5 bg-black/30 border-b border-amber-800/30 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <span class="text-[11px] font-extrabold text-amber-300 uppercase">${GT(v.label)}</span>
+                    <h3 class="font-display text-2xl font-extrabold">${formatChordDual(selectedChordName)} <span class="text-sm font-bold text-emerald-400">• ${chordObj.quality}</span></h3>
+                    ${soundsLike ? `<p class="text-[11px] text-rose-300 font-bold mt-0.5">${GT(lbl.sounds)} : ${formatChordDual(soundsLike)}</p>` : ''}
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <label class="flex items-center gap-1.5 text-[11px] font-extrabold text-amber-200 bg-black/50 px-2.5 py-1.5 rounded-xl border border-amber-700/40">${GT(lbl.capo)}
+                      <select onchange="setGuitarCapo(this.value)" class="bg-transparent text-emerald-300 font-extrabold outline-none">
+                        ${[0,1,2,3,4,5,6,7,8,9].map(n => `<option class="text-slate-900" value="${n}" ${guitarCapo === n ? 'selected' : ''}>${n === 0 ? GT(lbl.none) : n}</option>`).join('')}
+                      </select>
+                    </label>
+                    <button onclick="playGuitarChordVoicingWithVisual('${selectedChordName}',0.16)" class="px-3.5 py-2 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs font-extrabold">${t('arpeggioBtn')}</button>
+                    <button onclick="playGuitarChordVoicingWithVisual('${selectedChordName}',0.03,'up')" class="px-3.5 py-2 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs font-extrabold">${GT(lbl.up)}</button>
+                    <button onclick="playGuitarChordVoicingWithVisual('${selectedChordName}',0.03,'down')" class="rgb-glow-btn px-4 py-2 rounded-xl text-slate-950 text-xs font-extrabold">${GT(lbl.down)}</button>
+                  </div>
                 </div>
-                <div class="flex flex-wrap items-center gap-2">
+                <div class="p-5 sm:p-6 grid sm:grid-cols-[230px_1fr] gap-6 items-start" dir="ltr">
+                  <div class="mx-auto rounded-2xl bg-black/35 border border-amber-700/30 p-3">${guitarChordSVG(v, rootPc, { scale: 1.05 })}</div>
+                  <div class="space-y-4">
+                    <div>
+                      <span class="text-[10px] font-extrabold uppercase text-amber-300">${GT(lbl.formula)}</span>
+                      <div class="flex flex-wrap gap-1.5 mt-1.5">
+                        ${quality.intervals.map((semi, k) => { const pc = (rootPc + semi) % 12; return `<button onclick="playNoteName('${CHROMATIC_ORDER[pc]}4','guitar',1.2)" class="px-2.5 py-1 rounded-lg ${semi === 0 ? 'bg-amber-500 text-slate-950' : 'bg-white/10 text-amber-100'} text-xs font-mono font-extrabold">${INTERVAL_NAMES[semi]} · ${CHROMATIC_ORDER[pc]} (${NOTE_SOLFEGE_MAP[CHROMATIC_ORDER[pc]]})</button>`; }).join('')}
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                      <div class="rounded-xl bg-black/35 border border-amber-700/30 p-3"><span class="text-[10px] font-extrabold uppercase text-amber-300">${GT(lbl.tab)}</span><div class="font-mono text-lg font-extrabold tracking-widest mt-1 text-emerald-300">${tabStr}</div></div>
+                      <div class="rounded-xl bg-black/35 border border-amber-700/30 p-3"><span class="text-[10px] font-extrabold uppercase text-amber-300">${GT(lbl.fingering)}</span><div class="font-mono text-lg font-extrabold tracking-widest mt-1 text-emerald-300">${fingStr}</div></div>
+                    </div>
+                    <p class="text-[11px] text-amber-200/70 leading-relaxed">${GT(lbl.legend)}</p>
+                  </div>
+                </div>
+                ${voicings.length > 1 ? `<div class="px-5 pb-5 sm:px-6" dir="ltr">
+                  <span class="text-[10px] font-extrabold uppercase text-amber-300">${GT(lbl.positions)} (${voicings.length})</span>
+                  <div class="flex gap-3 overflow-x-auto pt-2 pb-1">
+                    ${voicings.map((vo, k) => `<button onclick="setGuitarVoicing(${k})" class="shrink-0 rounded-2xl p-2 border-2 transition ${vo === v ? 'border-emerald-400 bg-emerald-500/10' : 'border-amber-800/40 bg-black/30 hover:border-amber-500/60'}">
+                      ${guitarChordSVG(vo, rootPc, { scale: 0.52, notes: false })}
+                      <div class="text-[10px] font-bold text-amber-200 text-center mt-1 max-w-[110px]">${GT(vo.label)}</div></button>`).join('')}
+                  </div>
+                </div>` : ''}
+              </div>
+
+              <div class="rgb-border-card rounded-3xl bg-gradient-to-br from-[#2a1408] via-[#1c0d05] to-[#120803] text-amber-100 shadow-2xl overflow-hidden">
+                <div class="p-4 bg-black/30 border-b border-amber-800/30 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h4 class="font-display font-extrabold text-base">${t('fretboardTitle')}</h4>
+                    <span class="text-[10px] text-amber-300/80">${GT(lbl.sub)}</span>
+                  </div>
                   <div class="flex bg-black/50 p-1 rounded-xl border border-amber-700/40 text-[11px] font-extrabold">
                     <button onclick="guitarPlayMode='chord';openInstrumentStudio('Guitare');" class="px-2.5 py-1.5 rounded-lg ${guitarPlayMode==='chord'?'bg-emerald-500 text-slate-950':'text-amber-200'}">${t('modeChord')}</button>
                     <button onclick="guitarPlayMode='notes';openInstrumentStudio('Guitare');" class="px-2.5 py-1.5 rounded-lg ${guitarPlayMode==='notes'?'bg-amber-400 text-slate-950':'text-amber-200'}">${t('modeNotes')}</button>
                   </div>
-                  <button onclick="playGuitarChordVoicingWithVisual('${selectedChordName}',0.16)" class="px-3.5 py-2 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs font-extrabold">${t('arpeggioBtn')}</button>
-                  <button onclick="playGuitarChordVoicingWithVisual('${selectedChordName}',0.055)" class="rgb-glow-btn px-4 py-2 rounded-xl text-slate-950 text-xs font-extrabold">${t('strumBtn')}</button>
                 </div>
-              </div>
-              <div class="p-4 sm:p-6 overflow-x-auto" dir="ltr">
-                <div class="min-w-[720px] guitar-rosewood rounded-2xl p-4 border-2 border-amber-700/60 shadow-2xl space-y-2">
-                  <div class="flex items-center pl-14 pr-12 text-center text-[10px] font-extrabold text-amber-200/80">
-                    <div class="flex-1 grid" style="grid-template-columns:repeat(13,minmax(0,1fr));">${frets.map(f => `<span class="${f===0?'text-emerald-400':''}">${f===0?t('openStr'):f}</span>`).join('')}</div>
-                  </div>
-                  <div class="flex items-stretch gap-2">
-                    <div class="flex-1 space-y-2">
-                      ${strings.map((st, sIdx) => {
-                        const tf = chordFrets[sIdx];
-                        return `<div class="flex items-center gap-2 relative py-1">
-                          <div class="w-14 flex items-center justify-between pr-1">
-                            <span class="text-[11px] font-extrabold font-mono text-amber-200">${st.name}</span>
-                            ${tf===-1?'<span class="text-rose-400 font-black text-xs">✕</span>':tf===0?'<span class="w-3.5 h-3.5 rounded-full border-2 border-emerald-400 inline-block"></span>':'<span class="w-3.5"></span>'}
-                          </div>
-                          <div class="flex-1 grid relative rounded-lg overflow-hidden" style="grid-template-columns:repeat(13,minmax(0,1fr));">
-                            <div id="guitar-string-wire-${sIdx}" class="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 ${st.thick} bg-gradient-to-r ${st.color} z-10"></div>
-                            ${frets.map(f => {
-                              const freq = st.base * Math.pow(2, f / 12);
-                              const isDot = guitarPlayMode === 'chord' && tf === f && f >= 0;
-                              const noteSym = CHROMATIC_ORDER[(CHROMATIC_ORDER.indexOf(st.root) + f) % 12];
-                              return `<button onclick="playFreq(${freq.toFixed(2)},'guitar',1.3);vibrateGuitarString(${sIdx});" class="relative h-9 flex items-center justify-center ${f===0?'bg-amber-100/15 border-l-4 border-l-amber-100':'border-r-2 border-r-slate-300/45'} hover:bg-emerald-400/20 transition cursor-pointer">
-                                ${isDot?`<span class="z-20 w-6 h-6 rounded-full bg-emerald-400 text-slate-950 font-extrabold text-[11px] flex items-center justify-center ring-2 ring-white">${f===0?'O':f}</span>`:guitarPlayMode==='notes'?`<span class="z-20 px-1 py-0.5 rounded bg-black/75 text-amber-200 text-[9px] font-bold">${noteSym}</span>`:''}
-                              </button>`;
-                            }).join('')}
-                          </div>
-                        </div>`;
-                      }).join('')}
+                <div class="p-4 sm:p-6 overflow-x-auto" dir="ltr">
+                  <div class="min-w-[720px] guitar-rosewood rounded-2xl p-4 border-2 border-amber-700/60 shadow-2xl space-y-2">
+                    <div class="flex items-center pl-14 pr-12 text-center text-[10px] font-extrabold text-amber-200/80">
+                      <div class="flex-1 grid" style="grid-template-columns:repeat(13,minmax(0,1fr));">${fretCols.map(f => `<span class="${f===0?'text-emerald-400':''} ${f===guitarCapo&&guitarCapo>0?'text-rose-300':''}">${f===0?t('openStr'):f}${f===guitarCapo&&guitarCapo>0?'<br>CAPO':''}</span>`).join('')}</div>
                     </div>
-                    <div class="w-10 rounded-xl bg-black/45 border border-amber-500/30 flex flex-col justify-between py-2 items-center select-none"
-                      ontouchmove="event.preventDefault();const b=document.elementFromPoint(event.touches[0].clientX,event.touches[0].clientY)?.closest('[data-strum]');if(b&&b.dataset.strum!==lastGlissNote){lastGlissNote=b.dataset.strum;pluckSingleGuitarString(+lastGlissNote);}">
-                      ${strings.map((_, i) => `<button data-strum="${i}" onmousedown="isPointerDown=true;lastGlissNote='${i}';pluckSingleGuitarString(${i})" onmouseenter="if(isPointerDown&&lastGlissNote!=='${i}'){lastGlissNote='${i}';pluckSingleGuitarString(${i});}" class="w-7 h-7 rounded-full bg-amber-500/15 hover:bg-emerald-500 hover:text-slate-950 text-amber-300 text-[10px] transition flex items-center justify-center">▶</button>`).join('')}
+                    <div class="flex items-stretch gap-2">
+                      <div class="flex-1 space-y-2">
+                        ${[5,4,3,2,1,0].map(sIdx => {
+                          const st = strings[sIdx], tf = chordFrets[sIdx];
+                          const absPos = tf < 0 ? -1 : tf + guitarCapo;
+                          return `<div class="flex items-center gap-2 relative py-1">
+                            <div class="w-14 flex items-center justify-between pr-1">
+                              <span class="text-[11px] font-extrabold font-mono text-amber-200">${st.name}</span>
+                              ${tf===-1?'<span class="text-rose-400 font-black text-xs">✕</span>':(tf===0&&guitarCapo===0)?'<span class="w-3.5 h-3.5 rounded-full border-2 border-emerald-400 inline-block"></span>':'<span class="w-3.5"></span>'}
+                            </div>
+                            <div class="flex-1 grid relative rounded-lg overflow-hidden" style="grid-template-columns:repeat(13,minmax(0,1fr));">
+                              <div id="guitar-string-wire-${sIdx}" class="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 ${st.thick} bg-gradient-to-r ${st.color} z-10"></div>
+                              ${fretCols.map(f => {
+                                const freq = st.base * Math.pow(2, f / 12);
+                                const isDot = guitarPlayMode === 'chord' && absPos === f;
+                                const pc = (GUITAR_MIDI[sIdx] + f) % 12;
+                                const isRoot = pc === (rootPc + guitarCapo) % 12;
+                                const dotTxt = tf === 0 ? '○' : (v.fingers[sIdx] || '');
+                                return `<button onclick="playFreq(${freq.toFixed(2)},'guitar',1.4);vibrateGuitarString(${sIdx});" class="relative h-9 flex items-center justify-center ${f===0?'bg-amber-100/15 border-r-4 border-r-amber-100':'border-r-2 border-r-slate-300/45'} ${guitarCapo>0&&f===guitarCapo?'bg-rose-400/20':''} hover:bg-emerald-400/20 transition cursor-pointer">
+                                  ${isDot?`<span class="z-20 w-6 h-6 rounded-full ${isRoot?'bg-amber-400':'bg-emerald-400'} text-slate-950 font-extrabold text-[11px] flex items-center justify-center ring-2 ring-white">${dotTxt}</span>`:guitarPlayMode==='notes'?`<span class="z-20 px-1 py-0.5 rounded bg-black/75 text-amber-200 text-[9px] font-bold">${CHROMATIC_ORDER[pc]}</span>`:''}
+                                </button>`;
+                              }).join('')}
+                            </div>
+                          </div>`;
+                        }).join('')}
+                      </div>
+                      <div class="w-10 rounded-xl bg-black/45 border border-amber-500/30 flex flex-col justify-between py-2 items-center select-none"
+                        ontouchmove="event.preventDefault();const b=document.elementFromPoint(event.touches[0].clientX,event.touches[0].clientY)?.closest('[data-strum]');if(b&&b.dataset.strum!==lastGlissNote){lastGlissNote=b.dataset.strum;pluckSingleGuitarString(+lastGlissNote);}">
+                        ${[5,4,3,2,1,0].map(i => `<button data-strum="${i}" onmousedown="isPointerDown=true;lastGlissNote='${i}';pluckSingleGuitarString(${i})" onmouseenter="if(isPointerDown&&lastGlissNote!=='${i}'){lastGlissNote='${i}';pluckSingleGuitarString(${i});}" class="w-7 h-7 rounded-full bg-amber-500/15 hover:bg-emerald-500 hover:text-slate-950 text-amber-300 text-[10px] transition flex items-center justify-center">${GUITAR_LABELS[i]}</button>`).join('')}
+                      </div>
                     </div>
-                  </div>
-                  <div class="flex items-center pl-14 pr-12 pt-1">
-                    <div class="flex-1 grid text-center" style="grid-template-columns:repeat(13,minmax(0,1fr));">${frets.map(f => `<div class="flex justify-center gap-1">${inlays.includes(f)?`<span class="w-2.5 h-2.5 rounded-full bg-amber-200"></span>${f===12?'<span class="w-2.5 h-2.5 rounded-full bg-amber-200"></span>':''}`:''}</div>`).join('')}</div>
+                    <div class="flex items-center pl-14 pr-12 pt-1">
+                      <div class="flex-1 grid text-center" style="grid-template-columns:repeat(13,minmax(0,1fr));">${fretCols.map(f => `<div class="flex justify-center gap-1">${inlays.includes(f)?`<span class="w-2.5 h-2.5 rounded-full bg-amber-200"></span>${f===12?'<span class="w-2.5 h-2.5 rounded-full bg-amber-200"></span>':''}`:''}</div>`).join('')}</div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -2699,7 +2894,7 @@
       let d = 0;
       tokens.forEach(tok => {
         const clean = tok.replace(/[^A-G#m7ajus4]/g, '');
-        if (ALL_72_CHORDS[clean]) { setTimeout(() => playChordByName(clean, 'guitar', false), d * 850); d++; }
+        if (ALL_72_CHORDS[clean]) { setTimeout(() => playGuitarChordVoicingWithVisual(clean, 0.03, 'down', 0), d * 850); d++; }
       });
       if (!d) showToast('Format d’accords ex: Am - G - F - E7');
     }

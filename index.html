@@ -11936,7 +11936,7 @@ Traité et analysé dans le code
       navigateTo('home');
     });
   </script>
-<!-- FIREBASE AUTH + FIRESTORE -->
+  <!-- FIREBASE AUTH + FIRESTORE -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -11949,7 +11949,6 @@ Traité et analysé dans le code
       en:{tLogin:'Welcome to DZ Music',tSign:'Create an account',dLogin:'Sign in with your username.',dSign:'Pick a unique username and password.',bLogin:'Sign in',bSign:'Create account',toSign:'No account yet? Create one',toLogin:'Already have an account? Sign in',phUser:'Username (letters, numbers, _)',phPass:'Password (min. 6 chars)',phPass2:'Confirm password',note:'A unique username is required for every account.'},
       ar:{tLogin:'مرحباً بك في DZ Music',tSign:'إنشاء حساب جديد',dLogin:'سجّل الدخول باسم المستخدم الخاص بك.',dSign:'اختر اسم مستخدم فريداً وكلمة مرور.',bLogin:'تسجيل الدخول',bSign:'إنشاء الحساب',toSign:'ليس لديك حساب؟ أنشئ حساباً',toLogin:'لديك حساب؟ سجّل الدخول',phUser:'اسم المستخدم (حروف إنجليزية، أرقام، _)',phPass:'كلمة المرور (6 أحرف على الأقل)',phPass2:'تأكيد كلمة المرور',note:'يلزم اسم مستخدم فريد لكل حساب.'}
     };
-
     const isCfg = Boolean(cfg && cfg.apiKey && !cfg.apiKey.startsWith('YOUR_'));
     let mode = 'login', busy = false, app, auth, db, unsubPosts, unsubSongs;
 
@@ -11959,53 +11958,29 @@ Traité et analysé dans le code
       $('gate-desc').textContent = mode === 'login' ? m.dLogin : m.dSign;
       $('gate-btn').textContent = mode === 'login' ? m.bLogin : m.bSign;
       $('gate-switch').textContent = mode === 'login' ? m.toSign : m.toLogin;
-      $('gate-user').placeholder = m.phUser;
-      $('gate-pass').placeholder = m.phPass;
-      $('gate-pass2').placeholder = m.phPass2;
-      $('gate-pass2').classList.toggle('hidden', mode !== 'signup');
-      $('gate-note').textContent = m.note;
+      $('gate-user').placeholder = m.phUser; $('gate-pass').placeholder = m.phPass; $('gate-pass2').placeholder = m.phPass2;
+      $('gate-pass2').classList.toggle('hidden', mode !== 'signup'); $('gate-note').textContent = m.note;
     }
-
     window.dzGateText = gateText;
-    window.dzSwitchMode = () => {
-      mode = mode === 'login' ? 'signup' : 'login';
-      $('gate-msg').classList.add('hidden');
-      gateText();
-    };
+    window.dzSwitchMode = () => { mode = mode === 'login' ? 'signup' : 'login'; $('gate-msg').classList.add('hidden'); gateText(); };
 
     if (!isCfg) {
       $('login-gate').classList.add('hidden');
       window.dzLogout = () => location.reload();
     } else {
-      app = initializeApp(cfg);
-      auth = getAuth(app);
-      db = getFirestore(app);
+      app = initializeApp(cfg); auth = getAuth(app); db = getFirestore(app);
       const emailOf = u => u.toLowerCase() + '@dzmusic.app';
-
-      window.dzSaveCloud = () => {
-        if (auth.currentUser) {
-          setDoc(doc(db, 'users', auth.currentUser.uid), window.dzGetData(), { merge: true }).catch(() => {});
-        }
-      };
-      window.dzLogout = () => {
-        if (unsubPosts) unsubPosts();
-        if (unsubSongs) unsubSongs();
-        signOut(auth);
-      };
+      window.dzSaveCloud = () => { if (auth.currentUser) setDoc(doc(db, 'users', auth.currentUser.uid), window.dzGetData(), { merge: true }).catch(()=>{}); };
+      window.dzLogout = () => { if (unsubPosts) unsubPosts(); if (unsubSongs) unsubSongs(); signOut(auth); };
       window.dzAddPost = text => auth.currentUser && addDoc(collection(db, 'posts'), { name: window.dzUser?.name || 'DZ', text, ts: Date.now() });
       window.dzAddSong = s => auth.currentUser && addDoc(collection(db, 'songs'), { ...s, ts: Date.now() });
 
       window.dzSubmit = async e => {
-        e.preventDefault();
-        if (busy) return;
-        busy = true;
-        const u = $('gate-user').value.trim();
-        const p = $('gate-pass').value;
-        const p2 = $('gate-pass2').value;
+        e.preventDefault(); if (busy) return; busy = true;
+        const u = $('gate-user').value.trim(), p = $('gate-pass').value, p2 = $('gate-pass2').value;
         try {
-          if (mode === 'login') {
-            await signInWithEmailAndPassword(auth, emailOf(u), p);
-          } else {
+          if (mode === 'login') await signInWithEmailAndPassword(auth, emailOf(u), p);
+          else {
             if (p !== p2) throw new Error('Les mots de passe ne correspondent pas.');
             const cred = await createUserWithEmailAndPassword(auth, emailOf(u), p);
             await runTransaction(db, async tx => {
@@ -12013,25 +11988,14 @@ Traité et analysé dans le code
               tx.set(doc(db, 'users', cred.user.uid), { name: u, completedCourses: [], xp: 120, songs: [], culture: [] });
             });
           }
-        } catch (err) {
-          $('gate-msg').textContent = err.message;
-          $('gate-msg').classList.remove('hidden');
-        }
+        } catch (err) { $('gate-msg').textContent = err.message; $('gate-msg').classList.remove('hidden'); }
         busy = false;
       };
 
       onAuthStateChanged(auth, async user => {
-        if (!user) {
-          $('login-gate').classList.remove('hidden');
-          $('gate-form').classList.remove('hidden');
-          gateText();
-          return;
-        }
+        if (!user) { $('login-gate').classList.remove('hidden'); $('gate-form').classList.remove('hidden'); gateText(); return; }
         const snap = await getDoc(doc(db, 'users', user.uid));
-        window.dzApplyData(
-          snap.exists() ? snap.data() : { name: user.email.split('@')[0], completedCourses: [], xp: 120 },
-          user
-        );
+        window.dzApplyData(snap.exists() ? snap.data() : { name: user.email.split('@')[0], completedCourses: [], xp: 120 }, user);
         $('login-gate').classList.add('hidden');
         unsubPosts = onSnapshot(query(collection(db, 'posts'), orderBy('ts', 'desc'), limit(50)), s => window.dzSetPosts(s.docs.map(d => d.data())));
         unsubSongs = onSnapshot(query(collection(db, 'songs'), orderBy('ts', 'desc'), limit(100)), s => window.dzSetSongs(s.docs.map(d => d.data())));

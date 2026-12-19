@@ -885,6 +885,58 @@
     };
     window.dzSetPosts = list => { communityPosts = list; if (currentSection === 'community') renderCommunity(); };
     window.dzSetSongs = list => { userSongsList = list.concat(legacySongs.filter(o => !list.some(n => n.title === o.title && n.chords === o.chords))); if (currentSection === 'songs') refreshSongsResults(); };
+    let sharedScoresList = [];
+    window.dzSetScores = list => { sharedScoresList = list; if (currentSection === 'theory') renderTheorySection(); };
+
+    function shareComposedStaff() {
+      if (!composedStaffNotes.length) return showToast('La portée est vide.');
+      const titleInput = document.getElementById('staff-export-title');
+      const title = (titleInput?.value || '').trim();
+      if (!title) {
+        titleInput?.focus();
+        return showToast('Entrez un nom pour la portée avant de partager.');
+      }
+      const entry = {
+        title,
+        bpm: metroBpm,
+        signature: metroSignature,
+        notes: composedStaffNotes.map(n => ({ ...n }))
+      };
+      if (window.dzAddScore) {
+        window.dzAddScore(entry)
+          .then(() => {
+            userState.xp += 25;
+            updateDashboardStats();
+            showToast(`Portée « ${title} » partagée ! +25 XP`);
+          })
+          .catch(() => showToast('Erreur lors du partage de la portée.'));
+      } else {
+        sharedScoresList.unshift({ ...entry, author: userState.name || 'Musicien DZ', ts: Date.now() });
+        renderTheorySection();
+        showToast(`Portée « ${title} » ajoutée localement.`);
+      }
+    }
+
+    function loadSharedScore(idx, autoPlay = false) {
+      const sc = sharedScoresList[idx];
+      if (!sc || !Array.isArray(sc.notes)) return;
+      stopComposedStaff();
+      composedStaffNotes = sc.notes.map(n => ({ ...n }));
+      metroBpm = Number(sc.bpm) || 100;
+      metroSignature = sc.signature || '4/4';
+      const titleEl = document.getElementById('staff-export-title');
+      if (titleEl) titleEl.value = sc.title || '';
+      renderTheorySection();
+      showToast(`Portée « ${sc.title} » chargée !`);
+      if (autoPlay) playComposedStaff();
+    }
+
+    function removeSharedScore(id) {
+      if (!id || !window.dzDeleteScore) return;
+      window.dzDeleteScore(id)
+        .then(() => showToast('Portée supprimée.'))
+        .catch(() => showToast('Suppression impossible.'));
+    }
 
     // =========================================================================
     // 3. MOTEUR AUDIO WEB AUDIO API + 72 ACCORDS
@@ -1881,6 +1933,9 @@
 
           <div class="flex flex-wrap items-center gap-2 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
             <input id="staff-export-title" type="text" placeholder="${t('exportTitlePh')}" class="flex-1 min-w-[180px] px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:border-emerald-500"/>
+            <button onclick="shareComposedStaff()" class="rgb-glow-btn px-4 py-2 rounded-xl text-slate-950 text-xs font-extrabold transition">
+              <i class="fa-solid fa-share-nodes me-1"></i> Partager
+            </button>
             <button onclick="exportStaffAsBWImage()" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 text-xs font-extrabold hover:opacity-90 transition">
               <i class="fa-solid fa-download me-1"></i> ${t('exportBwBtn')}
             </button>
@@ -1909,6 +1964,54 @@
             </div>
           </div>
           <div dir="ltr">${renderMultiLineStaffSvg()}</div>
+
+          <div class="pt-5 border-t border-slate-200 dark:border-slate-800 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-extrabold text-cyan-500 uppercase">Bibliothèque Communautaire</span>
+                <h4 class="font-display text-lg font-extrabold">Portées Partagées (${sharedScoresList.length})</h4>
+              </div>
+            </div>
+            ${sharedScoresList.length ? `
+              <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                ${sharedScoresList.map((sc, idx) => `
+                  <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-3">
+                    <div>
+                      <div class="flex items-start justify-between gap-2">
+                        <h5 class="font-display font-extrabold text-sm leading-snug">${escHtml(sc.title || 'Sans titre')}</h5>
+                        ${sc.uid && sc.uid === window.dzUid ? `
+                          <button onclick="removeSharedScore('${escHtml(sc.id || '')}')" class="text-rose-500 hover:text-rose-400 text-xs" title="Supprimer">
+                            <i class="fa-solid fa-trash"></i>
+                          </button>
+                        ` : ''}
+                      </div>
+                      <p class="text-[11px] text-slate-400 mt-1">
+                        Par <strong class="text-emerald-500">@${escHtml(sc.author || 'DZ')}</strong>
+                        ${sc.ts ? ' • ' + new Date(sc.ts).toLocaleDateString() : ''}
+                      </p>
+                      <div class="flex flex-wrap gap-1.5 mt-2 text-[10px] font-mono font-bold">
+                        <span class="px-2 py-0.5 rounded-lg bg-slate-200 dark:bg-slate-800">${escHtml(sc.signature || '4/4')}</span>
+                        <span class="px-2 py-0.5 rounded-lg bg-slate-200 dark:bg-slate-800">${Number(sc.bpm) || 100} BPM</span>
+                        <span class="px-2 py-0.5 rounded-lg bg-cyan-500/15 text-cyan-500">${Array.isArray(sc.notes) ? sc.notes.length : 0} symboles</span>
+                      </div>
+                    </div>
+                    <div class="flex gap-2">
+                      <button onclick="loadSharedScore(${idx}, false)" class="flex-1 px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-[11px] font-extrabold transition">
+                        <i class="fa-solid fa-eye me-1"></i> Voir
+                      </button>
+                      <button onclick="loadSharedScore(${idx}, true)" class="flex-1 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold transition">
+                        <i class="fa-solid fa-play me-1"></i> Lire
+                      </button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `
+              <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-dashed border-slate-300 dark:border-slate-700 text-center text-xs text-slate-400">
+                Aucune portée partagée pour le moment. Donnez un nom à la vôtre et cliquez sur « Partager » !
+              </div>
+            `}
+          </div>
         </div>
 
         <div class="rgb-border-card p-6 rounded-3xl bg-slate-900 text-white space-y-4">
@@ -3795,7 +3898,7 @@
     };
     // Les anciens comptes utilisent @dzmusic.local, les comptes créés récemment @dzmusic.app : on essaie les deux.
     const DOMAINS = ['@dzmusic.local', '@dzmusic.app'];
-    let mode = 'login', busy = false, errKey = '', errCode = '', auth, db, unsubPosts, unsubSongs;
+    let mode = 'login', busy = false, errKey = '', errCode = '', auth, db, unsubPosts, unsubSongs, unsubScores;
 
     function gateText() {
       const m = L[window.currentLang] || L.fr;
@@ -3822,7 +3925,7 @@
       await setDoc(doc(db, 'users', currentUser.uid), { ...d, updatedAt: serverTimestamp() }, { merge: true });
     }
     window.dzSaveCloud = () => { clearTimeout(timer); timer = setTimeout(() => saveNow().catch(() => {}), 800); };
-    window.dzLogout = async () => { if (unsubPosts) unsubPosts(); if (unsubSongs) unsubSongs(); await signOut(auth); location.reload(); };
+    window.dzLogout = async () => { if (unsubPosts) unsubPosts(); if (unsubSongs) unsubSongs(); if (unsubScores) unsubScores(); await signOut(auth); location.reload(); };
 
     const who = () => (window.dzUser?.name || 'Musicien DZ').slice(0, 80);
     window.dzAddPost = text => currentUser && addDoc(collection(db, 'posts'), { uid: currentUser.uid, author: who(), name: who(), role: 'Membre', text, likedBy: [], ts: Date.now(), createdAt: serverTimestamp() });
@@ -3830,6 +3933,8 @@
     window.dzDeletePost = id => deleteDoc(doc(db, 'posts', id));
     window.dzAddSong = sg => currentUser && addDoc(collection(db, 'songs'), { ...sg, style: sg.genre, lyrics: sg.desc || '', uid: currentUser.uid, author: who(), ts: Date.now(), createdAt: serverTimestamp() });
     window.dzDeleteSong = id => deleteDoc(doc(db, 'songs', id));
+    window.dzAddScore = sc => currentUser && addDoc(collection(db, 'scores'), { ...sc, uid: currentUser.uid, author: who(), ts: Date.now(), createdAt: serverTimestamp() });
+    window.dzDeleteScore = id => deleteDoc(doc(db, 'scores', id));
 
     window.dzSubmit = async ev => {
       ev.preventDefault(); if (busy) return;
@@ -3867,6 +3972,7 @@
       if (!user) {
         if (unsubPosts) { unsubPosts(); unsubPosts = null; }
         if (unsubSongs) { unsubSongs(); unsubSongs = null; }
+        if (unsubScores) { unsubScores(); unsubScores = null; }
         currentUser = null; loaded = false; window.dzUid = null;
         $('login-gate').classList.remove('hidden'); $('gate-form').classList.remove('hidden'); gateText(); return;
       }
@@ -3881,6 +3987,7 @@
         loaded = true;
         unsubPosts = onSnapshot(query(collection(db, 'posts'), limit(200)), s => window.dzSetPosts(s.docs.map(d => norm({ id: d.id, ...d.data() })).sort(byTs).slice(0, 50)), onErr('posts'));
         unsubSongs = onSnapshot(query(collection(db, 'songs'), limit(300)), s => window.dzSetSongs(s.docs.map(d => norm({ id: d.id, ...d.data() })).sort(byTs)), onErr('songs'));
+        unsubScores = onSnapshot(query(collection(db, 'scores'), limit(200)), s => window.dzSetScores(s.docs.map(d => norm({ id: d.id, ...d.data() })).sort(byTs)), onErr('scores'));
         $('login-gate').classList.add('hidden'); $('gate-pass').value = ''; $('gate-pass2').value = '';
         if (window.showToast) showToast('Bienvenue sur DZ Music Pro, ' + name + ' !');
       } catch (e) {

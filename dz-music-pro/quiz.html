@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Pro Varié — DZ Music Pro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-slate-50 dark:bg-[#070b14] text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+  <div id="dz-header"></div>
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-8">
+    
+  <div class="max-w-2xl mx-auto">
+    <div class="mb-6 text-center">
+      <h1 class="font-display font-extrabold text-3xl">Quiz Pro — Entraînement Varié</h1>
+      <p class="text-sm text-slate-500 dark:text-slate-400">Accords, intervalles, armures, relatifs mineurs et maqâmât (fini la répétition en Hz).</p>
+    </div>
+
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+      <div class="flex items-center justify-between text-xs font-bold text-slate-500 mb-4">
+        <span id="q-cat">Catégorie</span>
+        <span id="q-score">Score : 0</span>
+      </div>
+      <h2 id="q-text" class="font-display font-extrabold text-xl mb-6">Chargement...</h2>
+      <div id="q-options" class="grid gap-3"></div>
+      <div id="q-feedback" class="mt-5 text-sm font-bold min-h-[24px]"></div>
+      <button id="q-next" class="hidden mt-4 w-full py-3 rounded-2xl rgb-glow-btn text-slate-950 text-sm font-extrabold">Question suivante</button>
+    </div>
+  </div>
+
+  <script>
+    const BANK = [
+      { cat: 'Maqâmât', q: 'Quel intervalle caractérise le Maqâm Rast sur le 3e degré (Mi) ?', opts: ['Mi naturel', 'Mi demi-bémol (Mi½♭)', 'Mi dièse', 'Mi double-bémol'], ans: 1 },
+      { cat: 'Maqâmât', q: 'Quel maqâm est célèbre pour sa seconde augmentée (Mi♭ → Fa#) ?', opts: ['Bayâti', 'Nahâwand', 'Hijâz', 'Rast'], ans: 2 },
+      { cat: 'Théorie', q: 'Combien de demi-tons séparent la tonique de la quinte juste ?', opts: ['5', '6', '7', '8'], ans: 2 },
+      { cat: 'Théorie', q: 'Quelle est la relative mineure de Do Majeur (C) ?', opts: ['La mineur (Am)', 'Ré mineur (Dm)', 'Mi mineur (Em)', 'Sol mineur (Gm)'], ans: 0 },
+      { cat: 'Théorie', q: 'Combien de dièses possède la tonalité de Sol Majeur (G) ?', opts: ['0', '1 (Fa#)', '2 (Fa#, Do#)', '3'], ans: 1 },
+      { cat: 'Accords', q: 'Quelles notes forment l’accord de Do Majeur (C) ?', opts: ['Do – Mi♭ – Sol', 'Do – Mi – Sol', 'Do – Fa – Sol', 'Do – Mi – La'], ans: 1 },
+      { cat: 'Accords', q: 'Quelle note est abaissée d’un demi-ton dans un accord mineur par rapport au majeur ?', opts: ['La fondamentale', 'La tierce', 'La quinte', 'L’octave'], ans: 1 },
+      { cat: 'Rythme', q: 'Dans une mesure en 6/8, combien y a-t-il de croches par mesure ?', opts: ['3', '4', '6', '8'], ans: 2 },
+      { cat: 'Patrimoine DZ', q: 'Combien de Noubas compte traditionnellement le répertoire andalou ?', opts: ['7', '10', '12', '24'], ans: 2 },
+      { cat: 'Accords', q: 'Un accord diminué (dim) est composé de :', opts: ['Deux tierces mineures', 'Deux tierces majeures', 'Tierce majeure + quinte juste', 'Quarte + quinte'], ans: 0 }
+    ];
+
+    let score = 0, current = null;
+    function loadQ() {
+      current = BANK[Math.floor(Math.random() * BANK.length)];
+      document.getElementById('q-cat').textContent = current.cat;
+      document.getElementById('q-text').textContent = current.q;
+      document.getElementById('q-feedback').textContent = '';
+      document.getElementById('q-next').classList.add('hidden');
+      const box = document.getElementById('q-options');
+      box.innerHTML = '';
+      current.opts.forEach((opt, i) => {
+        const b = document.createElement('button');
+        b.className = 'w-full text-start px-4 py-3 rounded-2xl text-sm font-bold bg-slate-100 dark:bg-slate-800 hover:bg-cyan-500/20 border border-slate-200 dark:border-slate-700 transition';
+        b.textContent = opt;
+        b.addEventListener('click', () => answer(i, b));
+        box.appendChild(b);
+      });
+    }
+    function answer(i, btn) {
+      const fb = document.getElementById('q-feedback');
+      document.querySelectorAll('#q-options button').forEach(b => b.disabled = true);
+      if (i === current.ans) {
+        score++; DZCore.addXP(15);
+        btn.className = 'w-full text-start px-4 py-3 rounded-2xl text-sm font-extrabold bg-emerald-500 text-slate-950';
+        fb.textContent = 'Bonne réponse ! (+15 XP)';
+        fb.className = 'mt-5 text-sm font-bold text-emerald-500';
+      } else {
+        btn.className = 'w-full text-start px-4 py-3 rounded-2xl text-sm font-extrabold bg-rose-500 text-white';
+        fb.textContent = 'Mauvaise réponse. La bonne réponse était : ' + current.opts[current.ans];
+        fb.className = 'mt-5 text-sm font-bold text-rose-500';
+      }
+      document.getElementById('q-score').textContent = 'Score : ' + score;
+      document.getElementById('q-next').classList.remove('hidden');
+    }
+    document.getElementById('q-next').addEventListener('click', loadQ);
+    loadQ();
+  </script>
+
+  </main>
+  <div id="dz-footer"></div>
+  <script src="js/audio.js"></script>
+  <script src="js/core.js"></script>
+  
+  <script>DZCore.renderLayout('quiz');</script>
+</body>
+</html>

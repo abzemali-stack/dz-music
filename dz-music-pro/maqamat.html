@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maqâmât DZ & 12 Noubas — DZ Music Pro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-slate-50 dark:bg-[#070b14] text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+  <div id="dz-header"></div>
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-8">
+    
+  <div class="mb-6">
+    <h1 class="font-display font-extrabold text-3xl">Laboratoire Maqâmât &amp; 12 Noubas</h1>
+    <p class="text-sm text-slate-500 dark:text-slate-400">Écoutez la différence exacte entre Mi♭, Mi½♭ (quart de ton) et Mi naturel.</p>
+  </div>
+
+  <div class="bg-gradient-to-r from-fuchsia-950 to-slate-900 text-white rounded-3xl p-6 mb-8 border border-fuchsia-500/30">
+    <h2 class="font-display font-extrabold text-lg mb-3">Comparateur de Quart de Ton (Mi)</h2>
+    <div class="flex flex-wrap gap-3">
+      <button onclick="DZAudio.playNote('D#4','oud',1.0,0,false)" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">Mi♭ (Occidental)</button>
+      <button onclick="DZAudio.playNote('E4','oud',1.0,0,true)" class="px-4 py-2.5 rounded-xl bg-fuchsia-500 hover:bg-fuchsia-400 text-slate-950 text-xs font-extrabold">Mi½♭ (Quart de ton -50¢)</button>
+      <button onclick="DZAudio.playNote('E4','oud',1.0,0,false)" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">Mi Naturel</button>
+    </div>
+  </div>
+
+  <div id="maqam-list" class="grid md:grid-cols-2 gap-5 mb-10"></div>
+
+  <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6">
+    <h2 class="font-display font-extrabold text-lg mb-4">Les 12 Noubas Andalouses</h2>
+    <div id="noubas-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+  </div>
+
+  <script>
+    const lang = DZCore.getLang();
+    document.getElementById('maqam-list').innerHTML = MAQAMAT_DATA.map((m, i) => `
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="font-display font-extrabold text-lg">${m.name[lang] || m.name.fr}</h3>
+          <button onclick="playScale(${i})" class="rgb-glow-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold text-slate-950"><i class="fa-solid fa-play me-1"></i> Gamme</button>
+        </div>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">${m.desc[lang] || m.desc.fr}</p>
+        <div class="flex flex-wrap gap-1.5">
+          ${m.notes.map(n => `<button onclick="DZAudio.playNote('${n.note}','oud',0.8,0,${n.qf})" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${n.qf ? 'bg-fuchsia-500/20 text-fuchsia-500 border border-fuchsia-500/40' : 'bg-slate-100 dark:bg-slate-800'}">${n.label}</button>`).join('')}
+        </div>
+      </div>
+    `).join('');
+
+    function playScale(idx) {
+      const m = MAQAMAT_DATA[idx];
+      m.notes.forEach((n, k) => DZAudio.playNote(n.note, 'oud', 0.65, k * 0.36, n.qf));
+      DZCore.addXP(5);
+    }
+
+    document.getElementById('noubas-grid').innerHTML = NOUBAS_12.map((name, i) => `
+      <div class="p-3 rounded-2xl bg-slate-100 dark:bg-slate-800/80 text-xs font-bold flex items-center gap-2">
+        <span class="w-6 h-6 rounded-lg bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-[10px]">${i+1}</span>
+        <span>${name}</span>
+      </div>
+    `).join('');
+  </script>
+
+  </main>
+  <div id="dz-footer"></div>
+  <script src="js/audio.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/data/maqamat.js"></script>
+  <script>DZCore.renderLayout('maqamat');</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portée & Métronome — DZ Music Pro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-slate-50 dark:bg-[#070b14] text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+  <div id="dz-header"></div>
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-8">
+    
+  <div class="mb-6">
+    <h1 class="font-display font-extrabold text-3xl">Éditeur de Portée &amp; Métronome</h1>
+    <p class="text-sm text-slate-500 dark:text-slate-400">Rendu SVG 100 % vectoriel (zéro carré vide sur mobile) et métronome précis via AudioContext.</p>
+  </div>
+
+  <div class="grid lg:grid-cols-3 gap-6">
+    <div class="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-xl">
+      <div class="flex flex-wrap gap-2 mb-4" id="note-palette"></div>
+      <div class="flex flex-wrap gap-2 mb-4">
+        <button id="staff-play" class="rgb-glow-btn px-4 py-2 rounded-xl text-xs font-extrabold text-slate-950"><i class="fa-solid fa-play me-1"></i> Lire la portée</button>
+        <button id="staff-clear" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-500/15 text-rose-500 border border-rose-500/30">Effacer</button>
+        <button id="staff-export" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800">Exporter PNG</button>
+      </div>
+      <div id="staff-wrap" class="bg-white rounded-2xl p-3 border border-slate-200 overflow-x-auto"></div>
+    </div>
+
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-xl">
+      <h2 class="font-display font-extrabold text-lg mb-3"><i class="fa-solid fa-stopwatch text-cyan-500 me-1"></i> Métronome Précis</h2>
+      <div class="text-5xl font-display font-extrabold text-center my-4" id="bpm-val">100 BPM</div>
+      <input type="range" id="bpm-range" min="40" max="220" value="100" class="w-full accent-emerald-500 mb-5" />
+      <button id="metro-toggle" class="w-full py-3 rounded-2xl text-sm font-extrabold bg-emerald-500 text-slate-950">Démarrer</button>
+    </div>
+  </div>
+
+  <script>
+    const STAFF_NOTES = [
+      { label:'Do', note:'C4', y:110 }, { label:'Ré', note:'D4', y:100 }, { label:'Mi', note:'E4', y:90 },
+      { label:'Fa', note:'F4', y:80 },  { label:'Sol', note:'G4', y:70 }, { label:'La', note:'A4', y:60 },
+      { label:'Si', note:'B4', y:50 },  { label:'Do5', note:'C5', y:40 }
+    ];
+    let seq = [STAFF_NOTES[0], STAFF_NOTES[2], STAFF_NOTES[4], STAFF_NOTES[7]];
+    const pal = document.getElementById('note-palette');
+    STAFF_NOTES.forEach(n => {
+      const b = document.createElement('button');
+      b.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 transition';
+      b.textContent = '+ ' + n.label;
+      b.addEventListener('click', () => {
+        if (seq.length >= 20) return DZCore.toast('Limite de 20 notes atteinte.', 'err');
+        seq.push(n); DZAudio.playNote(n.note, 'piano', 0.5); drawStaff();
+      });
+      pal.appendChild(b);
+    });
+
+    function drawStaff() {
+      const w = Math.max(520, 100 + seq.length * 46), h = 150;
+      let svg = `<svg id="staff-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">`;
+      svg += `<rect width="${w}" height="${h}" fill="#ffffff"/>`;
+      for (let i = 0; i < 5; i++) {
+        const y = 30 + i * 16;
+        svg += `<line x1="16" y1="${y}" x2="${w - 16}" y2="${y}" stroke="#1e293b" stroke-width="1.5"/>`;
+      }
+      // Simple vector G-clef badge
+      svg += `<text x="24" y="84" font-family="Georgia, serif" font-size="60" font-weight="bold" fill="#0f172a">G</text>`;
+      seq.forEach((n, idx) => {
+        const x = 86 + idx * 44;
+        if (n.y >= 110) svg += `<line x1="${x-12}" y1="110" x2="${x+12}" y2="110" stroke="#0f172a" stroke-width="2"/>`;
+        svg += `<ellipse cx="${x}" cy="${n.y}" rx="9" ry="6.5" transform="rotate(-15 ${x} ${n.y})" fill="#0f172a"/>`;
+        svg += `<line x1="${x+8}" y1="${n.y}" x2="${x+8}" y2="${n.y-36}" stroke="#0f172a" stroke-width="2"/>`;
+        svg += `<text x="${x}" y="138" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#475569">${n.label}</text>`;
+      });
+      svg += `</svg>`;
+      document.getElementById('staff-wrap').innerHTML = svg;
+    }
+
+    document.getElementById('staff-play').addEventListener('click', () => {
+      seq.forEach((n, i) => DZAudio.playNote(n.note, 'piano', 0.45, i * 0.42));
+    });
+    document.getElementById('staff-clear').addEventListener('click', () => { seq = []; drawStaff(); });
+    document.getElementById('staff-export').addEventListener('click', () => {
+      const svgEl = document.getElementById('staff-svg');
+      if (!svgEl) return;
+      const xml = new XMLSerializer().serializeToString(svgEl);
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = svgEl.clientWidth || 600; c.height = 150;
+        c.getContext('2d').drawImage(img, 0, 0);
+        const a = document.createElement('a');
+        a.download = 'portee-dz-music-pro.png'; a.href = c.toDataURL('image/png'); a.click();
+        DZCore.toast('PNG exporté !', 'ok');
+      };
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+    });
+    drawStaff();
+
+    // Métronome AudioContext
+    let metroOn = false, metroTimer = null, beat = 0;
+    const bpmRange = document.getElementById('bpm-range');
+    const bpmVal = document.getElementById('bpm-val');
+    bpmRange.value = DZCore.lsGet('dz_bpm') || '100';
+    bpmVal.textContent = bpmRange.value + ' BPM';
+    bpmRange.addEventListener('input', () => {
+      bpmVal.textContent = bpmRange.value + ' BPM';
+      DZCore.lsSet('dz_bpm', bpmRange.value);
+    });
+    document.getElementById('metro-toggle').addEventListener('click', function() {
+      metroOn = !metroOn;
+      this.textContent = metroOn ? 'Arrêter' : 'Démarrer';
+      this.className = metroOn ? 'w-full py-3 rounded-2xl text-sm font-extrabold bg-rose-500 text-white' : 'w-full py-3 rounded-2xl text-sm font-extrabold bg-emerald-500 text-slate-950';
+      if (metroOn) {
+        const step = () => {
+          if (!metroOn) return;
+          DZAudio.playClick(beat % 4 === 0);
+          beat++;
+          metroTimer = setTimeout(step, 60000 / (parseInt(bpmRange.value, 10) || 100));
+        };
+        step();
+      } else {
+        clearTimeout(metroTimer); beat = 0;
+      }
+    });
+  </script>
+
+  </main>
+  <div id="dz-footer"></div>
+  <script src="js/audio.js"></script>
+  <script src="js/core.js"></script>
+  
+  <script>DZCore.renderLayout('theorie');</script>
+</body>
+</html>

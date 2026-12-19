@@ -828,6 +828,7 @@
     // =========================================================================
     let userState = { name: null, completedCourses: [], xp: 120 };
     let userSongsList = [];
+    let legacySongs = [];
     let userCultureList = [];
     let communityPosts = [];
     let currentSection = 'home';
@@ -869,12 +870,13 @@
     window.addEventListener('keydown', e => { if (e.key === 'Escape') closeAuthModal(); });
     document.getElementById('auth-modal')?.addEventListener('click', e => { if (e.target.id === 'auth-modal') closeAuthModal(); });
 
-    window.dzGetData = () => ({ name: userState.name, completedCourses: userState.completedCourses, xp: userState.xp, songs: userSongsList, culture: userCultureList });
+    window.dzGetData = () => ({ name: userState.name, completedCourses: userState.completedCourses, xp: userState.xp, songs: legacySongs, culture: userCultureList });
     window.dzApplyData = (d, user) => {
       userState.name = d.name;
       userState.completedCourses = Array.isArray(d.completedCourses) ? d.completedCourses : [];
       userState.xp = typeof d.xp === 'number' ? d.xp : 120;
-      userSongsList = Array.isArray(d.songs) ? d.songs : [];
+      legacySongs = Array.isArray(d.songs) ? d.songs : [];
+      userSongsList = legacySongs.slice();
       userCultureList = Array.isArray(d.culture) ? d.culture : [];
       window.dzUid = user.uid;
       window.dzUser = { name: d.name, email: user.email || '', photo: user.photoURL || '' };
@@ -882,7 +884,7 @@
       setAppLanguage(currentLang);
     };
     window.dzSetPosts = list => { communityPosts = list; if (currentSection === 'community') renderCommunity(); };
-    window.dzSetSongs = list => { userSongsList = list; if (currentSection === 'songs') renderSongsLibrary(); };
+    window.dzSetSongs = list => { userSongsList = list.concat(legacySongs.filter(o => !list.some(n => n.title === o.title && n.chords === o.chords))); if (currentSection === 'songs') renderSongsLibrary(); };
 
     // =========================================================================
     // 3. MOTEUR AUDIO WEB AUDIO API + 72 ACCORDS
@@ -1730,6 +1732,10 @@
     // =========================================================================
     // 6. ACADÉMIE (28 COURS, 28 PHOTOS UNIQUES, 3 LANGUES, ZÉRO AUDIO)
     // =========================================================================
+    const COURSE_DEMO_NOTES = {'cest-quoi-la-musique':['C4','E4','G4','C5','G4','E4','C4'],'differents-types-musique':['A4','C5','D5','D#5','E5','G5','A5'],'familles-instruments':['G3','D4','A4','E5'],'ton-et-demi-ton':['C4','D4','E4','F4','G4','A4','B4','C5'],'rythme-tempo-mesures':['C4','G4','E4','G4','C5','G4'],'solfege-complet':['C4','D4','E4','F4','G4','A4','B4','C5'],'intervalles-complets':['C4','E4','C4','F4','C4','G4','C4','C5'],'harmonie-accords':['C4','E4','G4','B4'],'cercle-des-quintes':['C4','G4','D5','A4','E4','B4'],'progressions-accords-composition':['A4','G4','F4','E4'],'guide-complet-piano':['C4','G4','E5','G4','C4'],'guide-complet-guitare':['E2','A2','D3','G3','B3','E4'],'improvisation-solos':['A4','C5','D5','D#5','E5','G5','A5'],'oreille-musicale-chant':['C4','E4','G4','A4','G4','E4','C4'],'mixage-mao-home-studio':['C4','G4','C5','E5'],'percussions-algeriennes':['C3','G3','G3','C3','G3'],'chaabi-mandole':['D4','A3','D3','G2','C2'],'musique-andalouse-dz':['C4','D4','E4','F4','G4','A4','B4','C5'],'musique-kabyle-rai':['D4','D#4','F4','G4','A4','A#4','C5','D5'],'maqamat-quarts':['D4','E4','F4','G4','A4','B4','C5','D5']};
+    function playDemoMidis(id) {
+      (COURSE_DEMO_NOTES[id] || ['C4','E4','G4','C5','G4','E4','C4']).forEach((n, i) => playNoteName(n, 'piano', 0.45, i * 0.25));
+    }
     const ACADEMY_COURSES = [
       {
         id:'cest-quoi-la-musique', cat:'INT', level:{fr:'Fondations • Niveau 1',en:'Foundations • Level 1',ar:'الأساسيات • المستوى 1'}, icon:'fa-wave-square',
@@ -2558,9 +2564,12 @@
                 <h3 class="font-display font-extrabold text-lg leading-snug">${title}</h3>
                 <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${summary}</p>
               </div>
-              <button onclick="openCourseLesson('${c.id}')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition flex items-center justify-center gap-2">
-                <i class="fa-solid fa-book-open"></i> ${t('openLesson')}
-              </button>
+              <div class="flex gap-2">
+                <button onclick="openCourseLesson('${c.id}')" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-book-open"></i> ${t('openLesson')}
+                </button>
+                <button onclick="playDemoMidis('${c.id}')" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-500 hover:text-slate-950 text-xs font-bold transition"><i class="fa-solid fa-volume-high"></i></button>
+              </div>
             </div>
           </div>`;
       }).join('');
@@ -2583,6 +2592,7 @@
           <img src="${c.photo}" alt="${title}" class="w-full h-full object-cover" onerror="this.style.display='none'" />
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/55 to-black/25"></div>
           <div class="absolute top-4 end-4 z-20 flex items-center gap-2">
+            <button onclick="playDemoMidis('${c.id}')" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold shadow-lg transition flex items-center gap-2"><i class="fa-solid fa-volume-high"></i> ${({fr:"Écouter l'exemple",en:'Listen to Example',ar:'استمع للمثال'})[currentLang] || "Écouter l'exemple"}</button>
             <button onclick="completeCourse('${c.id}')" class="px-4 py-2 rounded-xl ${done ? 'bg-emerald-500 text-slate-950' : 'bg-white text-slate-950 hover:bg-emerald-300'} text-xs font-extrabold shadow-lg transition flex items-center gap-1.5">
               <i class="fa-solid fa-circle-check"></i> ${done ? t('validatedBadge') : t('validateXp')}
             </button>
@@ -2669,8 +2679,23 @@
     // 8. CHANSONS & CULTURE
     // =========================================================================
     let songsSearchQuery = '';
+    function filterUserSongs(val) { songsSearchQuery = val; renderSongsLibrary(); const inp = document.querySelector('#sec-songs input[oninput^="filterUserSongs"]'); if (inp) { inp.focus(); inp.setSelectionRange(val.length, val.length); } }
+    async function deleteUserSong(idx) {
+      const sg = userSongsList[idx]; if (!sg) return;
+      try {
+        if (sg.id && window.dzDeleteSong) { await window.dzDeleteSong(sg.id); showToast('Chanson supprimée.'); }
+        else { legacySongs = legacySongs.filter(x => !(x.title === sg.title && x.chords === sg.chords)); userSongsList.splice(idx, 1); saveUserState(); renderSongsLibrary(); showToast('Chanson supprimée.'); }
+      } catch (e) { showToast('Suppression impossible.'); }
+    }
+    function deleteUserCulture(idx) { userCultureList.splice(idx, 1); saveUserState(); renderSongsLibrary(); }
+    function normalizeChordToken(tok) {
+      const c = String(tok || '').trim();
+      const map = [['Sol#','G#'],['Do#','C#'],['Ré#','D#'],['Re#','D#'],['Fa#','F#'],['La#','A#'],['Sol','G'],['Do','C'],['Ré','D'],['Re','D'],['Mi','E'],['Fa','F'],['La','A'],['Si','B']];
+      for (const [fr, en] of map) if (c.toLowerCase().startsWith(fr.toLowerCase())) return en + c.slice(fr.length);
+      return c ? c[0].toUpperCase() + c.slice(1) : 'Am';
+    }
     function playChordProgressionText(chordsStr) {
-      const tokens = String(chordsStr || '').split(/[-–,/|→\s]+/).map(s => s.trim()).filter(Boolean);
+      const tokens = String(chordsStr || '').split(/[-–,/|→•\s]+/).map(s => s.trim()).filter(Boolean).map(normalizeChordToken);
       let d = 0;
       tokens.forEach(tok => {
         const clean = tok.replace(/[^A-G#m7ajus4]/g, '');
@@ -2696,13 +2721,13 @@
       const info = document.getElementById('cult-info-in')?.value.trim() || '';
       if (!name) return showToast('Entrez le nom de l’artiste ou du patrimoine.');
       userCultureList.unshift({ name, region, info, date: new Date().toLocaleDateString() });
-      userState.xp += 25; updateDashboardStats(); renderSongsLibrary(); showToast('Fiche culturelle ajoutée ! +25 XP');
+      userState.xp += 25; updateDashboardStats(); saveUserState(); renderSongsLibrary(); showToast('Fiche culturelle ajoutée ! +25 XP');
     }
     function renderSongsLibrary() {
       const sec = document.getElementById('sec-songs');
       if (!sec) return;
       const q = songsSearchQuery.trim().toLowerCase();
-      const list = userSongsList.filter(s => !q || (s.title || '').toLowerCase().includes(q) || (s.artist || '').toLowerCase().includes(q));
+      const list = userSongsList.map((s, i) => ({ ...s, _idx: i })).filter(s => !q || (s.title || '').toLowerCase().includes(q) || (s.artist || '').toLowerCase().includes(q));
       sec.innerHTML = `
         <div class="grid lg:grid-cols-12 gap-6">
           <div class="lg:col-span-5 rgb-border-card p-6 rounded-3xl bg-white dark:bg-slate-900 space-y-3 h-fit">
@@ -2720,17 +2745,20 @@
           <div class="lg:col-span-7 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="font-display text-xl font-extrabold">${t('songsListTitle')} (${list.length})</h3>
-              <input type="text" value="${escHtml(songsSearchQuery)}" oninput="songsSearchQuery=this.value;renderSongsLibrary();" placeholder="${t('searchSongPh')}" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs focus:outline-none"/>
+              <input type="text" value="${escHtml(songsSearchQuery)}" oninput="filterUserSongs(this.value)" placeholder="${t('searchSongPh')}" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs focus:outline-none"/>
             </div>
             ${!list.length ? `<div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center text-xs text-slate-400">${t('songsEmpty')}</div>`
               : `<div class="space-y-3">${list.map(s => `
                 <div class="rgb-border-card p-4 rounded-2xl bg-white dark:bg-slate-900 space-y-2">
                   <div class="flex items-start justify-between gap-2">
-                    <div><span class="text-[10px] font-extrabold text-cyan-500 uppercase">${escHtml(s.genre || 'DZ')}</span><h4 class="font-display font-extrabold text-base">${escHtml(s.title)}</h4><p class="text-[11px] text-slate-400">${escHtml(s.artist || '')}</p></div>
+                    <div><span class="text-[10px] font-extrabold text-cyan-500 uppercase">${escHtml(s.genre || 'DZ')}</span><h4 class="font-display font-extrabold text-base">${escHtml(s.title)}</h4><p class="text-[11px] text-slate-400">${escHtml(s.artist || '')}${s.author ? ' • @' + escHtml(s.author) : ''}</p></div>
+                    <div class="flex gap-2">
+                    ${(!s.uid || s.uid === window.dzUid) ? `<button onclick="deleteUserSong(${s._idx})" class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 text-rose-500 text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}
                     <button onclick="playChordProgressionText('${escHtml(s.chords).replace(/'/g,'')}')" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-500 text-[11px] font-extrabold hover:bg-emerald-500 hover:text-slate-950 transition"><i class="fa-solid fa-play me-1"></i> ${t('listenChordsBtn')}</button>
+                    </div>
                   </div>
                   <div class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-950 font-mono text-xs text-cyan-500" dir="ltr">${escHtml(s.chords)}</div>
-                  ${s.desc ? `<p class="text-xs text-slate-500 dark:text-slate-400">${escHtml(s.desc)}</p>` : ''}
+                  ${s.desc ? `<pre class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 text-xs whitespace-pre-wrap font-mono">${escHtml(s.desc)}</pre>` : ''}
                 </div>`).join('')}</div>`}
           </div>
         </div>
@@ -2745,7 +2773,7 @@
           <div class="lg:col-span-7 space-y-3">
             <h3 class="font-display text-lg font-extrabold">${t('cultureListTitle')} (${userCultureList.length})</h3>
             ${!userCultureList.length ? `<div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center text-xs text-slate-400">${t('cultureEmpty')}</div>`
-              : `<div class="grid sm:grid-cols-2 gap-3">${userCultureList.map(c => `<div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1"><span class="text-[10px] font-extrabold text-amber-500 uppercase">${escHtml(c.region)}</span><h4 class="font-bold text-sm">${escHtml(c.name)}</h4><p class="text-xs text-slate-500">${escHtml(c.info)}</p></div>`).join('')}</div>`}
+              : `<div class="grid sm:grid-cols-2 gap-3">${userCultureList.map((c, i) => `<div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1"><div class="flex items-start justify-between gap-2"><span class="text-[10px] font-extrabold text-amber-500 uppercase">${escHtml(c.region || c.genre || '')}</span><button onclick="deleteUserCulture(${i})" class="px-2 py-1 rounded-lg bg-rose-500/15 text-rose-500 text-[10px]"><i class="fa-solid fa-trash"></i></button></div><h4 class="font-bold text-sm">${escHtml(c.name)}</h4><p class="text-xs text-slate-500">${escHtml(c.info || c.bio || '')}</p></div>`).join('')}</div>`}
           </div>
         </div>`;
     }
@@ -2913,15 +2941,25 @@
         feed.innerHTML = `<div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center text-xs text-slate-400">${t('commEmpty')}</div>`;
         return;
       }
-      feed.innerHTML = communityPosts.map(p => `
+      feed.innerHTML = communityPosts.map(p => {
+        const likedBy = Array.isArray(p.likedBy) ? p.likedBy : [];
+        const liked = likedBy.includes(window.dzUid);
+        const id = escHtml(p.id || '');
+        return `
         <div class="rgb-border-card p-4 rounded-2xl bg-white dark:bg-slate-900 space-y-1.5">
-          <div class="flex items-center justify-between text-xs">
-            <span class="font-extrabold text-emerald-500">@${escHtml(p.name || 'DZ')}</span>
-            <span class="text-[10px] text-slate-400">${p.ts ? new Date(p.ts).toLocaleString() : ''}</span>
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <div><span class="font-extrabold text-emerald-500">@${escHtml(p.name || p.author || 'DZ')}</span>${p.role ? `<span class="text-[11px] text-slate-400 ms-2">${escHtml(p.role)}</span>` : ''}<span class="text-[10px] text-slate-400 ms-2">${p.ts ? new Date(p.ts).toLocaleString() : ''}</span></div>
+            ${id ? `<div class="flex items-center gap-3">
+              <button onclick="dzLikePost('${id}')" class="text-xs ${liked ? 'text-rose-500' : 'text-slate-400'} font-bold"><i class="fa-solid fa-heart me-1"></i>${likedBy.length}</button>
+              ${p.uid && p.uid === window.dzUid ? `<button onclick="dzRemovePost('${id}')" class="text-xs text-slate-400 hover:text-rose-500"><i class="fa-solid fa-trash"></i></button>` : ''}
+            </div>` : ''}
           </div>
           <p class="text-xs text-slate-700 dark:text-slate-200 whitespace-pre-wrap">${escHtml(p.text)}</p>
-        </div>`).join('');
+        </div>`;
+      }).join('');
     }
+    function dzLikePost(id) { const p = communityPosts.find(x => x.id === id); if (p && window.dzToggleLike) window.dzToggleLike(id, (p.likedBy || []).includes(window.dzUid)).catch(() => showToast('Action impossible.')); }
+    function dzRemovePost(id) { if (window.dzDeletePost) window.dzDeletePost(id).catch(() => showToast('Suppression impossible.')); }
 
     // =========================================================================
     // 11. NAVIGATION, THÈME & LANGUES
@@ -3013,8 +3051,8 @@
   <!-- FIREBASE AUTH + FIRESTORE -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, runTransaction, collection, addDoc, onSnapshot, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, collection, addDoc, updateDoc, deleteDoc, arrayUnion, arrayRemove, onSnapshot, query, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
     const cfg = {
       apiKey: "AIzaSyBf-2lGEGc-wmY-Pt1n2iWx2VJERBSFmQo",
       authDomain: "dz-music-f4d24.firebaseapp.com",
@@ -3026,12 +3064,16 @@
 
     const $ = id => document.getElementById(id);
     const L = {
-      fr:{tLogin:'Bienvenue sur DZ Music',tSign:'Créer un compte',dLogin:'Connecte-toi avec ton nom d’utilisateur.',dSign:'Choisis un nom d’utilisateur unique et un mot de passe.',bLogin:'Se connecter',bSign:'Créer mon compte',toSign:'Pas encore de compte ? Créer un compte',toLogin:'Déjà un compte ? Se connecter',phUser:'Nom d’utilisateur (lettres, chiffres, _)',phPass:'Mot de passe (min. 6 caractères)',phPass2:'Confirmer le mot de passe',note:'Un nom d’utilisateur unique est requis pour chaque compte.'},
-      en:{tLogin:'Welcome to DZ Music',tSign:'Create an account',dLogin:'Sign in with your username.',dSign:'Pick a unique username and password.',bLogin:'Sign in',bSign:'Create account',toSign:'No account yet? Create one',toLogin:'Already have an account? Sign in',phUser:'Username (letters, numbers, _)',phPass:'Password (min. 6 chars)',phPass2:'Confirm password',note:'A unique username is required for every account.'},
-      ar:{tLogin:'مرحباً بك في DZ Music',tSign:'إنشاء حساب جديد',dLogin:'سجّل الدخول باسم المستخدم الخاص بك.',dSign:'اختر اسم مستخدم فريداً وكلمة مرور.',bLogin:'تسجيل الدخول',bSign:'إنشاء الحساب',toSign:'ليس لديك حساب؟ أنشئ حساباً',toLogin:'لديك حساب؟ سجّل الدخول',phUser:'اسم المستخدم (حروف إنجليزية، أرقام، _)',phPass:'كلمة المرور (6 أحرف على الأقل)',phPass2:'تأكيد كلمة المرور',note:'يلزم اسم مستخدم فريد لكل حساب.'}
+      fr:{tLogin:'Bienvenue sur DZ Music',tSign:'Créer un compte',dLogin:'Connecte-toi avec ton nom d’utilisateur.',dSign:'Choisis un nom d’utilisateur unique et un mot de passe.',bLogin:'Se connecter',bSign:'Créer mon compte',toSign:'Pas encore de compte ? Créer un compte',toLogin:'Déjà un compte ? Se connecter',phUser:'Nom d’utilisateur (lettres, chiffres, _)',phPass:'Mot de passe (min. 6 caractères)',phPass2:'Confirmer le mot de passe',note:'Nom d’utilisateur : 3 à 20 caractères (a-z, 0-9, . _ -). Mot de passe : 6 caractères minimum.',
+        err:{username:"Nom d'utilisateur invalide (3 à 20 caractères : a-z, 0-9, . _ -).",weak:'Mot de passe trop court (6 min).',mismatch:'Les mots de passe sont différents.',taken:'Ce nom est déjà utilisé.',bad:'Identifiants incorrects.',disabled:'Connexion par e-mail/mot de passe désactivée dans Firebase.',many:'Trop de tentatives, réessaie plus tard.',network:'Erreur réseau.',other:'Erreur, réessaie.'}},
+      en:{tLogin:'Welcome to DZ Music',tSign:'Create an account',dLogin:'Sign in with your username.',dSign:'Pick a unique username and password.',bLogin:'Sign in',bSign:'Create account',toSign:'No account yet? Create one',toLogin:'Already have an account? Sign in',phUser:'Username (letters, numbers, _)',phPass:'Password (min. 6 chars)',phPass2:'Confirm password',note:'Username: 3–20 chars (a-z, 0-9, . _ -). Password: 6+ chars.',
+        err:{username:'Invalid username (3–20 chars: a-z, 0-9, . _ -).',weak:'Password too short (6 min).',mismatch:'Passwords do not match.',taken:'Username already taken.',bad:'Wrong credentials.',disabled:'Email/password sign-in is disabled in Firebase.',many:'Too many attempts, try later.',network:'Network error.',other:'Error, please retry.'}},
+      ar:{tLogin:'مرحباً بك في DZ Music',tSign:'إنشاء حساب جديد',dLogin:'سجّل الدخول باسم المستخدم الخاص بك.',dSign:'اختر اسم مستخدم فريداً وكلمة مرور.',bLogin:'تسجيل الدخول',bSign:'إنشاء الحساب',toSign:'ليس لديك حساب؟ أنشئ حساباً',toLogin:'لديك حساب؟ سجّل الدخول',phUser:'اسم المستخدم (حروف إنجليزية، أرقام، _)',phPass:'كلمة المرور (6 أحرف على الأقل)',phPass2:'تأكيد كلمة المرور',note:'اسم المستخدم: 3 إلى 20 حرفاً. كلمة المرور: 6 أحرف على الأقل.',
+        err:{username:'اسم مستخدم غير صالح.',weak:'كلمة المرور قصيرة (6 أحرف على الأقل).',mismatch:'كلمتا المرور غير متطابقتين.',taken:'الاسم مستعمل.',bad:'بيانات الدخول خاطئة.',disabled:'تسجيل الدخول بالبريد وكلمة المرور معطّل في Firebase.',many:'محاولات كثيرة، حاول لاحقاً.',network:'خطأ في الشبكة.',other:'حدث خطأ، أعد المحاولة.'}}
     };
-    const isCfg = Boolean(cfg && cfg.apiKey && !cfg.apiKey.startsWith('YOUR_'));
-    let mode = 'login', busy = false, app, auth, db, unsubPosts, unsubSongs;
+    // Les anciens comptes utilisent @dzmusic.local, les comptes créés récemment @dzmusic.app : on essaie les deux.
+    const DOMAINS = ['@dzmusic.local', '@dzmusic.app'];
+    let mode = 'login', busy = false, errKey = '', errCode = '', auth, db, unsubPosts, unsubSongs;
 
     function gateText() {
       const m = L[window.currentLang] || L.fr;
@@ -3041,47 +3083,89 @@
       $('gate-switch').textContent = mode === 'login' ? m.toSign : m.toLogin;
       $('gate-user').placeholder = m.phUser; $('gate-pass').placeholder = m.phPass; $('gate-pass2').placeholder = m.phPass2;
       $('gate-pass2').classList.toggle('hidden', mode !== 'signup'); $('gate-note').textContent = m.note;
+      const msg = errKey ? m.err[errKey] + (errKey === 'other' && errCode ? ' (' + errCode + ')' : '') : '';
+      $('gate-msg').textContent = msg; $('gate-msg').classList.toggle('hidden', !msg);
     }
     window.dzGateText = gateText;
-    window.dzSwitchMode = () => { mode = mode === 'login' ? 'signup' : 'login'; $('gate-msg').classList.add('hidden'); gateText(); };
+    window.dzSwitchMode = () => { mode = mode === 'login' ? 'signup' : 'login'; errKey = ''; gateText(); };
 
-    if (!isCfg) {
-      $('login-gate').classList.add('hidden');
-      window.dzLogout = () => location.reload();
-    } else {
-      app = initializeApp(cfg); auth = getAuth(app); db = getFirestore(app);
-      const emailOf = u => u.toLowerCase() + '@dzmusic.app';
-      window.dzSaveCloud = () => { if (auth.currentUser) setDoc(doc(db, 'users', auth.currentUser.uid), window.dzGetData(), { merge: true }).catch(()=>{}); };
-      window.dzLogout = () => { if (unsubPosts) unsubPosts(); if (unsubSongs) unsubSongs(); signOut(auth); };
-      window.dzAddPost = text => auth.currentUser && addDoc(collection(db, 'posts'), { name: window.dzUser?.name || 'DZ', text, ts: Date.now() });
-      window.dzAddSong = s => auth.currentUser && addDoc(collection(db, 'songs'), { ...s, ts: Date.now() });
+    const app = initializeApp(cfg); auth = getAuth(app); db = getFirestore(app);
+    let currentUser = null, loaded = false, lastSaved = '', timer = null;
 
-      window.dzSubmit = async e => {
-        e.preventDefault(); if (busy) return; busy = true;
-        const u = $('gate-user').value.trim(), p = $('gate-pass').value, p2 = $('gate-pass2').value;
-        try {
-          if (mode === 'login') await signInWithEmailAndPassword(auth, emailOf(u), p);
-          else {
-            if (p !== p2) throw new Error('Les mots de passe ne correspondent pas.');
-            const cred = await createUserWithEmailAndPassword(auth, emailOf(u), p);
-            await runTransaction(db, async tx => {
-              tx.set(doc(db, 'usernames', u.toLowerCase()), { uid: cred.user.uid });
-              tx.set(doc(db, 'users', cred.user.uid), { name: u, completedCourses: [], xp: 120, songs: [], culture: [] });
-            });
-          }
-        } catch (err) { $('gate-msg').textContent = err.message; $('gate-msg').classList.remove('hidden'); }
-        busy = false;
-      };
-
-      onAuthStateChanged(auth, async user => {
-        if (!user) { $('login-gate').classList.remove('hidden'); $('gate-form').classList.remove('hidden'); gateText(); return; }
-        const snap = await getDoc(doc(db, 'users', user.uid));
-        window.dzApplyData(snap.exists() ? snap.data() : { name: user.email.split('@')[0], completedCourses: [], xp: 120 }, user);
-        $('login-gate').classList.add('hidden');
-        unsubPosts = onSnapshot(query(collection(db, 'posts'), orderBy('ts', 'desc'), limit(50)), s => window.dzSetPosts(s.docs.map(d => d.data())));
-        unsubSongs = onSnapshot(query(collection(db, 'songs'), orderBy('ts', 'desc'), limit(100)), s => window.dzSetSongs(s.docs.map(d => d.data())));
-      });
+    async function saveNow(force) {
+      if (!currentUser || (!loaded && !force)) return;
+      const d = window.dzGetData(), snap = JSON.stringify(d);
+      if (!force && snap === lastSaved) return;
+      lastSaved = snap;
+      await setDoc(doc(db, 'users', currentUser.uid), { ...d, updatedAt: serverTimestamp() }, { merge: true });
     }
+    window.dzSaveCloud = () => { clearTimeout(timer); timer = setTimeout(() => saveNow().catch(() => {}), 800); };
+    window.dzLogout = async () => { if (unsubPosts) unsubPosts(); if (unsubSongs) unsubSongs(); await signOut(auth); location.reload(); };
+
+    const who = () => (window.dzUser?.name || 'Musicien DZ').slice(0, 80);
+    window.dzAddPost = text => currentUser && addDoc(collection(db, 'posts'), { uid: currentUser.uid, author: who(), name: who(), role: 'Membre', text, likedBy: [], ts: Date.now(), createdAt: serverTimestamp() });
+    window.dzToggleLike = (id, liked) => updateDoc(doc(db, 'posts', id), { likedBy: liked ? arrayRemove(currentUser.uid) : arrayUnion(currentUser.uid) });
+    window.dzDeletePost = id => deleteDoc(doc(db, 'posts', id));
+    window.dzAddSong = sg => currentUser && addDoc(collection(db, 'songs'), { ...sg, style: sg.genre, lyrics: sg.desc || '', uid: currentUser.uid, author: who(), ts: Date.now(), createdAt: serverTimestamp() });
+    window.dzDeleteSong = id => deleteDoc(doc(db, 'songs', id));
+
+    window.dzSubmit = async ev => {
+      ev.preventDefault(); if (busy) return;
+      const u = $('gate-user').value.trim().toLowerCase(), p = $('gate-pass').value;
+      errKey = ''; errCode = '';
+      if (!/^[a-z0-9._-]{3,20}$/.test(u)) { errKey = 'username'; return gateText(); }
+      if (p.length < 6) { errKey = 'weak'; return gateText(); }
+      if (mode === 'signup' && p !== $('gate-pass2').value) { errKey = 'mismatch'; return gateText(); }
+      busy = true; const btn = $('gate-btn'); btn.disabled = true; btn.classList.add('opacity-60');
+      try {
+        if (mode === 'signup') {
+          const cred = await createUserWithEmailAndPassword(auth, u + DOMAINS[0], p);
+          await updateProfile(cred.user, { displayName: u });
+        } else {
+          let lastErr = null;
+          for (const dom of DOMAINS) {
+            try { await signInWithEmailAndPassword(auth, u + dom, p); lastErr = null; break; }
+            catch (e) { lastErr = e; if (!['auth/invalid-credential', 'auth/user-not-found', 'auth/wrong-password', 'auth/invalid-email'].includes(e.code)) break; }
+          }
+          if (lastErr) throw lastErr;
+        }
+      } catch (e) {
+        errKey = { 'auth/email-already-in-use': 'taken', 'auth/invalid-credential': 'bad', 'auth/user-not-found': 'bad', 'auth/wrong-password': 'bad', 'auth/weak-password': 'weak', 'auth/operation-not-allowed': 'disabled', 'auth/too-many-requests': 'many', 'auth/network-request-failed': 'network' }[e.code] || 'other';
+        errCode = e.code || '';
+      }
+      btn.disabled = false; btn.classList.remove('opacity-60'); busy = false; gateText();
+    };
+
+    const msOf = d => d.ts || (d.createdAt && d.createdAt.toMillis ? d.createdAt.toMillis() : 0);
+    const norm = d => ({ ...d, ts: msOf(d), name: d.name || d.author, genre: d.genre || d.style, desc: d.desc || d.lyrics });
+    const byTs = (a, b) => (b.ts || 0) - (a.ts || 0);
+    const onErr = what => err => { console.error('Firestore ' + what, err); if (window.showToast) showToast('Erreur Firestore (' + what + ') : ' + (err.code || err.message)); };
+
+    onAuthStateChanged(auth, async user => {
+      if (!user) {
+        if (unsubPosts) { unsubPosts(); unsubPosts = null; }
+        if (unsubSongs) { unsubSongs(); unsubSongs = null; }
+        currentUser = null; loaded = false; window.dzUid = null;
+        $('login-gate').classList.remove('hidden'); $('gate-form').classList.remove('hidden'); gateText(); return;
+      }
+      try {
+        currentUser = user;
+        const snap = await getDoc(doc(db, 'users', user.uid));
+        const base = snap.exists() ? snap.data() : {};
+        const name = user.displayName || base.name || (user.email || '').split('@')[0] || 'Musicien DZ';
+        window.dzApplyData({ name, completedCourses: base.completedCourses, xp: base.xp, songs: base.songs, culture: base.culture }, { uid: user.uid, email: '', photoURL: '' });
+        lastSaved = JSON.stringify(window.dzGetData());
+        if (!snap.exists()) await saveNow(true);
+        loaded = true;
+        unsubPosts = onSnapshot(query(collection(db, 'posts'), limit(200)), s => window.dzSetPosts(s.docs.map(d => norm({ id: d.id, ...d.data() })).sort(byTs).slice(0, 50)), onErr('posts'));
+        unsubSongs = onSnapshot(query(collection(db, 'songs'), limit(300)), s => window.dzSetSongs(s.docs.map(d => norm({ id: d.id, ...d.data() })).sort(byTs)), onErr('songs'));
+        $('login-gate').classList.add('hidden'); $('gate-pass').value = ''; $('gate-pass2').value = '';
+        if (window.showToast) showToast('Bienvenue sur DZ Music Pro, ' + name + ' !');
+      } catch (e) {
+        errKey = 'other'; errCode = e.code || ''; await signOut(auth).catch(() => {});
+        $('login-gate').classList.remove('hidden'); $('gate-form').classList.remove('hidden'); gateText();
+      }
+    });
   </script>
   <script>
     // Filet de sécurité : si Firebase ne démarre pas, on l'affiche au lieu de rester sur « Chargement… »
@@ -3095,4 +3179,5 @@
   </script>
 </body>
 </html>
+
 

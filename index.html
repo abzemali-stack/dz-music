@@ -1396,7 +1396,7 @@
           { name:'B3', root:'B', base:246.94, thick:'h-[1.6px]', color:'from-slate-100 via-white to-slate-200' },
           { name:'E4', root:'E', base:329.63, thick:'h-[1.2px]', color:'from-white via-slate-100 to-white' }
         ];
-        const fretCols = [0,1,2,3,4,5,6,7,8,9,10,11,12];
+        const fretCols = [12,11,10,9,8,7,6,5,4,3,2,1,0];
         const inlays = [3,5,7,9,12];
         const { list: voicings, v } = getCurrentGuitarVoicing();
         const chordObj = ALL_72_CHORDS[selectedChordName] || ALL_72_CHORDS['Am'];
@@ -1412,7 +1412,7 @@
           capo: { fr:'Capodastre', en:'Capo', ar:'كابو' }, none: { fr:'Aucun', en:'None', ar:'بدون' }, fret: { fr:'case', en:'fret', ar:'فريت' },
           down: { fr:'Grattage ↓', en:'Down-strum ↓', ar:'عزف ↓' }, up: { fr:'Grattage ↑', en:'Up-strum ↑', ar:'عزف ↑' },
           sounds: { fr:'Sonne comme', en:'Sounds like', ar:'يُسمع كـ' },
-          sub: { fr:'Sillet à gauche • Corde aiguë (e) en haut • Point orange = fondamentale', en:'Nut on the left • High string (e) on top • Orange dot = root', ar:'الأنف على اليسار • الوتر الرفيع (e) في الأعلى • النقطة البرتقالية = الأساس' },
+          sub: { fr:'Sillet à droite • Grave (E2) en haut • Aigu (E4) en bas • Point orange = fondamentale', en:'Nut on right • Low (E2) top • High (E4) bottom • Orange dot = root', ar:'الأنف على اليمين • الغليظ (E2) في الأعلى • الرفيع (E4) في الأسفل • النقطة البرتقالية = الأساس' },
           legend: { fr:'Les numéros dans les ronds sont les doigts : 1 index • 2 majeur • 3 annulaire • 4 auriculaire. × = corde non jouée • ○ = corde à vide.', en:'Numbers in the dots are fingers: 1 index • 2 middle • 3 ring • 4 pinky. × = muted string • ○ = open string.', ar:'الأرقام داخل الدوائر هي الأصابع: 1 السبابة • 2 الوسطى • 3 البنصر • 4 الخنصر. × = وتر لا يُعزف • ○ = وتر مفتوح.' }
         };
         stage.innerHTML = `
@@ -1484,7 +1484,7 @@
                     </div>
                     <div class="flex items-stretch gap-2">
                       <div class="flex-1 space-y-2">
-                        ${[5,4,3,2,1,0].map(sIdx => {
+                        ${[0,1,2,3,4,5].map(sIdx => {
                           const st = strings[sIdx], tf = chordFrets[sIdx];
                           const absPos = tf < 0 ? -1 : tf + guitarCapo;
                           return `<div class="flex items-center gap-2 relative py-1">
@@ -1500,7 +1500,7 @@
                                 const pc = (GUITAR_MIDI[sIdx] + f) % 12;
                                 const isRoot = pc === (rootPc + guitarCapo) % 12;
                                 const dotTxt = tf === 0 ? '○' : (v.fingers[sIdx] || '');
-                                return `<button onclick="playFreq(${freq.toFixed(2)},'guitar',1.4);vibrateGuitarString(${sIdx});" class="relative h-9 flex items-center justify-center ${f===0?'bg-amber-100/15 border-r-4 border-r-amber-100':'border-r-2 border-r-slate-300/45'} ${guitarCapo>0&&f===guitarCapo?'bg-rose-400/20':''} hover:bg-emerald-400/20 transition cursor-pointer">
+                                return `<button onclick="playFreq(${freq.toFixed(2)},'guitar',1.4);vibrateGuitarString(${sIdx});" class="relative h-9 flex items-center justify-center ${f===0?'bg-amber-100/15 border-l-4 border-l-amber-100':'border-r-2 border-r-slate-300/45'} ${guitarCapo>0&&f===guitarCapo?'bg-rose-400/20':''} hover:bg-emerald-400/20 transition cursor-pointer">
                                   ${isDot?`<span class="z-20 w-6 h-6 rounded-full ${isRoot?'bg-amber-400':'bg-emerald-400'} text-slate-950 font-extrabold text-[11px] flex items-center justify-center ring-2 ring-white">${dotTxt}</span>`:guitarPlayMode==='notes'?`<span class="z-20 px-1 py-0.5 rounded bg-black/75 text-amber-200 text-[9px] font-bold">${CHROMATIC_ORDER[pc]}</span>`:''}
                                 </button>`;
                               }).join('')}
@@ -1510,7 +1510,7 @@
                       </div>
                       <div class="w-10 rounded-xl bg-black/45 border border-amber-500/30 flex flex-col justify-between py-2 items-center select-none"
                         ontouchmove="event.preventDefault();const b=document.elementFromPoint(event.touches[0].clientX,event.touches[0].clientY)?.closest('[data-strum]');if(b&&b.dataset.strum!==lastGlissNote){lastGlissNote=b.dataset.strum;pluckSingleGuitarString(+lastGlissNote);}">
-                        ${[5,4,3,2,1,0].map(i => `<button data-strum="${i}" onmousedown="isPointerDown=true;lastGlissNote='${i}';pluckSingleGuitarString(${i})" onmouseenter="if(isPointerDown&&lastGlissNote!=='${i}'){lastGlissNote='${i}';pluckSingleGuitarString(${i});}" class="w-7 h-7 rounded-full bg-amber-500/15 hover:bg-emerald-500 hover:text-slate-950 text-amber-300 text-[10px] transition flex items-center justify-center">${GUITAR_LABELS[i]}</button>`).join('')}
+                        ${[0,1,2,3,4,5].map(i => `<button data-strum="${i}" onmousedown="isPointerDown=true;lastGlissNote='${i}';pluckSingleGuitarString(${i})" onmouseenter="if(isPointerDown&&lastGlissNote!=='${i}'){lastGlissNote='${i}';pluckSingleGuitarString(${i});}" class="w-7 h-7 rounded-full bg-amber-500/15 hover:bg-emerald-500 hover:text-slate-950 text-amber-300 text-[10px] transition flex items-center justify-center">${GUITAR_LABELS[i]}</button>`).join('')}
                       </div>
                     </div>
                     <div class="flex items-center pl-14 pr-12 pt-1">
@@ -3374,5 +3374,3 @@
   </script>
 </body>
 </html>
-
-

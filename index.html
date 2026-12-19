@@ -479,7 +479,7 @@
         <h2 id="maqam-sec-title" class="font-display text-2xl sm:text-3xl font-extrabold rgb-text"></h2>
         <p id="maqam-sec-desc" class="text-sm text-slate-500 dark:text-slate-400"></p>
       </div>
-      <div id="maqamat-grid" class="grid md:grid-cols-2 gap-5"></div>
+      <div id="maqamat-root" class="space-y-6"></div>
     </section>
 
     <!-- 6. CHANSONS & CULTURE -->
@@ -2818,48 +2818,276 @@
     // 7. MAQÂMÂT
     // =========================================================================
     const MAQAMAT_DATA = [
-      { id:'rast', name:'Maqâm Rast (راست)', origin:'Andalou / Chaâbi / Oriental', notes:['C4','D4','E4','F4','G4','A4','B4','C5'], quarterNotes:['E4','B4'], desc:'Mode lumineux et noble caractérisé par Mi½♭ et Si½♭.' },
-      { id:'bayati', name:'Maqâm Bayati (بياتي)', origin:'Chaâbi / Raï / Folk', notes:['D4','E4','F4','G4','A4','A#4','C5','D5'], quarterNotes:['E4'], desc:'Chaleureux et expressif (Mi½♭).' },
-      { id:'hijaz', name:'Maqâm Hijaz / Zidane (حجاز)', origin:'Chaâbi / Andalou / Raï', notes:['D4','D#4','F#4','G4','A4','A#4','C5','D5'], quarterNotes:[], desc:'Reconnaissable à sa seconde augmentée (Mi♭ → Fa#).' },
-      { id:'nahawand', name:'Maqâm Nahawand (نهاوند)', origin:'Andalou / Moderne', notes:['C4','D4','D#4','F4','G4','G#4','B4','C5'], quarterNotes:[], desc:'Équivalent du mineur harmonique, mélancolique.' },
-      { id:'sikah', name:'Maqâm Sikah (سيكاه)', origin:'Sika Algérien / Andalou', notes:['E4','F4','G4','A4','B4','C5','D5','E5'], quarterNotes:['E4','B4'], desc:'Repose directement sur un degré en quart de ton (Mi½♭).' },
-      { id:'kurd', name:'Maqâm Kurd (كرد)', origin:'Raï / Pop DZ', notes:['D4','D#4','F4','G4','A4','A#4','C5','D5'], quarterNotes:[], desc:'Mode phrygien très utilisé dans le Raï moderne.' }
+      { id:"rast", name:"Maqâm Rast (راست)", origin:"Andalou / Chaâbi / Oriental", notes:["C4","D4","E4","F4","G4","A4","B4","C5"], quarterNotes:["E4","B4"],
+        formula:["1","¾","¾","1","1","¾","¾"], qarar:"Do",
+        desc:"Le « roi » des maqâmat : un mode ouvert, lumineux et stable. Sa tierce (Mi½♭) et sa septième (Si½♭) sont abaissées d’un quart de ton, ce qui lui donne cette couleur « neutre », ni vraiment majeure ni vraiment mineure.",
+        jins:"Jins Rast (Do–Sol), puis un second jins sur le Sol : souvent Rast, parfois Nahawand ou Hijaz.",
+        mood:"Ouvert, lumineux et noble.", western:"Proche de Do majeur, avec le Mi et le Si abaissés d’un quart de ton.",
+        fact:"En Syrie, on dit : « si ta nuit doit être longue, chante en Rast » — tant il existe de chansons célèbres dans ce maqâm.",
+        tip:"Chante Do – Ré – Mi½♭ – Fa – Sol en gardant le Mi nettement plus bas que le Mi naturel.",
+        songs:[
+          { t:"Fakkaruni (فكروني)", a:"Oum Kalthoum", y:1966, n:"Musique de Mohamed Abdel Wahab" },
+          { t:"Aruh li Meen (أروح لمين)", a:"Oum Kalthoum", y:1958, n:"Musique de Riyad El Sunbati" },
+          { t:"El Hobb Kolloh (الحب كله)", a:"Oum Kalthoum", y:1971 },
+          { t:"Ya Msaharny (يا مسهرني)", a:"Oum Kalthoum", y:1972 },
+          { t:"Ya Mal ish-Sham (يا مال الشام)", a:"Chant traditionnel du Levant", n:"Un grand classique du répertoire en Rast" } ] },
+      { id:"bayati", name:"Maqâm Bayati (بياتي)", origin:"Chaâbi / Raï / Folk", notes:["D4","E4","F4","G4","A4","A#4","C5","D5"], quarterNotes:["E4"], labels:{"A#4":"Si♭"},
+        formula:["¾","¾","1","1","½","1","1"], qarar:"Ré",
+        desc:"L’un des maqâmat les plus utilisés, du chant populaire à la musique savante. Son deuxième degré (Mi½♭) est un peu plus bas que le Mi d’un piano : c’est ce qui donne ce ton chaleureux, intime et expressif.",
+        jins:"Jins Bayati (Ré–Sol). La suite varie selon la pièce : Nahawand, Rast, Ajam ou Hijaz sont des chemins très fréquents.",
+        mood:"Chaleureux, expressif, souvent associé à la nostalgie et au désir.", western:"Ressemble à Ré mineur, mais avec le 2e degré (Mi) abaissé d’un quart de ton.",
+        fact:"On le trouve partout : musique folk, classique, vocale, religieuse et variétés.",
+        tip:"Répète Ré – Mi½♭ – Fa comme une courte phrase avant d’ajouter le reste de la gamme.",
+        songs:[
+          { t:"Ba‘id ‘Anak (بعيد عنك)", a:"Oum Kalthoum", y:1965, n:"Musique de Baligh Hamdy" },
+          { t:"Betfaker fi Meen (بتفكر في مين)", a:"Oum Kalthoum", y:1963 },
+          { t:"Hobb Eih (حب إيه)", a:"Oum Kalthoum", y:1960 },
+          { t:"Hathehe Laylati (هذه ليلتي)", a:"Oum Kalthoum", y:1968 },
+          { t:"Ya Rayt Mennon (يا ريت منن)", a:"Fairuz", y:1993 } ] },
+      { id:"hijaz", name:"Maqâm Hijaz / Zidane (حجاز)", origin:"Chaâbi / Andalou / Raï", notes:["D4","D#4","F#4","G4","A4","A#4","C5","D5"], quarterNotes:[], labels:{"D#4":"Mi♭","A#4":"Si♭"},
+        formula:["½","1½","½","1","½","1","1"], qarar:"Ré",
+        desc:"Reconnaissable entre tous grâce à sa seconde augmentée (Mi♭ → Fa#), un grand saut qui donne la couleur « orientale » typique. C’est le maqâm du désir, de la plainte amoureuse et du chant intense.",
+        jins:"Jins Hijaz (Ré–Sol) puis un jins sur le Sol (Nahawand ou Rast).",
+        mood:"Intense, plaintif : désir et chansons d’amour.", western:"Équivalent du mode phrygien dominant (Ré, Mi♭, Fa#, Sol, La, Si♭, Do).",
+        fact:"L’appel à la prière (adhan) est parfois chanté en Hijaz.",
+        tip:"Écoute bien le saut Mi♭ → Fa# : c’est la signature du Hijaz. Ne le « lisse » pas.",
+        songs:[
+          { t:"Ana Fintizarak (أنا في انتظارك)", a:"Musique de Zakariyya Ahmad", n:"Paroles de Bayram al-Tunisi" },
+          { t:"Il-Hilwa Di (الحلوة دي)", a:"Sayyid Darwish", n:"Paroles de Badi‘ Khayri" },
+          { t:"Ah Ya Zayn (آه يا زين)", a:"Chant traditionnel", n:"Interprété notamment par Wadi al-Safi" },
+          { t:"Harramt Ahibbak (حرمت أحبك)", a:"Warda" },
+          { t:"Es’al Rouhak (اسأل روحك)", a:"Oum Kalthoum", y:1970, n:"Famille Hijaz Kar" } ] },
+      { id:"nahawand", name:"Maqâm Nahawand (نهاوند)", origin:"Andalou / Moderne", notes:["C4","D4","D#4","F4","G4","G#4","B4","C5"], quarterNotes:[], labels:{"D#4":"Mi♭","G#4":"La♭"},
+        formula:["1","½","1","1","½","1½","½"], qarar:"Do",
+        desc:"Le maqâm le plus familier aux oreilles occidentales : il correspond à la gamme mineure. Tendre, mélancolique, il est omniprésent dans la chanson arabe moderne.",
+        jins:"Jins Nahawand (Do–Sol), puis Hijaz ou Kurd sur le Sol.",
+        mood:"Mélancolique, tendre, romantique.", western:"Gamme mineure harmonique (Do, Ré, Mi♭, Fa, Sol, La♭, Si).",
+        fact:"La majorité des chansons de la pop arabe moderne sont écrites en mode mineur ou Nahawand.",
+        tip:"Compare avec Do mineur harmonique au piano : tu retrouves exactement les mêmes notes.",
+        songs:[
+          { t:"Alf Leila wa Leila (ألف ليلة وليلة)", a:"Oum Kalthoum", y:1969 },
+          { t:"Enta el-Hobb (إنت الحب)", a:"Oum Kalthoum", y:1965 },
+          { t:"Lamma Bada Yatathanna (لما بدا يتثنى)", a:"Muwashshah classique" },
+          { t:"Sidi Mansour (سيدي منصور)", a:"Chanson populaire maghrébine" } ] },
+      { id:"sikah", name:"Maqâm Sikah (سيكاه)", origin:"Sika Algérien / Andalou", notes:["E4","F4","G4","A4","B4","C5","D5","E5"], quarterNotes:["E4","B4","E5"],
+        formula:["¾","1","1","¾","¾","1","¾"], qarar:"Mi½♭",
+        desc:"Un maqâm très particulier : sa note de repos est elle-même un quart de ton (Mi½♭). La mélodie semble flotter, sans jamais « retomber » sur une note tempérée.",
+        jins:"Jins Sikah (Mi½♭ – Fa – Sol) sur la tonique ; la partie haute varie selon les traditions.",
+        mood:"Flottant, souple, planant.", western:"Comparable au mode phrygien dont la 1re et la 5e note seraient abaissées d’un quart de ton.",
+        fact:"En Algérie, « Sika » est aussi le nom de l’une des 12 noubas de la musique andalouse.",
+        tip:"Appuie-toi sur la tonique Mi½♭ : ne la remplace pas par un Mi naturel.",
+        songs:[
+          { t:"Fit el-Ma‘ad (فات الميعاد)", a:"Oum Kalthoum", y:1967 },
+          { t:"Lel Sabr Hedod (للصبر حدود)", a:"Oum Kalthoum", y:1964 },
+          { t:"Sirat el-Hob (سيرة الحب)", a:"Oum Kalthoum", y:1964 },
+          { t:"Jadaka al-Ghaith (جادك الغيث)", a:"Muwashshah andalou", n:"Texte d’Ibn al-Khatib, analysé en Sikah" } ] },
+      { id:"kurd", name:"Maqâm Kurd (كرد)", origin:"Raï / Pop DZ", notes:["D4","D#4","F4","G4","A4","A#4","C5","D5"], quarterNotes:[], labels:{"D#4":"Mi♭","A#4":"Si♭"},
+        formula:["½","1","1","1","½","1","1"], qarar:"Ré",
+        desc:"Un mode sombre et simple, avec un demi-ton à la base. Il n’utilise pas de quart de ton dans sa forme de base, ce qui le rend très facile à jouer sur un clavier ou une guitare : on le retrouve beaucoup dans le raï moderne.",
+        jins:"Jins Kurd (Ré–Sol).",
+        mood:"Sombre, simple et doux : liberté, romance, tendresse.", western:"Mode phrygien (Ré, Mi♭, Fa, Sol, La, Si♭, Do).",
+        fact:"Pas de quart de ton dans sa forme de base : c’est le maqâm « le plus européen » avec Nahawand et Ajam.",
+        tip:"Joue-le sur les touches blanches du piano de Mi à Mi : c’est aussi le mode phrygien.",
+        songs:[
+          { t:"Enta Omri (إنت عمري)", a:"Oum Kalthoum", y:1965, n:"Musique de Mohamed Abdel Wahab" },
+          { t:"Awwidt ‘Ayni (عودت عيني)", a:"Oum Kalthoum", y:1957 },
+          { t:"Dalili Ehtar (دليلي احتار)", a:"Oum Kalthoum", y:1955 },
+          { t:"Hadeeth el-Rouh (حديث الروح)", a:"Oum Kalthoum", y:1967 },
+          { t:"Ya Zalemny (يا ظالمني)", a:"Oum Kalthoum", y:1954 } ] },
+      { id:"saba", name:"Maqâm Saba (صبا)", origin:"Oriental classique", notes:["D4","E4","F4","F#4","A4","A#4","C5","C#5"], quarterNotes:["E4"], labels:{"F#4":"Sol♭","A#4":"Si♭","C#5":"Ré♭"},
+        formula:["¾","¾","½","1½","½","1","½"], qarar:"Ré",
+        desc:"Un maqâm très populaire et unique : ses intervalles resserrés (Ré, Mi½♭, Fa, Sol♭) lui donnent une identité immédiatement reconnaissable. Sa gamme monte jusqu’au Ré♭ au lieu de l’octave juste.",
+        jins:"Jins Saba sur la tonique, chevauché par un Hijaz sur le 3e degré, puis Ajam ou Nikriz sur le 6e.",
+        mood:"Très expressif, aux intervalles serrés.", western:"Pas d’équivalent occidental simple.",
+        fact:"Les morceaux en Saba se terminent généralement en retombant sur la tonique (Ré).",
+        tip:"Travaille d’abord Ré – Mi½♭ – Fa – Sol♭ (le jins Saba) avant de monter plus haut.",
+        songs:[
+          { t:"Howwa Sahih el-Hawa Ghallab (هو صحيح الهوى غلاب)", a:"Oum Kalthoum", y:1960 } ] },
+      { id:"ajam", name:"Maqâm Ajam (عجم)", origin:"Oriental / Moderne", notes:["C4","D4","E4","F4","G4","A4","B4","C5"], quarterNotes:[],
+        formula:["1","1","½","1","1","1","½"], qarar:"Do",
+        desc:"Le maqâm identique à la gamme majeure occidentale : brillant, stable et joyeux. Il sert de pont naturel entre la musique arabe et la musique occidentale.",
+        jins:"Jins Ajam, identique à la gamme majeure.",
+        mood:"Brillant et stable.", western:"Identique à la gamme majeure (Do, Ré, Mi, Fa, Sol, La, Si).",
+        fact:"C’est le maqâm le plus proche de la musique occidentale.",
+        tip:"Joue-le sur les touches blanches de Do à Do.",
+        songs:[
+          { t:"Amal Hayati (أمل حياتي)", a:"Oum Kalthoum", y:1965 } ] }
     ];
-    let selectedMaqamId = 'hijaz', activeMaqamNote = '';
+    const NOUBAS_DZ = [
+      { n:"Dhîl" }, { n:"M’djenba" }, { n:"H’sine" }, { n:"Raml el-Maya" }, { n:"Raml" }, { n:"Ghrib" },
+      { n:"Zidân" }, { n:"Rasd" }, { n:"Mazmûm" }, { n:"Rasd ed-Dhîl" }, { n:"Maya" }, { n:"Sika", maq:"sikah" }
+    ];
+    const MAQ_T = {
+      search: { fr:"Rechercher : maqâm, chanson, artiste, mode, caractère…", en:"Search: maqam, song, artist, mode, mood…", ar:"ابحث: مقام، أغنية، فنان، طابع…" },
+      what: { fr:"C’est quoi un maqâm ?", en:"What is a maqam?", ar:"ما هو المقام؟" },
+      whatTxt: { fr:"Un maqâm est bien plus qu’une gamme : c’est un mode avec ses notes, ses « jins » (petits groupes de 3 à 5 notes), ses notes de repos, ses habitudes mélodiques et son caractère. Certains degrés se jouent au quart de ton (noté ½♭) : une note à mi-chemin entre le bémol et le naturel.", en:"A maqam is more than a scale: a mode with its notes, its jins (small 3–5 note groups), resting notes, melodic habits and mood. Some degrees are played a quarter tone lower (½♭): halfway between flat and natural.", ar:"المقام أكثر من سلّم: هو نمط له نغماته وأجناسه ونغمات استقراره وطابعه. بعض الدرجات تُعزف بربع تون (½♭)." },
+      quarter: { fr:"Le quart de ton", en:"The quarter tone", ar:"ربع التون" },
+      quarterTxt: { fr:"Écoute la différence entre Mi♭, Mi½♭ et Mi naturel : c’est le cœur du Rast, du Bayati et du Sikah.", en:"Hear the difference between E♭, E½♭ and E natural: the heart of Rast, Bayati and Sikah.", ar:"استمع للفرق بين مي♭ ومي½♭ ومي: قلب راست وبياتي وسيكاه." },
+      ear: { fr:"Test d’oreille", en:"Ear test", ar:"اختبار الأذن" },
+      earTxt: { fr:"Je joue une gamme mystérieuse : retrouve son maqâm !", en:"I play a mystery scale: find its maqam!", ar:"أعزف سلّماً مجهولاً: اكتشف مقامه!" },
+      earStart: { fr:"Jouer une gamme mystère", en:"Play a mystery scale", ar:"شغّل سلّماً مجهولاً" }, earAgain: { fr:"Réécouter", en:"Replay", ar:"أعد الاستماع" }, earNext: { fr:"Suivant", en:"Next", ar:"التالي" },
+      up: { fr:"↑ Monter", en:"↑ Up", ar:"↑ صعود" }, down: { fr:"↓ Descendre", en:"↓ Down", ar:"↓ هبوط" }, both: { fr:"↕ Aller-retour", en:"↕ Up & down", ar:"↕ صعود وهبوط" },
+      detail: { fr:"Voir le détail", en:"See details", ar:"عرض التفاصيل" }, close: { fr:"Réduire", en:"Collapse", ar:"إخفاء" },
+      songs: { fr:"Chansons qui utilisent ce maqâm", en:"Songs using this maqam", ar:"أغانٍ بهذا المقام" }, listen: { fr:"Écouter", en:"Listen", ar:"استمع" },
+      note: { fr:"Classement d’après des analyses publiées. Un même morceau peut moduler vers d’autres maqâmat, et les avis varient selon les versions.", en:"Classification based on published analyses. A piece can modulate to other maqamat, and views vary between versions.", ar:"التصنيف بحسب تحليلات منشورة؛ قد ينتقل اللحن إلى مقامات أخرى وتختلف الآراء بين النسخ." },
+      formula: { fr:"Intervalles (en tons)", en:"Intervals (in tones)", ar:"الأبعاد (بالتون)" },
+      qarar: { fr:"Note de repos (qarâr)", en:"Resting note (qarar)", ar:"القرار" }, jins: { fr:"Jins (structure)", en:"Jins (structure)", ar:"الأجناس" },
+      mood: { fr:"Caractère", en:"Mood", ar:"الطابع" }, western: { fr:"Équivalent occidental", en:"Western equivalent", ar:"المقابل الغربي" }, tip: { fr:"Conseil", en:"Tip", ar:"نصيحة" }, fact: { fr:"À savoir", en:"Good to know", ar:"معلومة" },
+      noRes: { fr:"Aucun maqâm ne correspond à", en:"No maqam matches", ar:"لا مقام يطابق" },
+      nouba: { fr:"Les 12 noubas algériennes", en:"The 12 Algerian noubas", ar:"النوبات الجزائرية الاثنتا عشرة" },
+      noubaTxt: { fr:"En musique andalouse algérienne, chaque nouba est construite sur un mode appelé « tab‘ », notion apparentée au maqâm. Elles se jouent dans trois écoles : la Sanaa (Alger), le Gharnati (Tlemcen) et le Malouf (Constantine). Une nouba enchaîne plusieurs mouvements (m’çaddar, btayhi, derj, insirâf, khlâs).", en:"In Algerian Andalusian music, each nouba is built on a mode called a tab‘, a notion related to the maqam. It is played in three schools: Sanaa (Algiers), Gharnati (Tlemcen) and Malouf (Constantine).", ar:"في الموسيقى الأندلسية الجزائرية تُبنى كل نوبة على طبع، وهو مفهوم قريب من المقام، وتُؤدّى في ثلاث مدارس: الصنعة (الجزائر) والغرناطي (تلمسان) والمالوف (قسنطينة)." }
+    };
+    let selectedMaqamId = "hijaz", maqamQuery = "", earQ = { id:"", done:false, ok:0, n:0, picked:"" }, maqTimers = [];
 
-    function playMaqamScaleOnPiano(id) {
+    const maqLabel = (m, n) => (m.labels && m.labels[n]) || NOTE_SOLFEGE_MAP[n.replace(/[0-9]/g, "")] || n.replace(/[0-9]/g, "");
+    const maqShort = m => m.name.split("(")[0].replace("Maqâm ", "").trim();
+    function maqSeq(m, dir) {
+      const up = m.notes.slice();
+      if (dir === "down") return up.slice().reverse();
+      if (dir === "both") return up.concat(up.slice(0, -1).reverse());
+      return up;
+    }
+    function flashMaqamNote(id, n) {
+      document.querySelectorAll(".mq-on").forEach(el => { el.classList.remove("mq-on", "scale-110"); el.style.background = ""; el.style.color = ""; });
+      if (n) document.querySelectorAll('[data-mq="' + id + '|' + n + '"]').forEach(el => { el.classList.add("mq-on", "scale-110"); el.style.background = "#ec4899"; el.style.color = "#fff"; });
+    }
+    function playNotesSeq(notes, quarterSet, stepMs = 290, startMs = 0, flashId = "") {
+      notes.forEach((n, i) => maqTimers.push(setTimeout(() => {
+        if (flashId) flashMaqamNote(flashId, n);
+        playNoteName(n, "piano", 0.55, 0, quarterSet.includes(n));
+      }, startMs + i * stepMs)));
+      if (flashId) maqTimers.push(setTimeout(() => flashMaqamNote(flashId, ""), startMs + notes.length * stepMs + 300));
+      return startMs + notes.length * stepMs;
+    }
+    function stopMaqamTimers() { maqTimers.forEach(clearTimeout); maqTimers = []; }
+    function playMaqamScaleOnPiano(id, dir = "up", flash = true) {
       const m = MAQAMAT_DATA.find(x => x.id === id) || MAQAMAT_DATA[0];
-      m.notes.forEach((n, idx) => {
-        setTimeout(() => {
-          activeMaqamNote = n;
-          playNoteName(n, 'piano', 0.55, 0, m.quarterNotes.includes(n));
-          renderMaqamat();
-        }, idx * 290);
-      });
-      setTimeout(() => { activeMaqamNote = ''; renderMaqamat(); }, m.notes.length * 290 + 350);
+      stopMaqamTimers();
+      playNotesSeq(maqSeq(m, dir), m.quarterNotes, 290, 0, flash ? m.id : "");
+    }
+    function playQuarterLab() {
+      stopMaqamTimers();
+      [["D#4", false], ["E4", true], ["E4", false]].forEach(([n, q], i) => maqTimers.push(setTimeout(() => playNoteName(n, "piano", 0.95, 0, q), i * 1100)));
+    }
+    function playRastVsMajor() {
+      stopMaqamTimers();
+      const major = ["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5"], rast = MAQAMAT_DATA.find(x => x.id === "rast");
+      const end = playNotesSeq(major, [], 260, 0, "");
+      playNotesSeq(rast.notes, rast.quarterNotes, 260, end + 700, "");
+    }
+    function selectMaqam(id) { selectedMaqamId = selectedMaqamId === id ? "" : id; renderMaqamatGrid(); }
+    function onMaqamSearch(val) { maqamQuery = val; const x = document.getElementById("maq-search-clear"); if (x) x.classList.toggle("hidden", !val); renderMaqamatGrid(); }
+    function clearMaqamSearch() { maqamQuery = ""; const i = document.getElementById("maq-search-in"); if (i) { i.value = ""; i.focus(); } onMaqamSearch(""); }
+    function maqYouTube(s) { return "https://www.youtube.com/results?search_query=" + encodeURIComponent(s.t.replace(/\s*\(.*\)\s*/, "") + " " + (s.a || "")); }
+
+    // ---- Test d'oreille ----
+    function startEarTest() {
+      const m = MAQAMAT_DATA[Math.floor(Math.random() * MAQAMAT_DATA.length)];
+      earQ.id = m.id; earQ.done = false; earQ.picked = "";
+      playMaqamScaleOnPiano(m.id, "up", false); renderEarBox();
+    }
+    function replayEar() { if (earQ.id) playMaqamScaleOnPiano(earQ.id, "up", false); }
+    function answerEar(id) {
+      if (!earQ.id || earQ.done) return;
+      earQ.done = true; earQ.picked = id; earQ.n++;
+      if (id === earQ.id) { earQ.ok++; if (typeof userState !== "undefined") { userState.xp += 5; if (typeof updateDashboardStats === "function") updateDashboardStats(); if (typeof saveUserState === "function") saveUserState(); } }
+      renderEarBox();
+    }
+    function renderEarBox() {
+      const box = document.getElementById("maq-ear"); if (!box) return;
+      const right = earQ.done && earQ.picked === earQ.id, target = MAQAMAT_DATA.find(x => x.id === earQ.id);
+      box.innerHTML = `
+        <p class="text-[11px] text-slate-500 dark:text-slate-400">${GT(MAQ_T.earTxt)}</p>
+        ${!earQ.id ? `<button onclick="startEarTest()" class="rgb-glow-btn px-4 py-2 rounded-xl text-slate-950 text-xs font-extrabold"><i class="fa-solid fa-headphones me-1"></i>${GT(MAQ_T.earStart)}</button>` : `
+          <div class="flex flex-wrap gap-1.5" dir="ltr">${MAQAMAT_DATA.map(m => `<button ${earQ.done ? "disabled" : ""} onclick="answerEar('${m.id}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition ${earQ.done ? (m.id === earQ.id ? "bg-emerald-500 text-slate-950" : (m.id === earQ.picked ? "bg-rose-500 text-white" : "bg-slate-100 dark:bg-slate-800 opacity-50")) : "bg-slate-100 dark:bg-slate-800 hover:bg-cyan-500 hover:text-slate-950"}">${maqShort(m)}</button>`).join("")}</div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="replayEar()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-[11px] font-bold"><i class="fa-solid fa-rotate-right me-1"></i>${GT(MAQ_T.earAgain)}</button>
+            ${earQ.done ? `<button onclick="startEarTest()" class="px-3 py-1.5 rounded-xl bg-cyan-500 text-slate-950 text-[11px] font-extrabold">${GT(MAQ_T.earNext)} →</button><span class="text-[11px] font-bold ${right ? "text-emerald-500" : "text-rose-500"}">${right ? "Bravo ! +5 XP" : "C’était : " + maqShort(target)}</span>` : ""}
+            <span class="ms-auto text-[11px] font-bold text-slate-400">${earQ.ok} / ${earQ.n}</span>
+          </div>`}`;
+    }
+
+    function maqCard(o) {
+      const m = o.m, terms = o.terms, sel = m.id === selectedMaqamId;
+      const notesRow = m.notes.map((n, i) => {
+        const isQ = m.quarterNotes.includes(n);
+        return `<div class="flex flex-col items-center gap-1"><button data-mq="${m.id}|${n}" onclick="event.stopPropagation();playNoteName('${n}','piano',0.65,0,${isQ});" class="px-2.5 py-1.5 rounded-xl text-xs font-bold transition ${isQ ? "bg-amber-500/20 text-amber-500 border border-amber-500/40" : "bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500 hover:text-slate-950"}">${maqLabel(m, n)}${isQ ? " ½♭" : ""}</button><span class="text-[10px] font-mono text-slate-400">${i < m.formula.length ? m.formula[i] : ""}</span></div>`;
+      }).join("");
+      const playBtns = `<div class="flex flex-wrap gap-2">
+          <button onclick="event.stopPropagation();playMaqamScaleOnPiano('${m.id}','up')" class="rgb-glow-btn px-3.5 py-2 rounded-xl text-slate-950 text-xs font-extrabold"><i class="fa-solid fa-play me-1"></i>${GT(MAQ_T.up)}</button>
+          <button onclick="event.stopPropagation();playMaqamScaleOnPiano('${m.id}','down')" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-extrabold hover:bg-emerald-500 hover:text-slate-950 transition">${GT(MAQ_T.down)}</button>
+          <button onclick="event.stopPropagation();playMaqamScaleOnPiano('${m.id}','both')" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-extrabold hover:bg-emerald-500 hover:text-slate-950 transition">${GT(MAQ_T.both)}</button></div>`;
+      const info = (label, txt) => `<div><span class="text-[10px] font-extrabold uppercase text-amber-500">${GT(label)}</span><p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mt-0.5">${txt}</p></div>`;
+      const detail = sel ? `
+        <div class="grid sm:grid-cols-2 gap-4 pt-3 border-t border-slate-200 dark:border-slate-800">
+          ${info(MAQ_T.qarar, `<span class="font-bold text-emerald-500">${m.qarar}</span>`)}
+          ${info(MAQ_T.formula, `<span class="font-mono" dir="ltr">${m.formula.join(" – ")}</span>`)}
+          ${info(MAQ_T.mood, escHtml(m.mood))}
+          ${info(MAQ_T.western, escHtml(m.western))}
+          <div class="sm:col-span-2">${info(MAQ_T.jins, escHtml(m.jins))}</div>
+          <div class="sm:col-span-2 p-3 rounded-xl bg-cyan-500/10 text-xs"><b class="text-cyan-500">${GT(MAQ_T.tip)} :</b> ${escHtml(m.tip)}</div>
+          <div class="sm:col-span-2 p-3 rounded-xl bg-amber-500/10 text-xs"><b class="text-amber-500">${GT(MAQ_T.fact)} :</b> ${escHtml(m.fact)}</div>
+        </div>
+        <div class="space-y-2">
+          <span class="text-[11px] font-extrabold uppercase text-emerald-500"><i class="fa-solid fa-music me-1"></i>${GT(MAQ_T.songs)} (${m.songs.length})</span>
+          ${m.songs.map(s => `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+            <div class="min-w-0"><p class="text-xs font-bold">${srchHL(s.t, terms)}</p><p class="text-[11px] text-slate-400">${srchHL(s.a || "", terms)}${s.y ? " • " + s.y : ""}${s.n ? " • " + escHtml(s.n) : ""}</p></div>
+            <a href="${maqYouTube(s)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="shrink-0 px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-500 text-[11px] font-extrabold hover:bg-rose-500 hover:text-white transition"><i class="fa-brands fa-youtube me-1"></i>${GT(MAQ_T.listen)}</a></div>`).join("")}
+          <p class="text-[10px] text-slate-400">${GT(MAQ_T.note)}</p>
+        </div>` : "";
+      return `
+        <div class="studio-card p-5 rounded-3xl bg-white dark:bg-slate-900 border ${sel ? "border-cyan-500 ring-2 ring-cyan-500/20 md:col-span-2" : "border-slate-200 dark:border-slate-800"} space-y-4">
+          <div class="flex items-start justify-between gap-3 cursor-pointer" onclick="selectMaqam('${m.id}')">
+            <div><span class="text-[11px] font-extrabold text-amber-500 uppercase">${srchHL(m.origin, terms)}</span><h3 class="font-display text-xl font-extrabold mt-0.5">${srchHL(m.name, terms)}</h3></div>
+            <span class="shrink-0 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-[11px] font-bold">${sel ? GT(MAQ_T.close) : GT(MAQ_T.detail)} <i class="fa-solid ${sel ? "fa-chevron-up" : "fa-chevron-down"} ms-1"></i></span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${srchHL(sel ? m.desc : (m.desc.length > 150 ? m.desc.slice(0, 147) + "…" : m.desc), terms)}</p>
+          <div class="flex flex-wrap gap-1.5" dir="ltr">${notesRow}</div>
+          ${playBtns}
+          ${!sel && o.hit && o.hit.includes("songs") ? `<div class="text-[11px] text-yellow-600 dark:text-yellow-300 font-bold"><i class="fa-solid fa-music me-1"></i>${m.songs.filter(s => srchMatch({ x: s.t + " " + s.a }, terms, {}).ok).map(s => srchHL(s.t, terms)).join(" • ")}</div>` : ""}
+          ${detail}
+        </div>`;
+    }
+
+    function renderMaqamatGrid() {
+      const grid = document.getElementById("maq-grid"); if (!grid) return;
+      const terms = srchTerms(maqamQuery);
+      let list = MAQAMAT_DATA.map(m => {
+        if (!terms.length) return { m, terms, hit: [] };
+        const r = srchMatch({ name: m.name, origin: m.origin, desc: m.desc, mood: m.mood, western: m.western, jins: m.jins, qarar: m.qarar, songs: m.songs.map(s => s.t + " " + s.a + " " + (s.n || "")).join(" ") }, terms, { name: 5, origin: 3, songs: 3, mood: 1, western: 1, jins: 1, desc: 1, qarar: 1 });
+        return r.ok ? { m, terms, hit: r.hit, score: r.score } : null;
+      }).filter(Boolean);
+      if (terms.length) list.sort((a, b) => b.score - a.score);
+      const cnt = document.getElementById("maq-count"); if (cnt) cnt.textContent = list.length + " / " + MAQAMAT_DATA.length;
+      grid.innerHTML = list.length ? list.map(maqCard).join("") : `<div class="md:col-span-2 p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center text-sm text-slate-400">${GT(MAQ_T.noRes)} « ${escHtml(maqamQuery)} »</div>`;
     }
 
     function renderMaqamat() {
-      const grid = document.getElementById('maqamat-grid');
-      if (!grid) return;
-      grid.innerHTML = MAQAMAT_DATA.map(m => {
-        const isSel = m.id === selectedMaqamId;
-        return `
-          <div onclick="selectedMaqamId='${m.id}';renderMaqamat();" class="studio-card cursor-pointer p-5 rounded-3xl bg-white dark:bg-slate-900 border ${isSel?'border-cyan-500 ring-2 ring-cyan-500/20':'border-slate-200 dark:border-slate-800'} space-y-4">
-            <div class="flex items-start justify-between gap-3">
-              <div><span class="text-[11px] font-extrabold text-amber-500 uppercase">${m.origin}</span><h3 class="font-display text-xl font-extrabold mt-0.5">${m.name}</h3></div>
-              <button onclick="event.stopPropagation();selectedMaqamId='${m.id}';playMaqamScaleOnPiano('${m.id}');" class="rgb-glow-btn px-4 py-2 rounded-xl text-slate-950 text-xs font-extrabold shrink-0"><i class="fa-solid fa-play me-1"></i> ${t('listenScalePiano')}</button>
-            </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400">${m.desc}</p>
-            <div class="flex flex-wrap gap-1.5" dir="ltr">
-              ${m.notes.map(n => {
-                const isQ = m.quarterNotes.includes(n), isAct = isSel && activeMaqamNote === n;
-                const b = n.replace(/[0-9]/g,'');
-                return `<button onclick="event.stopPropagation();playNoteName('${n}','piano',0.65,0,${isQ});" class="px-2.5 py-1.5 rounded-xl text-xs font-bold transition ${isAct?'bg-pink-500 text-white scale-110':isQ?'bg-amber-500/20 text-amber-500 border border-amber-500/40':'bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500 hover:text-slate-950'}">${NOTE_SOLFEGE_MAP[b]||b}${isQ?' ½♭':''}</button>`;
-              }).join('')}
-            </div>
-          </div>`;
-      }).join('');
+      const root = document.getElementById("maqamat-root"); if (!root) return;
+      root.innerHTML = `
+        <div class="rgb-border-card p-4 rounded-3xl bg-white dark:bg-slate-900 flex items-center gap-3">
+          <div class="relative flex-1">
+            <i class="fa-solid fa-magnifying-glass absolute start-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input id="maq-search-in" type="text" value="${escHtml(maqamQuery)}" oninput="onMaqamSearch(this.value)" placeholder="${escHtml(GT(MAQ_T.search))}" autocomplete="off" class="w-full ps-9 pe-9 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500"/>
+            <button id="maq-search-clear" onclick="clearMaqamSearch()" class="${maqamQuery ? "" : "hidden"} absolute end-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-rose-500"><i class="fa-solid fa-circle-xmark"></i></button>
+          </div>
+          <span id="maq-count" class="text-[11px] font-bold text-slate-400 shrink-0"></span>
+        </div>
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2"><h4 class="font-display font-extrabold text-sm"><i class="fa-solid fa-circle-info text-cyan-500 me-1.5"></i>${GT(MAQ_T.what)}</h4><p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">${GT(MAQ_T.whatTxt)}</p></div>
+          <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3"><h4 class="font-display font-extrabold text-sm"><i class="fa-solid fa-wave-square text-amber-500 me-1.5"></i>${GT(MAQ_T.quarter)}</h4><p class="text-[11px] text-slate-500 dark:text-slate-400">${GT(MAQ_T.quarterTxt)}</p>
+            <div class="flex flex-wrap gap-2"><button onclick="playQuarterLab()" class="px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-500 text-[11px] font-extrabold">Mi♭ → Mi½♭ → Mi</button><button onclick="playRastVsMajor()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-[11px] font-extrabold">Do majeur → Rast</button></div></div>
+          <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3"><h4 class="font-display font-extrabold text-sm"><i class="fa-solid fa-headphones text-emerald-500 me-1.5"></i>${GT(MAQ_T.ear)}</h4><div id="maq-ear" class="space-y-3"></div></div>
+        </div>
+        <div id="maq-grid" class="grid md:grid-cols-2 gap-5"></div>
+        <div class="p-6 rounded-3xl bg-gradient-to-br from-emerald-500/10 to-amber-500/10 border border-emerald-500/20 space-y-3">
+          <h4 class="font-display font-extrabold text-lg"><i class="fa-solid fa-mosque text-emerald-500 me-2"></i>${GT(MAQ_T.nouba)}</h4>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${GT(MAQ_T.noubaTxt)}</p>
+          <div class="flex flex-wrap gap-2">${NOUBAS_DZ.map(n => n.maq
+            ? `<button onclick="selectedMaqamId='${n.maq}';renderMaqamatGrid();document.getElementById('maq-grid').scrollIntoView({behavior:'smooth'})" class="px-3 py-1.5 rounded-full bg-emerald-500 text-slate-950 text-[11px] font-extrabold">${n.n} → Maqâm</button>`
+            : `<span class="px-3 py-1.5 rounded-full bg-white/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-bold">${n.n}</span>`).join("")}</div>
+        </div>`;
+      renderEarBox(); renderMaqamatGrid();
     }
 
     // =========================================================================

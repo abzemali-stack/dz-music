@@ -2647,19 +2647,20 @@
       if (!grid) return;
       grid.innerHTML = MAQAMAT_DATA.map(m => {
         const isSel = m.id === selectedMaqamId;
-        const notesHtml = m.notes.map(n => {
-          const b = n.replace(/[0-9]/g,''), q = m.quarterNotes.includes(n);
-          const lit = activeMaqamNote === n && isSel;
-          return `<button onclick="event.stopPropagation();selectedMaqamId='${m.id}';playNoteName('${n}','piano',0.65,0,${q})" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${lit?'bg-cyan-400 text-slate-950 scale-110':q?'bg-amber-500/20 text-amber-500':'bg-slate-100 dark:bg-slate-800'}">${NOTE_SOLFEGE_MAP[b]||b}${q?'½♭':''}</button>`;
-        }).join('');
         return `
-          <div onclick="selectedMaqamId='${m.id}';renderMaqamat();" class="studio-card p-6 rounded-3xl bg-white dark:bg-slate-900 border ${isSel?'border-cyan-500 shadow-lg':'border-slate-200 dark:border-slate-800'} space-y-4 cursor-pointer">
-            <div class="flex items-start justify-between gap-2">
-              <div><span class="text-[11px] font-extrabold text-amber-500 uppercase">${m.origin}</span><h3 class="font-display font-extrabold text-xl mt-0.5">${m.name}</h3></div>
-              <button onclick="event.stopPropagation();selectedMaqamId='${m.id}';playMaqamScaleOnPiano('${m.id}')" class="rgb-glow-btn px-3.5 py-2 rounded-xl text-slate-950 text-xs font-extrabold">${t('listenScalePiano')}</button>
+          <div onclick="selectedMaqamId='${m.id}';renderMaqamat();" class="studio-card cursor-pointer p-5 rounded-3xl bg-white dark:bg-slate-900 border ${isSel?'border-cyan-500 ring-2 ring-cyan-500/20':'border-slate-200 dark:border-slate-800'} space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div><span class="text-[11px] font-extrabold text-amber-500 uppercase">${m.origin}</span><h3 class="font-display text-xl font-extrabold mt-0.5">${m.name}</h3></div>
+              <button onclick="event.stopPropagation();selectedMaqamId='${m.id}';playMaqamScaleOnPiano('${m.id}');" class="rgb-glow-btn px-4 py-2 rounded-xl text-slate-950 text-xs font-extrabold shrink-0"><i class="fa-solid fa-play me-1"></i> ${t('listenScalePiano')}</button>
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400">${m.desc}</p>
-            <div class="flex flex-wrap gap-1.5" dir="ltr">${notesHtml}</div>
+            <div class="flex flex-wrap gap-1.5" dir="ltr">
+              ${m.notes.map(n => {
+                const isQ = m.quarterNotes.includes(n), isAct = isSel && activeMaqamNote === n;
+                const b = n.replace(/[0-9]/g,'');
+                return `<button onclick="event.stopPropagation();playNoteName('${n}','piano',0.65,0,${isQ});" class="px-2.5 py-1.5 rounded-xl text-xs font-bold transition ${isAct?'bg-pink-500 text-white scale-110':isQ?'bg-amber-500/20 text-amber-500 border border-amber-500/40':'bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500 hover:text-slate-950'}">${NOTE_SOLFEGE_MAP[b]||b}${isQ?' ½♭':''}</button>`;
+              }).join('')}
+            </div>
           </div>`;
       }).join('');
     }
@@ -2667,258 +2668,284 @@
     // =========================================================================
     // 8. CHANSONS & CULTURE
     // =========================================================================
-    let songSearchQuery = '';
-    function playProgressionStr(str) {
-      const tokens = String(str || '').split(/[-,\s/]+/).map(x => x.trim()).filter(Boolean);
-      tokens.forEach((tok, i) => setTimeout(() => playChordByName(ALL_72_CHORDS[tok] ? tok : 'Am', 'guitar'), i * 950));
+    let songsSearchQuery = '';
+    function playChordProgressionText(chordsStr) {
+      const tokens = String(chordsStr || '').split(/[-–,/|→\s]+/).map(s => s.trim()).filter(Boolean);
+      let d = 0;
+      tokens.forEach(tok => {
+        const clean = tok.replace(/[^A-G#m7ajus4]/g, '');
+        if (ALL_72_CHORDS[clean]) { setTimeout(() => playChordByName(clean, 'guitar', false), d * 850); d++; }
+      });
+      if (!d) showToast('Format d’accords ex: Am - G - F - E7');
     }
     function submitUserSong() {
-      const title = document.getElementById('song-in-title')?.value.trim();
-      const artist = document.getElementById('song-in-artist')?.value.trim() || 'Artiste';
-      const genre = document.getElementById('song-in-genre')?.value || 'Chaâbi';
-      const key = document.getElementById('song-in-key')?.value.trim() || 'Am';
-      const prog = document.getElementById('song-in-chords')?.value.trim() || 'Am - G - F - E';
-      const lyrics = document.getElementById('song-in-lyrics')?.value.trim() || '';
-      if (!title) return showToast('Entrez au moins le titre de la chanson.');
-      const entry = { id: 's-' + Date.now(), title, artist, genre, key, prog, lyrics, author: userState.name || 'Musicien DZ' };
-      if (window.dzAddSongCloud) window.dzAddSongCloud(entry);
-      else userSongsList.unshift(entry);
-      saveUserState(); showToast(`Chanson « ${title} » publiée !`); renderSongsLibrary();
-    }
-    function deleteUserSong(id) {
-      if (window.dzDelSongCloud) window.dzDelSongCloud(id);
-      else userSongsList = userSongsList.filter(s => s.id !== id);
-      saveUserState(); renderSongsLibrary();
+      const title = document.getElementById('song-title-in')?.value.trim();
+      const artist = document.getElementById('song-artist-in')?.value.trim() || 'Anonyme';
+      const genre = document.getElementById('song-genre-in')?.value.trim() || 'DZ';
+      const chords = document.getElementById('song-chords-in')?.value.trim() || 'Am - G - F - E7';
+      const desc = document.getElementById('song-desc-in')?.value.trim() || '';
+      if (!title) return showToast('Entrez le titre de la chanson.');
+      const entry = { title, artist, genre, chords, desc, author: userState.name || 'Musicien DZ' };
+      if (window.dzAddSong) window.dzAddSong(entry);
+      else { userSongsList.unshift(entry); renderSongsLibrary(); }
+      userState.xp += 30; updateDashboardStats(); showToast('Chanson publiée ! +30 XP');
     }
     function submitUserCulture() {
-      const title = document.getElementById('cult-in-title')?.value.trim();
-      const cat = document.getElementById('cult-in-cat')?.value || 'Artiste DZ';
-      const desc = document.getElementById('cult-in-desc')?.value.trim();
-      if (!title || !desc) return showToast('Remplissez le titre et la description.');
-      userCultureList.unshift({ id: 'c-' + Date.now(), title, cat, desc, author: userState.name || 'Musicien DZ' });
-      saveUserState(); showToast('Fiche culturelle ajoutée !'); renderSongsLibrary();
+      const name = document.getElementById('cult-name-in')?.value.trim();
+      const region = document.getElementById('cult-region-in')?.value.trim() || 'Algérie';
+      const info = document.getElementById('cult-info-in')?.value.trim() || '';
+      if (!name) return showToast('Entrez le nom de l’artiste ou du patrimoine.');
+      userCultureList.unshift({ name, region, info, date: new Date().toLocaleDateString() });
+      userState.xp += 25; updateDashboardStats(); renderSongsLibrary(); showToast('Fiche culturelle ajoutée ! +25 XP');
     }
-    function deleteUserCulture(id) { userCultureList = userCultureList.filter(c => c.id !== id); saveUserState(); renderSongsLibrary(); }
-
     function renderSongsLibrary() {
       const sec = document.getElementById('sec-songs');
       if (!sec) return;
-      const q = songSearchQuery.toLowerCase();
-      const filteredSongs = userSongsList.filter(s => !q || (s.title + ' ' + s.artist + ' ' + s.genre).toLowerCase().includes(q));
+      const q = songsSearchQuery.trim().toLowerCase();
+      const list = userSongsList.filter(s => !q || (s.title || '').toLowerCase().includes(q) || (s.artist || '').toLowerCase().includes(q));
       sec.innerHTML = `
-        <div class="rgb-border-card p-6 rounded-3xl bg-white dark:bg-slate-900 space-y-4 shadow-sm">
-          <div><span class="text-xs font-extrabold text-emerald-500 uppercase">${t('songsAddBadge')}</span><h2 class="font-display text-2xl font-extrabold">${t('songsAddTitle')}</h2></div>
-          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <input id="song-in-title" type="text" placeholder="Titre" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs focus:outline-none"/>
-            <input id="song-in-artist" type="text" placeholder="Artiste" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs focus:outline-none"/>
-            <select id="song-in-genre" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs focus:outline-none">
-              <option>Chaâbi</option><option>Raï</option><option>Kabyle</option><option>Andalou</option><option>Pop / Rock</option><option>Jazz / Blues</option>
-            </select>
-            <input id="song-in-key" type="text" placeholder="Tonalité (ex: Am)" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs focus:outline-none"/>
+        <div class="grid lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 rgb-border-card p-6 rounded-3xl bg-white dark:bg-slate-900 space-y-3 h-fit">
+            <span class="text-xs font-extrabold text-emerald-500 uppercase">${t('songsAddBadge')}</span>
+            <h3 class="font-display text-xl font-extrabold">${t('songsAddTitle')}</h3>
+            <input id="song-title-in" type="text" placeholder="Titre (ex: Ya Rayah)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-cyan-500"/>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="song-artist-in" type="text" placeholder="Artiste" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs focus:outline-none"/>
+              <input id="song-genre-in" type="text" placeholder="Genre (Chaâbi, Raï...)" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs focus:outline-none"/>
+            </div>
+            <input id="song-chords-in" type="text" dir="ltr" placeholder="Accords (ex: Am - G - F - E7)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-mono focus:outline-none"/>
+            <textarea id="song-desc-in" rows="2" placeholder="Notes / paroles / rythme..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs focus:outline-none"></textarea>
+            <button onclick="submitUserSong()" class="rgb-glow-btn w-full py-2.5 rounded-xl text-slate-950 text-xs font-extrabold">${t('songsPubBtn')}</button>
           </div>
-          <input id="song-in-chords" type="text" placeholder="Accords (ex: Am - G - F - E)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-mono focus:outline-none"/>
-          <textarea id="song-in-lyrics" rows="2" placeholder="Paroles / Notes (optionnel)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs focus:outline-none"></textarea>
-          <div class="flex justify-end"><button onclick="submitUserSong()" class="rgb-glow-btn px-5 py-2.5 rounded-xl text-slate-950 text-xs font-extrabold">${t('songsPubBtn')}</button></div>
-        </div>
-        <div class="space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <h3 class="font-display text-xl font-extrabold">${t('songsListTitle')} (${filteredSongs.length})</h3>
-            <input type="text" value="${escHtml(songSearchQuery)}" oninput="songSearchQuery=this.value;renderSongsLibrary();" placeholder="${t('searchSongPh')}" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs"/>
-          </div>
-          <div class="grid md:grid-cols-2 gap-4">
-            ${filteredSongs.length === 0 ? `<div class="md:col-span-2 p-8 rounded-3xl border-2 border-dashed border-slate-300 dark:border-slate-800 text-center text-xs text-slate-500">${t('songsEmpty')}</div>`
-              : filteredSongs.map(s => `<div class="studio-card p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
-                <div class="flex items-start justify-between">
-                  <div><span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 text-[10px] font-extrabold">${escHtml(s.genre)} • ${escHtml(s.key)}</span><h4 class="font-display font-extrabold text-lg mt-1">${escHtml(s.title)}</h4><p class="text-xs text-slate-500">${escHtml(s.artist)} • ${escHtml(s.author)}</p></div>
-                  <button onclick="deleteUserSong('${s.id}')" class="text-rose-500 text-xs hover:underline"><i class="fa-solid fa-trash"></i></button>
-                </div>
-                <div class="p-3 rounded-xl bg-slate-950 text-cyan-400 font-mono text-xs font-bold" dir="ltr">${escHtml(s.prog)}</div>
-                ${s.lyrics ? `<p class="text-xs text-slate-600 dark:text-slate-300 whitespace-pre-line">${escHtml(s.lyrics)}</p>` : ''}
-                <button onclick="playProgressionStr('${escHtml(s.prog)}')" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">${t('listenChordsBtn')}</button>
-              </div>`).join('')}
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-display text-xl font-extrabold">${t('songsListTitle')} (${list.length})</h3>
+              <input type="text" value="${escHtml(songsSearchQuery)}" oninput="songsSearchQuery=this.value;renderSongsLibrary();" placeholder="${t('searchSongPh')}" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs focus:outline-none"/>
+            </div>
+            ${!list.length ? `<div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center text-xs text-slate-400">${t('songsEmpty')}</div>`
+              : `<div class="space-y-3">${list.map(s => `
+                <div class="rgb-border-card p-4 rounded-2xl bg-white dark:bg-slate-900 space-y-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <div><span class="text-[10px] font-extrabold text-cyan-500 uppercase">${escHtml(s.genre || 'DZ')}</span><h4 class="font-display font-extrabold text-base">${escHtml(s.title)}</h4><p class="text-[11px] text-slate-400">${escHtml(s.artist || '')}</p></div>
+                    <button onclick="playChordProgressionText('${escHtml(s.chords).replace(/'/g,'')}')" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-500 text-[11px] font-extrabold hover:bg-emerald-500 hover:text-slate-950 transition"><i class="fa-solid fa-play me-1"></i> ${t('listenChordsBtn')}</button>
+                  </div>
+                  <div class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-950 font-mono text-xs text-cyan-500" dir="ltr">${escHtml(s.chords)}</div>
+                  ${s.desc ? `<p class="text-xs text-slate-500 dark:text-slate-400">${escHtml(s.desc)}</p>` : ''}
+                </div>`).join('')}</div>`}
           </div>
         </div>
-        <div class="rgb-border-card p-6 rounded-3xl bg-white dark:bg-slate-900 space-y-4">
-          <h3 class="font-display text-xl font-extrabold">${t('cultureAddTitle')}</h3>
-          <div class="grid sm:grid-cols-2 gap-3">
-            <input id="cult-in-title" type="text" placeholder="Titre / Artiste" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs"/>
-            <select id="cult-in-cat" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs"><option>Artiste DZ</option><option>Instrument</option><option>Histoire Musicale</option></select>
+        <div class="grid lg:grid-cols-12 gap-6 pt-4 border-t border-slate-200 dark:border-slate-800">
+          <div class="lg:col-span-5 rgb-border-card p-6 rounded-3xl bg-white dark:bg-slate-900 space-y-3 h-fit">
+            <h3 class="font-display text-lg font-extrabold">${t('cultureAddTitle')}</h3>
+            <input id="cult-name-in" type="text" placeholder="Nom (ex: El Hadj M'Hamed El Anka)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs"/>
+            <input id="cult-region-in" type="text" placeholder="Région / École (Alger, Oran, Constantine...)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs"/>
+            <textarea id="cult-info-in" rows="2" placeholder="Biographie, histoire, instruments..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs"></textarea>
+            <button onclick="submitUserCulture()" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">${t('culturePubBtn')}</button>
           </div>
-          <textarea id="cult-in-desc" rows="2" placeholder="Histoire, style, faits marquants..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs"></textarea>
-          <div class="flex justify-end"><button onclick="submitUserCulture()" class="px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold">${t('culturePubBtn')}</button></div>
-        </div>
-        <div class="grid md:grid-cols-2 gap-4">
-          ${userCultureList.length === 0 ? `<div class="md:col-span-2 p-6 rounded-3xl border border-dashed border-slate-300 dark:border-slate-800 text-center text-xs text-slate-500">${t('cultureEmpty')}</div>`
-            : userCultureList.map(c => `<div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
-              <div class="flex justify-between items-center"><span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-500 text-[10px] font-extrabold">${escHtml(c.cat)}</span><button onclick="deleteUserCulture('${c.id}')" class="text-rose-500 text-xs"><i class="fa-solid fa-trash"></i></button></div>
-              <h4 class="font-display font-extrabold text-base">${escHtml(c.title)}</h4><p class="text-xs text-slate-600 dark:text-slate-300">${escHtml(c.desc)}</p>
-            </div>`).join('')}
+          <div class="lg:col-span-7 space-y-3">
+            <h3 class="font-display text-lg font-extrabold">${t('cultureListTitle')} (${userCultureList.length})</h3>
+            ${!userCultureList.length ? `<div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center text-xs text-slate-400">${t('cultureEmpty')}</div>`
+              : `<div class="grid sm:grid-cols-2 gap-3">${userCultureList.map(c => `<div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1"><span class="text-[10px] font-extrabold text-amber-500 uppercase">${escHtml(c.region)}</span><h4 class="font-bold text-sm">${escHtml(c.name)}</h4><p class="text-xs text-slate-500">${escHtml(c.info)}</p></div>`).join('')}</div>`}
+          </div>
         </div>`;
     }
 
     // =========================================================================
-    // 9. QUIZ (1 000 QUESTIONS)
+    // 9. QUIZ PRO (1 000 QUESTIONS)
     // =========================================================================
-    function build1000QuestionsBank() {
+    function build1000QuizQuestions() {
       const bank = [];
-      const roots = ['Do (C)', 'Ré (D)', 'Mi (E)', 'Fa (F)', 'Sol (G)', 'La (A)', 'Si (B)'];
-      const rSemi = [0, 2, 4, 5, 7, 9, 11];
-      const chords = ['C','Cm','C7','Cmaj7','D','Dm','D7','E','Em','E7','F','Fm','G','G7','A','Am','A7','B','Bm'];
-      const notes = ['Do4','Ré4','Mi4','Fa4','Sol4','La4','Si4','Do5','Ré5','Mi5'];
-      const freqs = [261.6,293.7,329.6,349.2,392.0,440.0,493.9,523.3,587.3,659.3];
-      for (let i = 0; i < 1000; i++) {
-        const type = i % 5;
-        if (type === 0) {
-          const rIdx = i % 7, q = ['Majeur','Mineur','7e Dominante','Majeur 7'][Math.floor(i / 7) % 4];
-          const third = q === 'Mineur' ? rSemi[rIdx] + 3 : rSemi[rIdx] + 4;
-          const ans = NOTE_SOLFEGE_MAP[CHROMATIC_ORDER[third % 12]];
-          const opts = [ans, NOTE_SOLFEGE_MAP[CHROMATIC_ORDER[(third+1)%12]], NOTE_SOLFEGE_MAP[CHROMATIC_ORDER[(third+2)%12]], NOTE_SOLFEGE_MAP[CHROMATIC_ORDER[(third+4)%12]]];
-          bank.push({ q: `[#${i+1}] Quelle est la tierce de l'accord ${roots[rIdx]} ${q} ?`, opts, a: 0 });
-        } else if (type === 1) {
-          const nIdx = i % notes.length;
-          bank.push({ q: `[#${i+1}] Quelle est la fréquence approximative de la note ${notes[nIdx]} ?`, opts: [`${freqs[nIdx].toFixed(1)} Hz`, `${(freqs[nIdx]+38).toFixed(1)} Hz`, `${(freqs[nIdx]-28).toFixed(1)} Hz`, `${(freqs[nIdx]+82).toFixed(1)} Hz`], a: 0 });
-        } else if (type === 2) {
-          const figs = [
-            { n:'Ronde', d:'4 temps' }, { n:'Blanche', d:'2 temps' }, { n:'Noire', d:'1 temps' },
-            { n:'Croche', d:'½ temps' }, { n:'Double-croche', d:'¼ temps' }, { n:'Soupir', d:'1 temps de silence' },
-            { n:'Pause', d:'4 temps de silence' }, { n:'Demi-pause', d:'2 temps de silence' }
-          ];
-          const f = figs[i % figs.length];
-          bank.push({ q: `[#${i+1}] Quelle est la valeur exacte de la figure « ${f.n} » ?`, opts: [f.d, '3 temps', '1/8 temps', '6 temps'], a: 0 });
-        } else if (type === 3) {
-          const maqs = [
-            { m:'Rast', c:'Quarts de ton Mi½♭ et Si½♭' }, { m:'Hijaz', c:'Seconde augmentée (Mi♭ → Fa#)' },
-            { m:'Bayati', c:'Seconde neutre Mi½♭' }, { m:'Nahawand', c:'Équivalent du mineur harmonique' },
-            { m:'Sikah', c:'Fondé sur un quart de ton (Mi½♭)' }, { m:'Kurd', c:'Mode phrygien très utilisé en Raï' }
-          ];
-          const mm = maqs[i % maqs.length];
-          bank.push({ q: `[#${i+1}] Quelle est la signature du Maqâm ${mm.m} ?`, opts: [mm.c, 'Pentatonique sans demi-tons', 'Gamme chromatique pure', 'Accords de quinte vide'], a: 0 });
-        } else {
-          const ch = chords[i % chords.length];
-          const obj = ALL_72_CHORDS[ch];
-          const str = obj.notes.map(n => NOTE_SOLFEGE_MAP[n.replace(/[0-9]/g,'')]).join(' – ');
-          bank.push({ q: `[#${i+1}] Quelles notes composent l'accord ${formatChordDual(ch)} ?`, opts: [str, 'Do – Ré – Mi', 'Fa – Sol – Si', 'La – Si – Do#'], a: 0 });
-        }
+      Object.values(ALL_72_CHORDS).forEach(ch => {
+        const ans = ch.notes.map(n => NOTE_SOLFEGE_MAP[n.replace(/[0-9]/g,'')] || n).join(' - ');
+        bank.push({
+          cat: { fr:'Accords', en:'Chords', ar:'الكوردات' },
+          q: { fr:`Quelles notes composent l’accord ${formatChordDual(ch.name)} ?`, en:`Which notes form the chord ${ch.name}?`, ar:`ما هي نغمات كورد ${ch.name}؟` },
+          o: [ans, 'Do - Ré - Mi', 'Fa - Sol - La', 'Mi - Fa - Sol'].sort(() => Math.random() - 0.5),
+          aText: ans
+        });
+      });
+      const basePairs = [
+        { q:{fr:'Fréquence standard du La4 ?',en:'Standard A4 frequency?',ar:'التردد القياسي لنغمة La4؟'}, a:'440 Hz', w:['432 Hz','261 Hz','523 Hz'] },
+        { q:{fr:'Nombre de lignes d’une portée ?',en:'Number of lines on a staff?',ar:'عدد أسطر المدرج الموسيقي؟'}, a:'5 lignes', w:['4 lignes','6 lignes','3 lignes'] },
+        { q:{fr:'Durée d’une ronde en 4/4 ?',en:'Whole note duration in 4/4?',ar:'مدة المستديرة في ميزان 4/4؟'}, a:'4 temps', w:['2 temps','1 temps','8 temps'] },
+        { q:{fr:'Durée d’une blanche ?',en:'Half note duration?',ar:'مدة البيضاء؟'}, a:'2 temps', w:['4 temps','1 temps','½ temps'] },
+        { q:{fr:'Durée d’une noire ?',en:'Quarter note duration?',ar:'مدة السوداء؟'}, a:'1 temps', w:['2 temps','½ temps','4 temps'] },
+        { q:{fr:'Durée d’une croche ?',en:'Eighth note duration?',ar:'مدة ذات السن؟'}, a:'½ temps', w:['1 temps','¼ temps','2 temps'] },
+        { q:{fr:'Durée d’une double-croche ?',en:'Sixteenth note duration?',ar:'مدة ذات السنين؟'}, a:'¼ temps', w:['½ temps','1 temps','⅛ temps'] },
+        { q:{fr:'Silence valant 4 temps ?',en:'4-beat rest?',ar:'علامة الصمت لـ 4 أزمنة؟'}, a:'Pause', w:['Demi-pause','Soupir','Demi-soupir'] },
+        { q:{fr:'Silence valant 2 temps ?',en:'2-beat rest?',ar:'علامة الصمت لـ 2 زمنين؟'}, a:'Demi-pause', w:['Pause','Soupir','Quart de soupir'] },
+        { q:{fr:'Silence valant 1 temps ?',en:'1-beat rest?',ar:'علامة الصمت لزمن واحد؟'}, a:'Soupir', w:['Pause','Demi-soupir','Demi-pause'] },
+        { q:{fr:'Instrument roi du Chaâbi ?',en:'King instrument of Chaâbi?',ar:'آلة الشعبي الرئيسية؟'}, a:'Mandole 5 files', w:['Piano','Trompette','Saxophone'] },
+        { q:{fr:'École andalouse de Constantine ?',en:'Constantine Andalusian school?',ar:'مدرسة قسنطينة الأندلسية؟'}, a:'Malouf', w:['Gharnati','Sanaâ','Raï'] },
+        { q:{fr:'École andalouse de Tlemcen ?',en:'Tlemcen Andalusian school?',ar:'مدرسة تلمسان الأندلسية؟'}, a:'Gharnati', w:['Malouf','Sanaâ','Chaâbi'] },
+        { q:{fr:'École andalouse d’Alger ?',en:'Algiers Andalusian school?',ar:'مدرسة العاصمة الأندلسية؟'}, a:'Sanaâ', w:['Malouf','Gharnati','Gnawa'] },
+        { q:{fr:'Qu’est-ce qu’un demi-bémol ?',en:'What is a half-flat?',ar:'ما هو نصف البيمول؟'}, a:'-50 cents', w:['-100 cents','+100 cents','+50 cents'] },
+        { q:{fr:'Accordage de la corde grave guitare ?',en:'Lowest guitar string tuning?',ar:'نغمة الوتر الأغلظ في الغيتار؟'}, a:'E2 (Mi2)', w:['A2 (La2)','D3 (Ré3)','G3 (Sol3)'] }
+      ];
+      basePairs.forEach(p => {
+        const opts = [p.a, ...p.w].sort(() => Math.random() - 0.5);
+        bank.push({ cat:{fr:'Théorie',en:'Theory',ar:'نظريات'}, q:p.q, o:opts, aText:p.a });
+      });
+      for (let i = bank.length; i < 1000; i++) {
+        const root = CHROMATIC_ORDER[i % 12];
+        const oct = 3 + (i % 3);
+        const targetFreq = (440 * Math.pow(2, ((oct + 1) * 12 + (i % 12) - 69) / 12)).toFixed(1);
+        const ans = `${NOTE_SOLFEGE_MAP[root]}${oct}`;
+        const distractors = [
+          `${NOTE_SOLFEGE_MAP[CHROMATIC_ORDER[(i+2)%12]]}${oct}`,
+          `${NOTE_SOLFEGE_MAP[CHROMATIC_ORDER[(i+5)%12]]}${oct}`,
+          `${NOTE_SOLFEGE_MAP[CHROMATIC_ORDER[(i+7)%12]]}${oct}`
+        ];
+        bank.push({
+          cat: { fr:'Acoustique', en:'Acoustics', ar:'الصوتيات' },
+          q: {
+            fr: `[Q#${i+1}] Quelle note correspond approximativement à ${targetFreq} Hz ?`,
+            en: `[Q#${i+1}] Which note corresponds approximately to ${targetFreq} Hz?`,
+            ar: `[سؤال #${i+1}] ما هي النغمة المقابلة تقريباً للتردد ${targetFreq} هرتز؟`
+          },
+          o: [ans, ...distractors].sort(() => Math.random() - 0.5),
+          aText: ans
+        });
       }
       return bank;
     }
-    const QUIZ_1000_BANK = build1000QuestionsBank();
-    let quizSession = [], quizIdx = 0, quizScore = 0, quizTimeLeft = 10, quizTimer = null, quizLocked = false, quizSelectedOpt = -1;
 
-    function shuffleArr(arr) {
-      const a = arr.slice();
-      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-      return a;
-    }
-    function startQuizSession() {
-      clearInterval(quizTimer);
-      quizSession = shuffleArr(QUIZ_1000_BANK).slice(0, 10).map(item => {
-        const tagged = item.opts.map((txt, idx) => ({ txt, ok: idx === item.a }));
-        const shuf = shuffleArr(tagged);
-        return { q: item.q, opts: shuf.map(x => x.txt), a: shuf.findIndex(x => x.ok) };
-      });
-      quizIdx = 0; quizScore = 0; startQuizQuestion();
-    }
-    function startQuizQuestion() {
-      clearInterval(quizTimer); quizLocked = false; quizSelectedOpt = -1; quizTimeLeft = 10; renderQuiz();
+    const QUIZ_BANK_1000 = build1000QuizQuestions();
+    let quizActive = false, quizFinished = false, quizSession = [], quizIdx = 0, quizScore = 0, quizAnswered = false, quizSelectedOpt = -1, quizTimeLeft = 10, quizTimer = null;
+
+    function stopQuizTimer() { clearInterval(quizTimer); quizTimer = null; }
+    function startQuizTimer() {
+      stopQuizTimer(); quizTimeLeft = 10;
+      const updateBar = () => {
+        const txt = document.getElementById('quiz-timer-txt'), bar = document.getElementById('quiz-timer-bar');
+        if (txt) txt.textContent = `${quizTimeLeft}s`;
+        if (bar) bar.style.width = `${(quizTimeLeft / 10) * 100}%`;
+      };
+      updateBar();
       quizTimer = setInterval(() => {
-        if (quizLocked) return;
-        quizTimeLeft--;
-        const tEl = document.getElementById('quiz-timer-num'), bEl = document.getElementById('quiz-timer-bar');
-        if (tEl) tEl.textContent = quizTimeLeft + 's';
-        if (bEl) bEl.style.width = (quizTimeLeft / 10) * 100 + '%';
-        if (quizTimeLeft <= 0) { clearInterval(quizTimer); quizLocked = true; renderQuiz(); }
+        quizTimeLeft--; updateBar();
+        if (quizTimeLeft <= 0) { stopQuizTimer(); quizAnswered = true; quizSelectedOpt = -1; renderQuiz(); }
       }, 1000);
     }
-    function answerQuizOption(i) {
-      if (quizLocked) return;
-      clearInterval(quizTimer); quizLocked = true; quizSelectedOpt = i;
-      if (i === quizSession[quizIdx].a) { quizScore++; userState.xp += 15; updateDashboardStats(); }
+    function startNewQuiz() {
+      const shuffled = [...QUIZ_BANK_1000].sort(() => Math.random() - 0.5);
+      quizSession = shuffled.slice(0, 10);
+      quizActive = true; quizFinished = false; quizIdx = 0; quizScore = 0; quizAnswered = false; quizSelectedOpt = -1;
+      startQuizTimer(); renderQuiz();
+    }
+    function answerQuiz(i) {
+      if (quizAnswered) return;
+      stopQuizTimer(); quizAnswered = true; quizSelectedOpt = i;
+      const q = quizSession[quizIdx];
+      if (q.o[i] === q.aText) { quizScore++; userState.xp += 10; updateDashboardStats(); showToast('Bonne réponse ! +10 XP'); }
+      else showToast(`Réponse : ${q.aText}`);
       renderQuiz();
     }
-    function nextQuizQuestion() { quizIdx++; if (quizIdx >= quizSession.length) { clearInterval(quizTimer); renderQuiz(); } else startQuizQuestion(); }
+    function nextQuizQuestion() {
+      if (quizIdx < quizSession.length - 1) { quizIdx++; quizAnswered = false; quizSelectedOpt = -1; startQuizTimer(); }
+      else { stopQuizTimer(); quizFinished = true; }
+      renderQuiz();
+    }
     function renderQuiz() {
       const box = document.getElementById('quiz-box');
       if (!box) return;
-      if (!quizSession.length) {
-        box.innerHTML = `<div class="text-center space-y-4 py-6">
-          <span class="px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-400 text-xs font-extrabold uppercase">${t('quizBadge')}</span>
-          <h2 class="font-display text-3xl font-extrabold rgb-text">${t('quizTitle')}</h2>
-          <p class="text-sm text-slate-500 max-w-lg mx-auto">${t('quizDesc')}</p>
-          <button onclick="startQuizSession()" class="rgb-glow-btn px-6 py-3.5 rounded-2xl text-slate-950 font-extrabold text-sm">${t('quizStartBtn')}</button>
-        </div>`; return;
+      if (!quizActive && !quizFinished) {
+        box.innerHTML = `
+          <div class="text-center space-y-4 py-8">
+            <span class="px-3.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-500 text-xs font-extrabold">${t('quizBadge')}</span>
+            <h2 class="font-display text-3xl font-extrabold rgb-text">${t('quizTitle')}</h2>
+            <p class="text-sm text-slate-500 max-w-lg mx-auto">${t('quizDesc')}</p>
+            <button onclick="startNewQuiz()" class="rgb-glow-btn px-7 py-3.5 rounded-2xl text-slate-950 font-extrabold text-sm">${t('quizStartBtn')}</button>
+          </div>`;
+        return;
       }
-      if (quizIdx >= quizSession.length) {
-        box.innerHTML = `<div class="text-center space-y-4 py-6">
-          <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-500 text-xs font-extrabold uppercase">${t('quizDoneBadge')}</span>
-          <h2 class="font-display text-3xl font-extrabold">${t('quizFinalScore')} : <span class="rgb-text">${quizScore} / 10</span></h2>
-          <button onclick="startQuizSession()" class="rgb-glow-btn px-6 py-3.5 rounded-2xl text-slate-950 font-extrabold text-sm">${t('quizReplayBtn')}</button>
-        </div>`; return;
+      if (quizFinished) {
+        box.innerHTML = `
+          <div class="text-center space-y-4 py-8">
+            <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-500 text-xs font-extrabold">${t('quizDoneBadge')}</span>
+            <h2 class="font-display text-3xl font-extrabold">${t('quizFinalScore')} : <span class="rgb-text">${quizScore} / ${quizSession.length}</span></h2>
+            <button onclick="startNewQuiz()" class="rgb-glow-btn px-6 py-3 rounded-2xl text-slate-950 font-extrabold text-sm">${t('quizReplayBtn')}</button>
+          </div>`;
+        return;
       }
       const q = quizSession[quizIdx];
-      box.innerHTML = `<div class="space-y-5">
-        <div class="flex items-center justify-between text-xs font-extrabold">
-          <span class="text-cyan-400">Question ${quizIdx + 1} / 10</span>
-          <span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-500">Score : ${quizScore}</span>
-          <span id="quiz-timer-num" class="text-rose-500 font-mono">${quizTimeLeft}s</span>
-        </div>
-        <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden" dir="ltr">
-          <div id="quiz-timer-bar" class="h-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-rose-500 transition-all duration-1000" style="width:${(quizTimeLeft/10)*100}%"></div>
-        </div>
-        <h3 class="font-display text-xl sm:text-2xl font-extrabold">${escHtml(q.q)}</h3>
-        <div class="grid sm:grid-cols-2 gap-3">
-          ${q.opts.map((opt, idx) => {
-            let cls = 'bg-slate-100 dark:bg-slate-800 hover:border-cyan-500 border-transparent';
-            if (quizLocked) {
-              if (idx === q.a) cls = 'bg-emerald-500 text-slate-950 border-emerald-400';
-              else if (idx === quizSelectedOpt) cls = 'bg-rose-600 text-white border-rose-500';
-              else cls = 'bg-slate-100 dark:bg-slate-800 opacity-50';
-            }
-            return `<button ${quizLocked?'disabled':''} onclick="answerQuizOption(${idx})" class="p-4 rounded-2xl border-2 text-start text-sm font-bold transition ${cls}">${escHtml(opt)}</button>`;
-          }).join('')}
-        </div>
-        ${quizLocked ? `<div class="flex justify-end"><button onclick="nextQuizQuestion()" class="rgb-glow-btn px-5 py-2.5 rounded-xl text-slate-950 text-xs font-extrabold">${quizIdx < 9 ? t('quizNextBtn') : t('quizFinishBtn')}</button></div>` : ''}
-      </div>`;
+      box.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between text-xs font-extrabold">
+            <span class="px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-500">${q.cat[currentLang] || q.cat.fr} • ${quizIdx+1}/${quizSession.length}</span>
+            <span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-500">⏱ <span id="quiz-timer-txt">${quizTimeLeft}s</span></span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden" dir="ltr">
+            <div id="quiz-timer-bar" class="h-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-pink-500 transition-all duration-300" style="width:${(quizTimeLeft/10)*100}%"></div>
+          </div>
+          <h3 class="font-display text-xl font-extrabold">${q.q[currentLang] || q.q.fr}</h3>
+          <div class="grid sm:grid-cols-2 gap-3">
+            ${q.o.map((opt, i) => {
+              let cls = 'bg-slate-100 dark:bg-slate-800 hover:border-cyan-500 border-transparent';
+              if (quizAnswered) {
+                if (opt === q.aText) cls = 'bg-emerald-500 text-slate-950 border-emerald-400';
+                else if (i === quizSelectedOpt) cls = 'bg-rose-500 text-white border-rose-400';
+                else cls = 'bg-slate-100 dark:bg-slate-800 opacity-50';
+              }
+              return `<button onclick="answerQuiz(${i})" class="p-4 rounded-2xl border-2 text-start text-sm font-bold transition ${cls}">${escHtml(opt)}</button>`;
+            }).join('')}
+          </div>
+          ${quizAnswered ? `<div class="flex justify-end"><button onclick="nextQuizQuestion()" class="rgb-glow-btn px-5 py-2.5 rounded-xl text-slate-950 text-xs font-extrabold">${quizIdx<quizSession.length-1?t('quizNextBtn'):t('quizFinishBtn')}</button></div>` : ''}
+        </div>`;
     }
 
     // =========================================================================
     // 10. COMMUNAUTÉ
     // =========================================================================
+    function publishCommunityPost() {
+      const inp = document.getElementById('community-post-input');
+      const text = inp?.value.trim();
+      if (!text) return;
+      if (window.dzAddPost) window.dzAddPost(text);
+      else { communityPosts.unshift({ name: userState.name || 'Musicien DZ', text, ts: Date.now() }); renderCommunity(); }
+      if (inp) inp.value = '';
+      showToast('Message publié !');
+    }
     function renderCommunity() {
       const feed = document.getElementById('community-feed');
       if (!feed) return;
-      if (!communityPosts.length) { feed.innerHTML = `<div class="p-6 rounded-3xl border border-dashed border-slate-300 dark:border-slate-800 text-center text-xs text-slate-500">${t('commEmpty')}</div>`; return; }
-      feed.innerHTML = communityPosts.map(p => `<div class="studio-card p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
-        <div class="flex justify-between items-center text-xs"><strong class="text-emerald-500">${escHtml(p.author || 'Musicien DZ')}</strong><span class="text-slate-400">${escHtml(p.time || '')}</span></div>
-        <p class="text-sm text-slate-700 dark:text-slate-200 whitespace-pre-line">${escHtml(p.text || '')}</p>
-      </div>`).join('');
-    }
-    function publishCommunityPost() {
-      const input = document.getElementById('community-post-input');
-      const txt = input?.value.trim();
-      if (!txt) return;
-      if (window.dzAddPost) window.dzAddPost(txt);
-      else { communityPosts.unshift({ author: userState.name || 'Musicien DZ', text: txt, time: 'À l’instant' }); renderCommunity(); }
-      input.value = ''; showToast('Message publié !');
+      if (!communityPosts.length) {
+        feed.innerHTML = `<div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center text-xs text-slate-400">${t('commEmpty')}</div>`;
+        return;
+      }
+      feed.innerHTML = communityPosts.map(p => `
+        <div class="rgb-border-card p-4 rounded-2xl bg-white dark:bg-slate-900 space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-extrabold text-emerald-500">@${escHtml(p.name || 'DZ')}</span>
+            <span class="text-[10px] text-slate-400">${p.ts ? new Date(p.ts).toLocaleString() : ''}</span>
+          </div>
+          <p class="text-xs text-slate-700 dark:text-slate-200 whitespace-pre-wrap">${escHtml(p.text)}</p>
+        </div>`).join('');
     }
 
     // =========================================================================
-    // 11. NAVIGATION, THÈME & LANGUE
+    // 11. NAVIGATION, THÈME & LANGUES
     // =========================================================================
-    function toggleTheme() {
-      const d = document.documentElement.classList.toggle('dark');
-      lsSet('dz_music_theme', d ? 'dark' : 'light');
+    function renderHomePillars() {
+      const grid = document.getElementById('home-pillars-grid');
+      if (!grid) return;
+      grid.innerHTML = (I18N[currentLang]?.pillars || I18N.fr.pillars).map((p, i) => `
+        <button onclick="${p.action}" class="studio-card card-stagger text-start p-5 rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800/80 hover:border-${p.color}-400 shadow-sm space-y-2.5" style="animation-delay:${i*0.045}s">
+          <span class="w-11 h-11 rounded-2xl bg-${p.color}-500/15 border border-${p.color}-500/30 flex items-center justify-center text-${p.color}-500 text-lg"><i class="fa-solid ${p.icon}"></i></span>
+          <h3 class="font-display font-extrabold text-sm">${p.t}</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${p.d}</p>
+        </button>`).join('');
     }
+
     function navigateTo(sec) {
+      if (sec !== 'games') stopQuizTimer();
       currentSection = sec; window.currentSection = sec;
-      document.querySelectorAll('.app-section').forEach(el => { el.classList.add('hidden'); el.classList.remove('animate-section'); });
+      document.querySelectorAll('.app-section').forEach(el => el.classList.add('hidden'));
       const target = document.getElementById(`sec-${sec}`);
-      if (target) { target.classList.remove('hidden'); void target.offsetWidth; target.classList.add('animate-section'); }
-      document.querySelectorAll('.nav-btn, .mnav-btn').forEach(b => { b.classList.remove('bg-gradient-to-r','from-emerald-500','to-cyan-500','text-slate-950','shadow-md'); b.classList.add('text-slate-600','dark:text-slate-300'); });
-      [`nav-${sec}`, `mnav-${sec}`].forEach(id => {
-        const b = document.getElementById(id);
-        if (b) { b.classList.remove('text-slate-600','dark:text-slate-300'); b.classList.add('bg-gradient-to-r','from-emerald-500','to-cyan-500','text-slate-950','shadow-md'); }
-      });
+      if (target) { target.classList.remove('hidden'); target.classList.remove('animate-section'); void target.offsetWidth; target.classList.add('animate-section'); }
+      document.querySelectorAll('.nav-btn,.mnav-btn').forEach(b => { b.classList.remove('bg-gradient-to-r','from-emerald-500','to-cyan-500','text-slate-950','shadow-md'); b.classList.add('text-slate-600','dark:text-slate-300'); });
+      [`nav-${sec}`, `mnav-${sec}`].forEach(id => { const el = document.getElementById(id); if (el) { el.classList.add('bg-gradient-to-r','from-emerald-500','to-cyan-500','text-slate-950','shadow-md'); el.classList.remove('text-slate-600','dark:text-slate-300'); } });
+
       if (sec === 'instruments') openInstrumentStudio(currentInstrument);
       if (sec === 'academy') renderAcademyCourses(currentAcademyFilter);
       if (sec === 'theory') renderTheorySection();
@@ -2930,168 +2957,128 @@
     }
 
     function setAppLanguage(lang) {
-      if (!I18N[lang]) lang = 'fr';
-      currentLang = lang; window.currentLang = lang;
-      lsSet('dz_music_lang', lang);
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      document.querySelectorAll('.lang-btn').forEach(b => { b.classList.remove('bg-emerald-600','text-white'); });
-      document.getElementById(`lang-btn-${lang}`)?.classList.add('bg-emerald-600','text-white');
+      currentLang = I18N[lang] ? lang : 'fr'; window.currentLang = currentLang; lsSet('dz_music_lang', currentLang);
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('bg-emerald-500','text-slate-950'));
+      document.getElementById(`lang-btn-${currentLang}`)?.classList.add('bg-emerald-500','text-slate-950');
 
-      const d = I18N[lang];
-      Object.keys(d.nav).forEach(k => {
-        const n = document.getElementById(`nav-${k}`), mn = document.getElementById(`mnav-${k}`);
-        if (n) n.textContent = d.nav[k]; if (mn) mn.textContent = d.nav[k];
+      const navMap = I18N[currentLang].nav;
+      Object.keys(navMap).forEach(k => {
+        const n1 = document.getElementById(`nav-${k}`), n2 = document.getElementById(`mnav-${k}`);
+        if (n1) n1.textContent = navMap[k];
+        if (n2) n2.textContent = navMap[k];
       });
-      const setH = (id, v) => { const e = document.getElementById(id); if (e) e.innerHTML = v; };
-      const setT = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
-      setT('home-badge', d.homeBadge); setH('home-hero-title', d.homeTitle); setH('home-hero-desc', d.homeDesc);
-      setH('home-cta-piano', `<i class="fa-solid fa-keyboard"></i> ${d.ctaPiano}`);
-      setH('home-cta-guitar', `<i class="fa-solid fa-guitar"></i> ${d.ctaGuitar}`);
-      setH('home-cta-academy', `<i class="fa-solid fa-graduation-cap"></i> ${d.ctaAcademy}`);
-      setT('home-prog-title', d.progTitle); setT('home-free-badge', d.freeBadge);
-      setT('lbl-stat-courses', d.statCourses); setT('lbl-stat-xp', d.statXp); setT('lbl-stat-chords', d.statChords);
-      setT('lbl-acad-progress', d.acadProg); setT('home-cta-quiz', d.ctaQuiz);
-      setT('inst-sec-title', d.instTitle); setT('inst-sec-desc', d.instDesc);
-      setT('inst-tab-Piano', d.tabPiano); setT('inst-tab-Guitare', d.tabGuitar);
-      setT('acad-sec-title', d.acadTitle); setT('acad-sec-desc', d.acadDesc);
-      setT('acad-filter-all', d.filterAll); setT('acad-filter-dz', d.filterDz); setT('acad-filter-int', d.filterInt);
-      setT('maqam-sec-title', d.maqamTitle); setT('maqam-sec-desc', d.maqamDesc);
-      setT('comm-sec-title', d.commTitle); setT('comm-pub-btn', d.commPubBtn);
-      const ci = document.getElementById('community-post-input'); if (ci) ci.placeholder = d.commPlaceholder;
-      setT('footer-tagline', d.footer);
 
-      const pg = document.getElementById('home-pillars-grid');
-      if (pg) {
-        pg.innerHTML = d.pillars.map((p, idx) => `
-          <button onclick="${p.action}" class="studio-card card-stagger text-start p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/70 space-y-2.5 shadow-sm" style="animation-delay:${idx*0.04}s">
-            <span class="w-11 h-11 rounded-2xl bg-${p.color}-500/15 text-${p.color}-500 flex items-center justify-center text-lg"><i class="fa-solid ${p.icon}"></i></span>
-            <h3 class="font-display font-extrabold text-base">${p.t}</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${p.d}</p>
-          </button>`).join('');
-      }
-      updateDashboardStats();
+      const s = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+      s('home-badge', `<i class="fa-solid fa-sparkles"></i> ${t('homeBadge')}`);
+      s('home-hero-title', t('homeTitle')); s('home-hero-desc', t('homeDesc'));
+      s('home-cta-piano', `<i class="fa-solid fa-keyboard"></i> ${t('ctaPiano')}`);
+      s('home-cta-guitar', `<i class="fa-solid fa-guitar"></i> ${t('ctaGuitar')}`);
+      s('home-cta-academy', `<i class="fa-solid fa-graduation-cap"></i> ${t('ctaAcademy')}`);
+      s('home-prog-title', t('progTitle')); s('home-free-badge', t('freeBadge'));
+      s('lbl-stat-courses', t('statCourses')); s('lbl-stat-xp', t('statXp')); s('lbl-stat-chords', t('statChords'));
+      s('lbl-acad-progress', t('acadProg')); s('home-cta-quiz', t('ctaQuiz'));
+      s('inst-sec-title', t('instTitle')); s('inst-sec-desc', t('instDesc'));
+      s('inst-tab-Piano', t('tabPiano')); s('inst-tab-Guitare', t('tabGuitar'));
+      s('acad-sec-title', t('acadTitle')); s('acad-sec-desc', t('acadDesc'));
+      s('acad-filter-all', t('filterAll')); s('acad-filter-dz', t('filterDz')); s('acad-filter-int', t('filterInt'));
+      s('maqam-sec-title', t('maqamTitle')); s('maqam-sec-desc', t('maqamDesc'));
+      s('comm-sec-title', t('commTitle')); s('comm-pub-btn', t('commPubBtn'));
+      s('footer-tagline', t('footer'));
+      const cInp = document.getElementById('community-post-input'); if (cInp) cInp.placeholder = t('commPlaceholder');
+
+      renderHomePillars();
       if (currentSection === 'instruments') openInstrumentStudio(currentInstrument);
-      if (currentSection === 'academy') {
-        renderAcademyCourses(currentAcademyFilter);
-        if (activeCourseId) openCourseLesson(activeCourseId);
-      }
+      if (currentSection === 'academy') { renderAcademyCourses(currentAcademyFilter); if (activeCourseId) openCourseLesson(activeCourseId); }
       if (currentSection === 'theory') renderTheorySection();
       if (currentSection === 'maqamat') renderMaqamat();
       if (currentSection === 'songs') renderSongsLibrary();
       if (currentSection === 'games') renderQuiz();
       if (currentSection === 'community') renderCommunity();
+      updateDashboardStats();
     }
 
-    (function init() {
-      const savedTheme = lsGet('dz_music_theme');
-      if (savedTheme === 'light') document.documentElement.classList.remove('dark');
+    function toggleTheme() {
+      const dark = document.documentElement.classList.toggle('dark');
+      lsSet('dz_music_theme', dark ? 'dark' : 'light');
+    }
+    if (lsGet('dz_music_theme') === 'light') document.documentElement.classList.remove('dark');
+
+    window.addEventListener('DOMContentLoaded', () => {
       setAppLanguage(currentLang);
       navigateTo('home');
-    })();
+    });
   </script>
 
-  <!-- CONNEXION FIREBASE -->
+  <!-- FIREBASE AUTH + FIRESTORE -->
   <script type="module">
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
-    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
-    import { getFirestore, doc, getDoc, setDoc, deleteDoc, collection, addDoc, onSnapshot, query, orderBy, limit, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, runTransaction, collection, addDoc, onSnapshot, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyAj2M5L9L5N6X7Z8Y9A0B1C2D3E4F5G6H7",
-      authDomain: "dz-music-pro.firebaseapp.com",
-      projectId: "dz-music-pro",
-      storageBucket: "dz-music-pro.appspot.com",
-      messagingSenderId: "123456789012",
-      appId: "1:123456789012:web:abcdef1234567890"
+    const cfg = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      appId: "YOUR_APP_ID"
     };
 
-    const GT = {
-      fr: { t:'Bienvenue sur DZ Music', d1:'Connecte-toi avec ton pseudo.', d2:'Crée ton compte en quelques secondes.', u:'Pseudo (lettres et chiffres)', p:'Mot de passe (6+ caractères)', p2:'Confirme le mot de passe', b1:'Se connecter', b2:'Créer mon compte', s1:'Pas de compte ? Créer un compte', s2:'Déjà un compte ? Se connecter', n:'Retrouve tes cours, XP, chansons et messages partout.', ok:'OK' },
-      en: { t:'Welcome to DZ Music', d1:'Sign in with your username.', d2:'Create your account in seconds.', u:'Username (letters & numbers)', p:'Password (6+ chars)', p2:'Confirm password', b1:'Sign In', b2:'Create Account', s1:'No account? Create one', s2:'Already have an account? Sign In', n:'Keep your courses, XP, songs and messages synced.', ok:'OK' },
-      ar: { t:'مرحباً بك في DZ Music', d1:'سجّل الدخول باسم المستخدم.', d2:'أنشئ حسابك في ثوانٍ.', u:'اسم المستخدم (أحرف وأرقام)', p:'كلمة المرور (6 أحرف+)', p2:'تأكيد كلمة المرور', b1:'تسجيل الدخول', b2:'إنشاء حساب', s1:'ليس لديك حساب؟ أنشئ واحداً', s2:'لديك حساب؟ تسجيل الدخول', n:'احتفظ بدروسك ونقاطك وأغانيك دائماً.', ok:'موافق' }
-    };
-
-    let mode = 'login';
     const $ = id => document.getElementById(id);
-    const gl = () => GT[window.currentLang] || GT.fr;
-    const renderGateText = () => {
-      const g = gl();
-      $('gate-title').textContent = g.t;
-      $('gate-desc').textContent = mode === 'login' ? g.d1 : g.d2;
-      $('gate-user').placeholder = g.u;
-      $('gate-pass').placeholder = g.p;
-      $('gate-pass2').placeholder = g.p2;
-      $('gate-btn').textContent = mode === 'login' ? g.b1 : g.b2;
-      $('gate-switch').textContent = mode === 'login' ? g.s1 : g.s2;
-      $('gate-note').textContent = g.n;
-      $('gate-pass2').classList.toggle('hidden', mode === 'login');
-      $('gate-form').classList.remove('hidden');
+    const L = {
+      fr:{tLogin:'Bienvenue sur DZ Music',tSign:'Créer un compte',dLogin:'Connecte-toi avec ton nom d’utilisateur.',dSign:'Choisis un nom d’utilisateur unique et un mot de passe.',bLogin:'Se connecter',bSign:'Créer mon compte',toSign:'Pas encore de compte ? Créer un compte',toLogin:'Déjà un compte ? Se connecter',phUser:'Nom d’utilisateur (lettres, chiffres, _)',phPass:'Mot de passe (min. 6 caractères)',phPass2:'Confirmer le mot de passe',note:'Un nom d’utilisateur unique est requis pour chaque compte.'},
+      en:{tLogin:'Welcome to DZ Music',tSign:'Create an account',dLogin:'Sign in with your username.',dSign:'Pick a unique username and password.',bLogin:'Sign in',bSign:'Create account',toSign:'No account yet? Create one',toLogin:'Already have an account? Sign in',phUser:'Username (letters, numbers, _)',phPass:'Password (min. 6 chars)',phPass2:'Confirm password',note:'A unique username is required for every account.'},
+      ar:{tLogin:'مرحباً بك في DZ Music',tSign:'إنشاء حساب جديد',dLogin:'سجّل الدخول باسم المستخدم الخاص بك.',dSign:'اختر اسم مستخدم فريداً وكلمة مرور.',bLogin:'تسجيل الدخول',bSign:'إنشاء الحساب',toSign:'ليس لديك حساب؟ أنشئ حساباً',toLogin:'لديك حساب؟ سجّل الدخول',phUser:'اسم المستخدم (حروف إنجليزية، أرقام، _)',phPass:'كلمة المرور (6 أحرف على الأقل)',phPass2:'تأكيد كلمة المرور',note:'يلزم اسم مستخدم فريد لكل حساب.'}
     };
-    window.dzGateText = renderGateText;
-    window.dzSwitchMode = () => { mode = mode === 'login' ? 'signup' : 'login'; $('gate-msg').classList.add('hidden'); renderGateText(); };
-    const showErr = msg => { const el = $('gate-msg'); el.textContent = msg; el.classList.remove('hidden'); };
+    const isCfg = !cfg.apiKey.startsWith('YOUR_');
+    let mode = 'login', busy = false, app, auth, db, unsubPosts, unsubSongs;
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    const toEmail = u => `${u.toLowerCase().replace(/[^a-z0-9_]/g,'')}@dzmusic.local`;
-    let unsubPosts = null, unsubSongs = null;
+    function gateText() {
+      const m = L[window.currentLang] || L.fr;
+      $('gate-title').textContent = mode === 'login' ? m.tLogin : m.tSign;
+      $('gate-desc').textContent = mode === 'login' ? m.dLogin : m.dSign;
+      $('gate-btn').textContent = mode === 'login' ? m.bLogin : m.bSign;
+      $('gate-switch').textContent = mode === 'login' ? m.toSign : m.toLogin;
+      $('gate-user').placeholder = m.phUser; $('gate-pass').placeholder = m.phPass; $('gate-pass2').placeholder = m.phPass2;
+      $('gate-pass2').classList.toggle('hidden', mode !== 'signup'); $('gate-note').textContent = m.note;
+    }
+    window.dzGateText = gateText;
+    window.dzSwitchMode = () => { mode = mode === 'login' ? 'signup' : 'login'; $('gate-msg').classList.add('hidden'); gateText(); };
 
-    window.dzSubmit = async e => {
-      e.preventDefault();
-      const u = $('gate-user').value.trim(), p = $('gate-pass').value, p2 = $('gate-pass2').value;
-      if (u.length < 3) return showErr('Pseudo : 3 caractères minimum.');
-      if (p.length < 6) return showErr('Mot de passe : 6 caractères minimum.');
-      if (mode === 'signup' && p !== p2) return showErr('Les mots de passe ne correspondent pas.');
-      try {
-        if (mode === 'signup') await createUserWithEmailAndPassword(auth, toEmail(u), p);
-        else await signInWithEmailAndPassword(auth, toEmail(u), p);
-      } catch (err) {
-        showErr(err.message || 'Erreur de connexion');
-      }
-    };
-
-    window.dzLogout = async () => { await signOut(auth); closeAuthModal(); };
-    window.dzSaveCloud = async () => {
-      if (!auth.currentUser) return;
-      try { await setDoc(doc(db, 'users', auth.currentUser.uid), window.dzGetData(), { merge: true }); } catch(e){}
-    };
-    window.dzAddPost = async text => {
-      if (!auth.currentUser) return;
-      await addDoc(collection(db, 'posts'), { author: window.dzUser?.name || 'Musicien DZ', text, createdAt: serverTimestamp() });
-    };
-    window.dzAddSongCloud = async entry => {
-      if (!auth.currentUser) return;
-      await setDoc(doc(db, 'songs', entry.id), { ...entry, createdAt: serverTimestamp() });
-    };
-    window.dzDelSongCloud = async id => {
-      if (!auth.currentUser) return;
-      await deleteDoc(doc(db, 'songs', id));
-    };
-
-    onAuthStateChanged(auth, async user => {
-      if (!user) {
-        $('login-gate').classList.remove('hidden');
-        renderGateText();
-        return;
-      }
+    if (!isCfg) {
       $('login-gate').classList.add('hidden');
-      const snap = await getDoc(doc(db, 'users', user.uid)).catch(() => null);
-      const data = snap && snap.exists() ? snap.data() : { name: user.email.split('@')[0], completedCourses: [], xp: 120 };
-      window.dzApplyData(data, user);
+      window.dzLogout = () => location.reload();
+    } else {
+      app = initializeApp(cfg); auth = getAuth(app); db = getFirestore(app);
+      const emailOf = u => u.toLowerCase() + '@dzmusic.app';
+      window.dzSaveCloud = () => { if (auth.currentUser) setDoc(doc(db, 'users', auth.currentUser.uid), window.dzGetData(), { merge: true }).catch(()=>{}); };
+      window.dzLogout = () => { if (unsubPosts) unsubPosts(); if (unsubSongs) unsubSongs(); signOut(auth); };
+      window.dzAddPost = text => auth.currentUser && addDoc(collection(db, 'posts'), { name: window.dzUser?.name || 'DZ', text, ts: Date.now() });
+      window.dzAddSong = s => auth.currentUser && addDoc(collection(db, 'songs'), { ...s, ts: Date.now() });
 
-      if (unsubPosts) unsubPosts();
-      unsubPosts = onSnapshot(query(collection(db, 'posts'), orderBy('createdAt', 'desc'), limit(40)), s => {
-        window.dzSetPosts(s.docs.map(d => ({ id: d.id, ...d.data() })));
-      });
-      if (unsubSongs) unsubSongs();
-      unsubSongs = onSnapshot(query(collection(db, 'songs'), orderBy('createdAt', 'desc'), limit(60)), s => {
-        window.dzSetSongs(s.docs.map(d => ({ id: d.id, ...d.data() })));
-      });
-    });
+      window.dzSubmit = async e => {
+        e.preventDefault(); if (busy) return; busy = true;
+        const u = $('gate-user').value.trim(), p = $('gate-pass').value, p2 = $('gate-pass2').value;
+        try {
+          if (mode === 'login') await signInWithEmailAndPassword(auth, emailOf(u), p);
+          else {
+            if (p !== p2) throw new Error('Les mots de passe ne correspondent pas.');
+            const cred = await createUserWithEmailAndPassword(auth, emailOf(u), p);
+            await runTransaction(db, async tx => { tx.set(doc(db, 'usernames', u.toLowerCase()), { uid: cred.user.uid }); tx.set(doc(db, 'users', cred.user.uid), { name: u, completedCourses: [], xp: 120, songs: [], culture: [] }); });
+          }
+        } catch (err) { $('gate-msg').textContent = err.message; $('gate-msg').classList.remove('hidden'); }
+        busy = false;
+      };
 
-    renderGateText();
+      onAuthStateChanged(auth, async user => {
+        if (!user) { $('login-gate').classList.remove('hidden'); $('gate-form').classList.remove('hidden'); gateText(); return; }
+        const snap = await getDoc(doc(db, 'users', user.uid));
+        window.dzApplyData(snap.exists() ? snap.data() : { name: user.email.split('@')[0], completedCourses: [], xp: 120 }, user);
+        $('login-gate').classList.add('hidden');
+        unsubPosts = onSnapshot(query(collection(db, 'posts'), orderBy('ts', 'desc'), limit(50)), s => window.dzSetPosts(s.docs.map(d => d.data())));
+        unsubSongs = onSnapshot(query(collection(db, 'songs'), orderBy('ts', 'desc'), limit(100)), s => window.dzSetSongs(s.docs.map(d => d.data())));
+      });
+    }
   </script>
 </body>
 </html>

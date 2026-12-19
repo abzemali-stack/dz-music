@@ -885,8 +885,89 @@
     };
     window.dzSetPosts = list => { communityPosts = list; if (currentSection === 'community') renderCommunity(); };
     window.dzSetSongs = list => { userSongsList = list.concat(legacySongs.filter(o => !list.some(n => n.title === o.title && n.chords === o.chords))); if (currentSection === 'songs') refreshSongsResults(); };
-    let sharedScoresList = [];
-    window.dzSetScores = list => { sharedScoresList = list; if (currentSection === 'theory') renderTheorySection(); };
+    const _n = (id, beats = 1, acc = '') => {
+      const map = {
+        C4:{name:'Do4',y:120,ledger:true}, D4:{name:'Ré4',y:110}, E4:{name:'Mi4',y:100},
+        F4:{name:'Fa4',y:90}, G4:{name:'Sol4',y:80}, A4:{name:'La4',y:70},
+        B4:{name:'Si4',y:60}, C5:{name:'Do5',y:50}, D5:{name:'Ré5',y:40},
+        E5:{name:'Mi5',y:30}, F5:{name:'Fa5',y:20}, G5:{name:'Sol5',y:10}
+      };
+      return { id, ...map[id], beats, acc, isRest: false };
+    };
+    const _r = (id, beats, shortName, sym) => ({ id, name: shortName, shortName, beats, sym, isRest: true });
+
+    const FEATURED_SCORES = [
+      {
+        title: 'Au clair de la lune',
+        author: 'DZ Music',
+        bpm: 100,
+        signature: '4/4',
+        featured: true,
+        notes: [
+          _n('C4',1), _n('C4',1), _n('C4',1), _n('D4',1),
+          _n('E4',2), _n('D4',2),
+          _n('C4',1), _n('E4',1), _n('D4',1), _n('D4',1),
+          _n('C4',4)
+        ]
+      },
+      {
+        title: 'Frère Jacques',
+        author: 'DZ Music',
+        bpm: 112,
+        signature: '4/4',
+        featured: true,
+        notes: [
+          _n('C4',1), _n('D4',1), _n('E4',1), _n('C4',1),
+          _n('C4',1), _n('D4',1), _n('E4',1), _n('C4',1),
+          _n('E4',1), _n('F4',1), _n('G4',2),
+          _n('E4',1), _n('F4',1), _n('G4',2)
+        ]
+      },
+      {
+        title: 'Hymne à la joie (Beethoven)',
+        author: 'DZ Music',
+        bpm: 116,
+        signature: '4/4',
+        featured: true,
+        notes: [
+          _n('E4',1), _n('E4',1), _n('F4',1), _n('G4',1),
+          _n('G4',1), _n('F4',1), _n('E4',1), _n('D4',1),
+          _n('C4',1), _n('C4',1), _n('D4',1), _n('E4',1),
+          _n('E4',2), _n('D4',2)
+        ]
+      },
+      {
+        title: 'Joyeux Anniversaire',
+        author: 'DZ Music',
+        bpm: 108,
+        signature: '3/4',
+        featured: true,
+        notes: [
+          _n('C4',0.5), _n('C4',0.5), _n('D4',1), _n('C4',1),
+          _n('F4',1), _n('E4',2),
+          _n('C4',0.5), _n('C4',0.5), _n('D4',1), _n('C4',1),
+          _n('G4',1), _n('F4',2)
+        ]
+      },
+      {
+        title: 'Bella Ciao (Thème)',
+        author: 'DZ Music',
+        bpm: 120,
+        signature: '4/4',
+        featured: true,
+        notes: [
+          _n('E4',0.5), _n('A4',0.5), _n('B4',0.5), _n('C5',0.5), _n('A4',1), _r('soupir',1,'Soupir','𝄽'),
+          _n('E4',0.5), _n('A4',0.5), _n('B4',0.5), _n('C5',0.5), _n('A4',1), _r('soupir',1,'Soupir','𝄽'),
+          _n('E4',0.5), _n('A4',0.5), _n('B4',0.5), _n('C5',1), _n('B4',0.5), _n('A4',1)
+        ]
+      }
+    ];
+
+    let sharedScoresList = FEATURED_SCORES.slice();
+    window.dzSetScores = list => {
+      sharedScoresList = (Array.isArray(list) ? list : []).concat(FEATURED_SCORES);
+      if (currentSection === 'theory') renderTheorySection();
+    };
 
     function shareComposedStaff() {
       if (!composedStaffNotes.length) return showToast('La portée est vide.');

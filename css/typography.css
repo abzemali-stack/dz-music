@@ -1,0 +1,49 @@
+/* DZ Music — Typographie lisible : polices à lettres bien distinctes, tailles plus grandes, meilleur contraste. */
+:root { --font-body:'Atkinson Hyperlegible','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif; --font-head:'Lexend','Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif; }
+html { font-size:17px; -webkit-text-size-adjust:100%; }
+html, body { font-family:var(--font-body); line-height:1.65; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased; font-feature-settings:'kern' 1; }
+.font-display, h1, h2, h3, h4 { font-family:var(--font-head); letter-spacing:-.005em; }
+h1, h2, h3, h4 { line-height:1.25; }
+p, li { line-height:1.7; }
+
+/* Tailles minimales : plus aucun texte de 9 à 11 px, et tout suit le réglage « Aa » */
+.text-\[9px\], .text-\[10px\] { font-size:.78rem !important; line-height:1.4 !important; }
+.text-\[11px\] { font-size:.82rem !important; line-height:1.45 !important; }
+.text-xs { font-size:.9rem !important; line-height:1.55 !important; }
+.text-sm { font-size:1rem !important; line-height:1.65 !important; }
+.text-base { font-size:1.1rem !important; line-height:1.7 !important; }
+.uppercase { text-transform:none !important; }
+.tracking-wider, .tracking-widest, .tracking-wide { letter-spacing:.015em !important; }
+
+/* Contraste : gris plus foncés en mode clair, plus clairs en mode sombre */
+html:not(.dark) .text-slate-400 { color:#5b6b82 !important; }
+html:not(.dark) .text-slate-500 { color:#445168 !important; }
+html:not(.dark) .text-slate-600 { color:#2f3b4f !important; }
+.dark .text-slate-300 { color:#e6ecf5 !important; }
+.dark .text-slate-400 { color:#cbd5e3 !important; }
+.dark .text-slate-500 { color:#b4c0d2 !important; }
+
+/* Navigation : une seule rangée, boutons plus grands */
+.nav-btn, .mnav-btn { font-size:.95rem !important; font-weight:700 !important; padding:.55rem .9rem !important; white-space:nowrap; }
+.mnav-row { justify-content:flex-start; }
+.mnav-row > :first-child { margin-inline-start:auto; }
+.mnav-row > :last-child { margin-inline-end:auto; }
+.lang-btn { font-size:.85rem !important; font-weight:700; }
+
+/* Cours : texte de lecture confortable */
+#course-reader p { font-size:1.08rem !important; line-height:1.9 !important; max-width:70ch; }
+#course-reader h4 { font-size:1.2rem !important; }
+#course-reader h3 { font-size:clamp(1.6rem,3.2vw,2.2rem) !important; }
+#quiz-box h3 { font-size:clamp(1.3rem,2.6vw,1.6rem) !important; line-height:1.4 !important; }
+#quiz-box button { font-size:1rem; }
+.studio-card h3, .studio-card h4 { font-size:1.1rem; }
+input, textarea, select { font-family:var(--font-body); font-size:1rem !important; }
+button { font-family:inherit; }
+:focus-visible { outline:3px solid #fbbf24; outline-offset:2px; border-radius:.5rem; }
+
+/* Arabe : police claire (Tajawal) et interligne plus ouvert */
+html[dir="rtl"] body, html[dir="rtl"] * { font-family:'Tajawal','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif !important; letter-spacing:0 !important; }
+html[dir="rtl"] p, html[dir="rtl"] li { line-height:1.95; }
+html[dir="rtl"] .text-xs { font-size:.98rem !important; }
+html[dir="rtl"] .text-sm { font-size:1.08rem !important; }
+.font-mono, .font-mono * { font-family:ui-monospace,'DejaVu Sans Mono',Menlo,Consolas,monospace !important; }

@@ -1,0 +1,14 @@
+{
+  "name": "DZ Music — Plateforme musicale algérienne",
+  "short_name": "DZ Music",
+  "description": "Apprends, joue et partage la musique : piano, guitare, maqâmât, cours, quiz et jeux.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050810",
+  "theme_color": "#0f9d58",
+  "lang": "fr",
+  "icons": [
+    { "src": "icons/icon.png", "sizes": "192x192 512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
